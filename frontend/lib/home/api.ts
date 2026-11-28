@@ -1,6 +1,6 @@
 import { getServerApiBase } from '@/lib/api-base';
 import type { AppErrorCode } from '@/lib/app-error';
-import { getToken } from '@/lib/auth';
+import { buildServerAuthorizedHeaders } from '@/lib/server-api-auth';
 import type {
     HomeGroupsPanel,
     HomeRunListPanel,
@@ -59,14 +59,14 @@ type UserGroupDto = {
 };
 
 async function authorizedGet<T>(path: string): Promise<HomeResult<T>> {
-    const token = await getToken();
-    if (!token) return { data: null, error: 'auth_required' };
+    const auth = await buildServerAuthorizedHeaders();
+    if (!auth.ok) return { data: null, error: 'auth_required' };
 
     const apiBase = getServerApiBase();
     if (!apiBase) return { data: null, error: 'service_unavailable' };
 
     const result = await apiFetchJson<T>(`${apiBase}${path}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: auth.headers,
         cache: 'no-store',
     });
 

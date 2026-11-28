@@ -1,5 +1,5 @@
 import { getServerApiBase } from '@/lib/api-base';
-import { getToken } from '@/lib/auth';
+import { buildServerAuthorizedHeaders } from '@/lib/server-api-auth';
 import type { AppErrorCode } from '@/lib/errors';
 import { apiFetchJson } from '@/lib/http';
 import type { SearchResponseDto } from './types';
@@ -35,8 +35,8 @@ function appendQueryValue(
 export async function searchLibrary(
     paramsInput: SearchParamsInput,
 ): Promise<SearchResponseResult> {
-    const token = await getToken();
-    if (!token) return { data: null, error: 'auth_required' };
+    const auth = await buildServerAuthorizedHeaders();
+    if (!auth.ok) return { data: null, error: 'auth_required' };
 
     const apiBase = getServerApiBase();
     if (!apiBase) return { data: null, error: 'service_unavailable' };
@@ -48,7 +48,7 @@ export async function searchLibrary(
 
     const url = `${apiBase}/api/search${query.toString() ? `?${query.toString()}` : ''}`;
     const result = await apiFetchJson<SearchResponseDto>(url, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: auth.headers,
         cache: 'no-store',
     });
 

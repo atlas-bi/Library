@@ -1,5 +1,6 @@
 using Atlas_Web.Authorization;
 using Atlas_Web.Contracts.Api.Reports;
+using Atlas_Web.Helpers;
 using Atlas_Web.Models;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
@@ -719,7 +720,22 @@ public sealed partial class ReportsApiService
         var basePath = $"{httpContext.Request.Scheme}://{httpContext.Request.Host}";
         foreach (var attachment in report.Attachments)
         {
-            attachment.RunUrl = $"{basePath}/Data/File?handler=CrystalRun&id={attachment.Id}";
+            var fileUrl =
+                $"{basePath}/Data/File?handler=CrystalRun&id={attachment.Id}";
+            if (httpContext.IsHyperspace())
+            {
+                attachment.RunUrl =
+                    "EpicAct:AC_RW_WEB_BROWSER,LaunchOptions:2,runparams:"
+                    + fileUrl
+                    + "|FormCaption="
+                    + attachment.Name
+                    + "|ActivityName="
+                    + report.Name;
+            }
+            else
+            {
+                attachment.RunUrl = fileUrl;
+            }
         }
     }
 

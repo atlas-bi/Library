@@ -21,6 +21,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { type AuthUser, getCurrentUser, getToken } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { getReportDetailById, getReportsList } from "@/lib/reports/api"
+import { getAtlasClientContext } from "@/lib/server-api-auth"
 import type { ReportDetail } from "@/lib/reports/types"
 
 type ReportsSearchParams = {
@@ -191,6 +192,7 @@ export default async function ReportsPage({
 
   const title = formatReportTitle(report)
   const sectionLinks = buildReportSectionLinks(report)
+  const clientContext = await getAtlasClientContext()
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
@@ -233,6 +235,7 @@ export default async function ReportsPage({
         <ReportActionRail
           report={report}
           title={title}
+          isAgl={clientContext.isAgl}
           profilePanel={<ProfileAnalyticsPanel id={report.id} type="report" />}
         />
 

@@ -25,6 +25,32 @@ describe("ReportRunDialog", () => {
     vi.clearAllMocks()
   })
 
+  it("renders an EpicAct link when the attachment runUrl uses Hyperspace", async () => {
+    const user = userEvent.setup()
+    renderDialog(
+      <ReportRunDialog
+        reportName="Crystal Census"
+        attachments={[
+          {
+            id: 8,
+            name: "Output.epic",
+            runUrl:
+              "EpicAct:AC_RW_WEB_BROWSER,LaunchOptions:2,runparams:https://library.example/Data/File?handler=CrystalRun&id=8",
+          },
+        ]}
+      />,
+    )
+
+    await user.click(screen.getByRole("button", { name: "Run report" }))
+
+    await waitFor(() =>
+      expect(screen.getByRole("link", { name: "Output.epic" })).toHaveAttribute(
+      "href",
+        "EpicAct:AC_RW_WEB_BROWSER,LaunchOptions:2,runparams:https://library.example/Data/File?handler=CrystalRun&id=8",
+      ),
+    )
+  })
+
   it("downloads crystal attachments through the reports API", async () => {
     vi.mocked(downloadReportAttachmentAction).mockResolvedValueOnce({
       ok: true,
