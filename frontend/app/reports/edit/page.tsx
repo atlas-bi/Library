@@ -32,6 +32,21 @@ function getSingleValue(value: string | string[] | undefined): string | undefine
   return undefined
 }
 
+function resolveDisplayName(user: AuthUser | null): string {
+  if (!user) return "Guest"
+  if (user.fullname && user.fullname !== "Guest") return user.fullname
+  return user.username || "Guest"
+}
+
+function getShellProps(user: AuthUser | null) {
+  return {
+    displayName: resolveDisplayName(user),
+    isSignedIn: !!user,
+    isAdministrator: !!user && user.roles.includes("Administrator"),
+    adminEnabled: user?.adminEnabled ?? false,
+  }
+}
+
 export default async function EditReportPage({
   searchParams,
 }: {
