@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronDown, List, UserRound, Wrench } from "lucide-react"
+import { ChevronDown, List, Menu, UserRound, Wrench } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
@@ -11,7 +11,7 @@ type HomeNavbarClientProps = {
   adminEnabled: boolean
 }
 
-type MenuId = "tools" | "library" | "user" | null
+type MenuId = "tools" | "library" | "user" | "mobile" | null
 
 type DropdownItem = {
   label: string
@@ -59,6 +59,17 @@ function DropdownItems({ items }: { items: DropdownItem[] }) {
       <DropdownLink href={item.href}>{item.label}</DropdownLink>
     </div>
   ))
+}
+
+function DropdownSection({ title, items }: { title: string; items: DropdownItem[] }) {
+  return (
+    <div>
+      <p className="px-4 py-1.5 text-[0.65rem] font-semibold tracking-wide text-[var(--atlas-home-muted)] uppercase">
+        {title}
+      </p>
+      <DropdownItems items={items} />
+    </div>
+  )
 }
 
 export function HomeNavbarClient({
@@ -153,7 +164,49 @@ export function HomeNavbarClient({
       ref={containerRef}
       className="flex shrink-0 items-center gap-1 text-sm text-[var(--atlas-home-text)]"
     >
-      <div className="relative">
+      <div className="relative lg:hidden">
+        <button
+          type="button"
+          aria-label="Site menu"
+          aria-expanded={openMenu === "mobile"}
+          className="atlas-home-navbar-link inline-flex cursor-pointer items-center px-2 py-2"
+          onClick={() => toggleMenu("mobile")}
+        >
+          <Menu className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.8} />
+        </button>
+        <DropdownMenu open={openMenu === "mobile"}>
+          <div className="max-h-[min(80vh,28rem)] overflow-y-auto">
+            <div className="px-4 py-2 text-sm font-medium text-[var(--atlas-home-title)]">
+              {displayName}
+            </div>
+            <DropdownSection title="Tools" items={toolsItems} />
+            <hr className="atlas-home-dropdown-divider my-1" />
+            <DropdownSection title="Library" items={libraryItems} />
+            <hr className="atlas-home-dropdown-divider my-1" />
+            <DropdownSection title="Account" items={userItems} />
+            {isAdministrator ? (
+              <>
+                <hr className="atlas-home-dropdown-divider my-1" />
+                <button
+                  type="button"
+                  onClick={handleAdminToggle}
+                  className="atlas-home-dropdown-item block w-full px-4 py-2 text-left text-sm"
+                >
+                  Admin mode: {adminEnabled ? "On" : "Off"}
+                </button>
+              </>
+            ) : null}
+            <hr className="atlas-home-dropdown-divider my-1" />
+            {isSignedIn ? (
+              <DropdownLink href="/auth/logout">Sign out</DropdownLink>
+            ) : (
+              <DropdownLink href="/auth/login">Sign in</DropdownLink>
+            )}
+          </div>
+        </DropdownMenu>
+      </div>
+
+      <div className="relative hidden lg:block">
         <button
           type="button"
           aria-label="Tools menu"
@@ -174,7 +227,7 @@ export function HomeNavbarClient({
         </DropdownMenu>
       </div>
 
-      <div className="relative">
+      <div className="relative hidden lg:block">
         <button
           type="button"
           aria-label="Library menu"
@@ -195,7 +248,7 @@ export function HomeNavbarClient({
         </DropdownMenu>
       </div>
 
-      <div className="relative">
+      <div className="relative hidden lg:block">
         <button
           type="button"
           aria-label="User menu"
@@ -229,7 +282,7 @@ export function HomeNavbarClient({
         <button
           type="button"
           onClick={handleAdminToggle}
-          className="ml-1 inline-flex cursor-pointer items-center gap-2 lg:ml-3"
+          className="ml-3 hidden cursor-pointer items-center gap-2 lg:inline-flex"
         >
           <span
             className={`atlas-home-admin-toggle relative inline-flex h-7 w-12 items-center rounded-full ${
@@ -251,7 +304,7 @@ export function HomeNavbarClient({
       {!isSignedIn ? (
         <Link
           href="/auth/login"
-          className="px-2 text-sm text-[var(--atlas-home-link)] hover:underline"
+          className="hidden px-2 text-sm text-[var(--atlas-home-link)] hover:underline lg:inline"
         >
           Sign in
         </Link>

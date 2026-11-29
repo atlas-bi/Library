@@ -229,7 +229,7 @@ export default async function ReportsPage({
         <ReportSectionNav links={sectionLinks} />
       </div>
 
-      <div className="grid gap-10 xl:grid-cols-[4.75rem_minmax(0,1fr)]">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[4.75rem_minmax(0,1fr)] xl:gap-10">
         <ReportActionRail
           report={report}
           title={title}

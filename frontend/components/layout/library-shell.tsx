@@ -22,7 +22,7 @@ export function LibraryShell({
   children,
 }: LibraryShellProps) {
   return (
-    <div className="atlas-home-surface flex min-h-screen flex-col bg-white font-sans">
+    <div className="atlas-home-surface flex min-h-screen flex-col overflow-x-clip bg-white font-sans">
       <header className="sticky top-0 z-20 h-16 border-b border-[var(--atlas-home-border-soft)] bg-white shadow-[0_2px_12px_rgba(10,10,10,0.04)]">
         <div className="flex h-16 items-center px-4 container mx-auto">
           <div className="flex min-w-0 flex-1 items-center gap-4 md:mx-6 lg:gap-6">
@@ -51,7 +51,7 @@ export function LibraryShell({
         </div>
       </header>
 
-      <main className="container mx-auto w-full flex-1 py-4">{children}</main>
+      <main className="container mx-auto w-full min-w-0 flex-1 py-4">{children}</main>
 
       <HomeFooter />
     </div>

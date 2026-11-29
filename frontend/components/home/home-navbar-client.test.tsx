@@ -21,4 +21,13 @@ describe("HomeNavbarClient", () => {
     fireEvent.click(userButton)
     expect(screen.queryByRole("link", { name: "Sign out" })).not.toBeInTheDocument()
   })
+
+  it("opens the consolidated site menu on small viewports", () => {
+    render(<HomeNavbarClient displayName="Chris" isSignedIn isAdministrator adminEnabled={false} />)
+
+    fireEvent.click(screen.getByRole("button", { name: /site menu/i }))
+    expect(screen.getByRole("link", { name: "Tasks" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Terms" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Your profile" })).toBeInTheDocument()
+  })
 })
