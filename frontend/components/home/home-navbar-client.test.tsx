@@ -3,6 +3,29 @@ import { describe, expect, it } from "vitest"
 import { HomeNavbarClient } from "@/components/home/home-navbar-client"
 
 describe("HomeNavbarClient", () => {
+  it("points profile and stars links at the signed-in user id", () => {
+    render(
+      <HomeNavbarClient
+        displayName="Chris"
+        isSignedIn
+        isAdministrator={false}
+        adminEnabled={false}
+        currentUserId="42"
+      />,
+    )
+
+    fireEvent.click(screen.getByRole("button", { name: /user menu/i }))
+
+    expect(screen.getByRole("link", { name: "Your profile" })).toHaveAttribute(
+      "href",
+      "/users?id=42",
+    )
+    expect(screen.getByRole("link", { name: "Your stars" })).toHaveAttribute(
+      "href",
+      "/users?id=42#stars",
+    )
+  })
+
   it("opens and closes dropdown menus", () => {
     render(<HomeNavbarClient displayName="Chris" isSignedIn isAdministrator adminEnabled />)
 

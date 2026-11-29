@@ -2,13 +2,19 @@
 
 import { ChevronDown, List, Menu, UserRound, Wrench } from "lucide-react"
 import Link from "next/link"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
+import {
+  userProfileHref,
+  userSettingsHref,
+  userStarsHref,
+} from "@/lib/user-menu-links"
 
 type HomeNavbarClientProps = {
   displayName: string
   isSignedIn: boolean
   isAdministrator: boolean
   adminEnabled: boolean
+  currentUserId?: string | null
 }
 
 type MenuId = "tools" | "library" | "user" | "mobile" | null
@@ -77,10 +83,14 @@ export function HomeNavbarClient({
   isSignedIn,
   isAdministrator,
   adminEnabled,
+  currentUserId,
 }: HomeNavbarClientProps) {
   const [openMenu, setOpenMenu] = useState<MenuId>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
   const closeTimerRef = useRef<number | null>(null)
+  const profileHref = userProfileHref(isSignedIn, currentUserId)
+  const starsHref = userStarsHref(isSignedIn, currentUserId)
+  const accountSettingsHref = userSettingsHref(isSignedIn)
   const toolsItems: DropdownItem[] = [
     { label: "Settings", href: "/settings" },
     { label: "Analytics", href: "/analytics" },
@@ -101,15 +111,18 @@ export function HomeNavbarClient({
       dividerBefore: true,
     },
   ]
-  const userItems: DropdownItem[] = [
-    { label: "Your profile", href: "/users" },
-    { label: "Your stars", href: "/users#stars" },
-    {
-      label: "Settings",
-      href: "/users/settings",
-      dividerBefore: true,
-    },
-  ]
+  const userItems: DropdownItem[] = useMemo(
+    () => [
+      { label: "Your profile", href: profileHref },
+      { label: "Your stars", href: starsHref },
+      {
+        label: "Settings",
+        href: accountSettingsHref,
+        dividerBefore: true,
+      },
+    ],
+    [accountSettingsHref, profileHref, starsHref],
+  )
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
