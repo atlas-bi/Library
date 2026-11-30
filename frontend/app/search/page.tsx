@@ -224,6 +224,7 @@ export default async function SearchPage({
   if (!token) redirect("/auth/login")
 
   const user = await getCurrentUser()
+  const shellProps = getShellProps(user)
   const canUseAdvancedSearch = !!user && hasPermission(user, "Show Advanced Search")
   const resolvedSearchParams = await searchParams
 
@@ -251,7 +252,6 @@ export default async function SearchPage({
     }
   })
 
-  const shellProps = getShellProps(user)
   const result = await searchLibrary(requestParams)
   if (!result.data) {
     const message = getUserFriendlyErrorMessage(result.error ?? "unknown")
