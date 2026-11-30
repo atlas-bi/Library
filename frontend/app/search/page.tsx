@@ -6,7 +6,6 @@ import { LibraryShell } from "@/components/layout/library-shell"
 import { SearchQueryStarButton } from "@/components/search/search-query-star-button"
 import { SearchReportResultCard } from "@/components/search/search-report-result-card"
 import { SearchResultStarButton } from "@/components/search/search-result-star-button"
-import { LibraryShell } from "@/components/layout/library-shell"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -92,21 +91,6 @@ function buildResultHref(result: SearchResultDto): string {
       return `/groups?id=${result.atlasId}`
     case "external":
       return result.url ?? "#"
-  }
-}
-
-function resolveDisplayName(user: AuthUser | null): string {
-  if (!user) return "Guest"
-  if (user.fullname && user.fullname !== "Guest") return user.fullname
-  return user.username || "Guest"
-}
-
-function getShellProps(user: AuthUser | null) {
-  return {
-    displayName: resolveDisplayName(user),
-    isSignedIn: !!user,
-    isAdministrator: !!user && user.roles.includes("Administrator"),
-    adminEnabled: user?.adminEnabled ?? false,
   }
 }
 
@@ -268,7 +252,6 @@ export default async function SearchPage({
     }
   })
 
-  const shellProps = getShellProps(user)
   const result = await searchLibrary(requestParams)
   if (!result.data) {
     const message = getUserFriendlyErrorMessage(result.error ?? "unknown")
