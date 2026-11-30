@@ -5,7 +5,7 @@ import { ReportEditImagesSection } from "@/components/reports/report-edit-images
 import type { ReportDetail, ReportUpdateBody } from "@/lib/reports/types"
 
 const { updateReportActionMock } = vi.hoisted(() => ({
-  updateReportActionMock: vi.fn(async () => undefined),
+  updateReportActionMock: vi.fn(async (_id: number, _body: ReportUpdateBody) => undefined),
 }))
 
 vi.mock("@/app/reports/actions", () => ({
