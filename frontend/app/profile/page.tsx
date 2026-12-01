@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileFullView } from "@/components/profile/profile-full-view"
 import { Button } from "@/components/ui/button"
 import { loadProfileAnalyticsAction } from "@/app/profile/actions"
@@ -86,6 +87,7 @@ export default async function ProfilePage({
 
   return (
     <LibraryShell {...shellProps}>
+      <PageBreadcrumb items={[{ label: "Report Activity" }]} />
       <ProfileFullView
         id={resolvedId}
         type={resolvedType}

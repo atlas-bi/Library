@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { Button } from "@/components/ui/button"
 import { InitiativeDetail } from "@/components/initiatives/initiative-detail"
 import { InitiativesIndex } from "@/components/initiatives/initiatives-index"
@@ -81,11 +82,12 @@ export default async function InitiativesPage({
         isAdministrator={currentUser?.roles.includes("Administrator") ?? false}
         adminEnabled={currentUser?.adminEnabled ?? false}
       >
-        <div className="mb-4">
-          <Link href="/initiatives" className="text-sm text-muted-foreground hover:underline">
-            &larr; Back to initiatives
-          </Link>
-        </div>
+        <PageBreadcrumb
+          items={[
+            { label: "Initiatives", href: "/initiatives" },
+            { label: initiative.name },
+          ]}
+        />
         <InitiativeDetail 
           data={initiative} 
           canViewOtherUser={canViewOtherUser} 

@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
 import { ReportActionRail } from "@/components/reports/report-action-rail"
 import { ReportDescriptionSection } from "@/components/reports/report-description-section"
@@ -109,11 +110,7 @@ export default async function ReportsPage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
         <header className="mb-6 space-y-3 border-b border-[var(--atlas-home-border-soft)] pb-6">
-          <div className="text-sm text-[var(--atlas-home-muted)]">
-            <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
-              Home
-            </Link>
-          </div>
+          <PageBreadcrumb items={[{ label: "Reports" }]} />
           <h1 className="atlas-home-heading mb-0">Reports</h1>
           <p className="text-sm text-[var(--atlas-home-muted)]">
             Browse documented reports in the library.
@@ -195,15 +192,9 @@ export default async function ReportsPage({
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
       <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-        <div className="text-sm text-[var(--atlas-home-muted)]">
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
-            Home
-          </Link>
-          <span className="px-1">/</span>
-          <Link href="/reports" className="text-[var(--atlas-home-link)] hover:underline">
-            Reports
-          </Link>
-        </div>
+        <PageBreadcrumb
+          items={[{ label: "Reports", href: "/reports" }, { label: title }]}
+        />
         <div className="space-y-3">
           <h1 className="atlas-home-heading mb-0">{title}</h1>
           <div className="text-sm text-[var(--atlas-home-muted)]">
