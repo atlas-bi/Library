@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import "@fontsource/inter/400.css"
 import "@fontsource/inter/500.css"
 import "@fontsource/inter/600.css"
@@ -6,6 +7,7 @@ import "@fontsource/inter/700.css"
 import "@fontsource/rasa/600.css"
 import "@fontsource/rasa/700.css"
 import "@fontsource/source-code-pro/400.css"
+import { PageTracker } from "@/components/analytics/page-tracker"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -29,6 +31,9 @@ export default function RootLayout({
       <body className="antialiased font-sans">
         <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
           <TooltipProvider>{children}</TooltipProvider>
+          <Suspense fallback={null}>
+            <PageTracker />
+          </Suspense>
           <Toaster />
         </ThemeProvider>
       </body>
