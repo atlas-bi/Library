@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation"
 import type { ReactNode } from "react"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { SettingsTabController } from "@/components/settings/settings-tab-controller"
 import { getCurrentUser, getToken } from "@/lib/auth"
 import {
@@ -34,11 +35,7 @@ export default async function SettingsLayout({ children }: { children: ReactNode
       adminEnabled={user?.adminEnabled ?? false}
     >
       <div className="mx-auto w-full py-8">
-        <div className="text-[14px] font-medium mb-4 flex items-center">
-          <span className="text-[#363636]">Settings</span>
-          <span className="text-[#dbdbdb] mx-2">/</span>
-          <span className="text-brand-700">Home</span>
-        </div>
+        <PageBreadcrumb items={[{ label: "Settings" }]} />
 
         <h1 className="text-[40px] font-bold font-serif text-[#363636] mb-6 tracking-tight leading-tight">
           Settings

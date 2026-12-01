@@ -8,6 +8,7 @@ import { GroupRunListPanel } from "@/components/groups/group-run-list-panel"
 import { GroupUsersTable } from "@/components/groups/group-users-table"
 import { HomeGroupsPanelView } from "@/components/home/home-groups-panel"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ScopedSiteAnalyticsCta } from "@/components/analytics/scoped-site-analytics-cta"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
 import { Button } from "@/components/ui/button"
@@ -161,15 +162,12 @@ export default async function GroupsPage({
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for groups..">
       <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-        <div className="text-sm text-[var(--atlas-home-muted)]">
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
-            Home
-          </Link>
-          <span className="mx-2 text-[var(--atlas-home-muted)]">/</span>
-          <Link href="/groups" className="text-[var(--atlas-home-link)] hover:underline">
-            Groups
-          </Link>
-        </div>
+        <PageBreadcrumb
+          items={[
+            { label: "Groups", href: "/groups" },
+            { label: group.name?.trim() || `Group ${group.id}` },
+          ]}
+        />
         <h1 className="atlas-home-heading mb-0">
           {group.name?.trim() || `Group ${group.id}`}
         </h1>
@@ -242,11 +240,7 @@ async function GroupsListView({ shellProps }: { shellProps: ShellProps }) {
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for groups..">
       <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-        <div className="text-sm text-[var(--atlas-home-muted)]">
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
-            Home
-          </Link>
-        </div>
+        <PageBreadcrumb items={[{ label: "Groups" }]} />
         <h1 className="atlas-home-heading mb-0">Groups</h1>
       </div>
       <HomeGroupsPanelView panel={panel} />
