@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { toggleStarAction } from "@/lib/initiatives/actions"
 import type { InitiativesListResponseDto } from "@/lib/initiatives/types"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ShareModal } from "./share-modal"
 
 interface InitiativesIndexProps {
@@ -67,15 +68,7 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
 
   return (
     <div className="mx-auto px-4 py-8">
-      <nav className="mb-6 flex gap-2 text-[0.9rem] text-gray-500">
-        <Link href="/initiatives" className="hover:underline">
-          Initiatives
-        </Link>
-        <span>/</span>
-        <span className="text-[#3273dc]">Data Sorting</span>
-        <span>/</span>
-        <span className="text-[#3273dc]">New Initiative</span>
-      </nav>
+      <PageBreadcrumb items={[{ label: "Initiatives" }]} />
 
       <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
         Initiatives

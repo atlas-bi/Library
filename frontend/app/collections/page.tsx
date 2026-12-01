@@ -10,6 +10,7 @@ import { CollectionSectionNav } from "@/components/collections/collection-sectio
 import { CollectionsListCard } from "@/components/collections/collections-list-card"
 import { MarkdownContent } from "@/components/content/markdown-content"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
 import { InitiativeSnippetCard } from "@/components/snippets/initiative-snippet-card"
 import { ReportSnippetCard } from "@/components/snippets/report-snippet-card"
@@ -127,11 +128,12 @@ export default async function CollectionsPage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
         <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-          <div className="text-sm text-[var(--atlas-home-muted)]">
-            <Link href="/collections" className="text-[var(--atlas-home-link)] hover:underline">
-              Collections
-            </Link>
-          </div>
+          <PageBreadcrumb
+            items={[
+              { label: "Collections", href: "/collections" },
+              { label: collection.name },
+            ]}
+          />
           <div className="space-y-3">
             <h1 className="atlas-home-heading mb-0">{collection.name}</h1>
             {collection.hidden === "Y" ? (
@@ -250,6 +252,7 @@ export default async function CollectionsPage({
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
       <header className="space-y-3">
+        <PageBreadcrumb items={[{ label: "Collections" }]} />
         <h1 className="atlas-home-heading mb-0">Collections</h1>
         {canCreateCollection ? (
           <div>

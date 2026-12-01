@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { TasksPageTabs } from "@/components/tasks/tasks-page-tabs"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { type AuthUser, getCurrentUser, getToken, hasPermission } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { getTasks } from "@/lib/tasks/api"
@@ -28,6 +29,7 @@ export default async function TasksPage() {
       isAdministrator={user?.roles.includes("Administrator") ?? false}
       adminEnabled={user?.adminEnabled ?? false}
     >
+      <PageBreadcrumb items={[{ label: "Tasks" }]} />
       <h1 className="atlas-home-heading">Maintenance Tasks</h1>
 
       {tasksResult.error || !tasksResult.data ? (
