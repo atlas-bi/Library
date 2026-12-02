@@ -291,7 +291,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
               size="sm"
               variant={typeFilter === filter.id ? "default" : "outline"}
               onClick={() => setTypeFilter((current) => (current === filter.id ? null : filter.id))}
-              className="atlas-home-filter-button gap-2 rounded-full px-4 py-2 text-sm"
+              className="gap-2 rounded-full px-4 py-2 text-sm"
             >
               {filterIcon(filter.id)}
               {filter.label}

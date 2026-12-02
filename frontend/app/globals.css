@@ -219,15 +219,6 @@
         box-shadow: var(--atlas-home-shadow);
     }
 
-    .atlas-snippet-gold-card {
-        border: 1px solid #ffd700;
-        border-radius: var(--atlas-home-radius);
-        background: white;
-        box-shadow:
-            0 0.5em 1em -0.125em rgba(255, 215, 0, 0.1),
-            0 0 0 1px rgba(255, 215, 0, 0.02);
-    }
-
     .atlas-home-heading {
         color: var(--atlas-home-title);
         font-family: var(--font-rasa), Georgia, 'Times New Roman', serif;
@@ -380,12 +371,6 @@
     .atlas-home-footer-link:hover {
         color: var(--atlas-home-link-hover);
         text-decoration: underline;
-    }
-
-    .atlas-home-filter-button {
-        border: 1px solid var(--atlas-home-warning);
-        color: rgba(0, 0, 0, 0.7);
-        background: white;
     }
 
     .atlas-home-folder-badge {

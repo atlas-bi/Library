@@ -45,7 +45,7 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
 
   const card = (
     <article
-      className={`overflow-hidden ${isCollection ? "atlas-snippet-gold-card" : "atlas-home-card"}`}
+      className="atlas-home-card overflow-hidden"
     >
       <div className="gap-2 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
         <div className="flex flex-wrap items-start justify-between gap-2">
