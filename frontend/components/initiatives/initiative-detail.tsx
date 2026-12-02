@@ -1,16 +1,10 @@
 "use client"
 
-import { BarChart2, Edit, Plus, Share, Star, Trash2 } from "lucide-react"
+import { BarChart2, Share, Star } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { useState, useTransition } from "react"
-import { EntityFeedbackDialog } from "@/components/interactions/entity-feedback-dialog"
-import {
-  deleteInitiativeAction,
-  toggleStarAction,
-} from "@/lib/initiatives/actions"
+import { ProfileAnalyticsPanelClient } from "@/components/profile/profile-analytics-panel-client"
 import type { InitiativeDetailDto } from "@/lib/initiatives/types"
-import { ShareModal } from "./share-modal"
+import { InitiativeActionRail } from "./initiative-action-rail"
 
 interface InitiativeDetailProps {
   data: InitiativeDetailDto
@@ -23,8 +17,6 @@ export function InitiativeDetail({
   canViewOtherUser = true,
   canCreateInitiative = false,
 }: InitiativeDetailProps) {
-  const router = useRouter()
-
   const {
     id,
     name,
@@ -36,140 +28,22 @@ export function InitiativeDetail({
     lastUpdatedBy,
     lastModifiedDisplay,
     collections,
-    canEditInitiative,
-    canDeleteInitiative,
     features,
     canViewUserProfiles,
   } = data
 
-  const [isStarred, setIsStarred] = useState(data.isStarred ?? false)
-  const [starCount, setStarCount] = useState(data.starCount ?? 0)
-  const [isDeleting, setIsDeleting] = useState(false)
-  const [shareModalOpen, setShareModalOpen] = useState(false)
-
-  const [isPending, startTransition] = useTransition()
   const canViewProfiles =
     canViewOtherUser && canViewUserProfiles !== false && features?.userProfilesEnabled !== false
 
-  const toggleStar = () => {
-    const previousIsStarred = isStarred
-    const previousStarCount = starCount
-
-    setIsStarred(!previousIsStarred)
-    setStarCount((prev) => (previousIsStarred ? Math.max(0, prev - 1) : prev + 1))
-
-    startTransition(() => {
-      void (async () => {
-        const result = await toggleStarAction(id)
-        if (result.error) {
-          setIsStarred(previousIsStarred)
-          setStarCount(previousStarCount)
-          alert(`Error updating star: ${result.error}`)
-        } else if (result.data) {
-          setIsStarred(result.data.isStarred)
-          setStarCount(result.data.count)
-        }
-      })()
-    })
-  }
-
-  const handleDelete = async () => {
-    if (!window.confirm("Are you sure you want to delete this initiative?")) {
-      return
-    }
-    setIsDeleting(true)
-    const result = await deleteInitiativeAction(id)
-    setIsDeleting(false)
-    if (result.error) {
-      alert(`Error deleting initiative: ${result.error}`)
-    } else {
-      router.push("/initiatives")
-      router.refresh()
-    }
-  }
-
-  const handleEdit = () => {
-    router.push(`/initiatives/edit?id=${id}`)
-  }
-
-  const handleShare = () => {
-    setShareModalOpen(true)
-  }
-
   return (
-    <div className="mx-auto flex flex-col md:flex-row gap-8 py-8 items-start">
-      {/* Left Action Rail */}
-      <div className="flex flex-col items-center gap-4 sticky top-24 pt-2">
-        {/* Star Button */}
-        <button
-          type="button"
-          disabled={isPending}
-          onClick={toggleStar}
-          className="relative group"
-          title={isStarred ? "Unstar this initiative" : "Star this initiative"}
-        >
-          <div className="relative inline-block">
-            <Star
-              className={`h-5 w-5 ${isStarred ? "fill-current text-[#dba71a]" : "text-gray-500"}`}
-              strokeWidth={isStarred ? 0 : 2}
-            />
-            <span className="absolute -top-2 -right-3 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#59cbb7] px-1 text-[9px] font-bold text-white">
-              {starCount}
-            </span>
-          </div>
-        </button>
+    <div className="grid min-w-0 gap-4 py-8 xl:grid-cols-[4.75rem_minmax(0,1fr)] xl:gap-10">
+      <InitiativeActionRail
+        data={data}
+        canCreateInitiative={canCreateInitiative}
+        profilePanel={<ProfileAnalyticsPanelClient id={id} type="initiative" />}
+      />
 
-        {/* Share Button */}
-        {features?.sharingEnabled !== false && (
-          <button
-            type="button"
-            onClick={handleShare}
-            className="text-gray-500 hover:text-gray-700 transition-colors"
-            title="Share"
-          >
-            <Share className="h-5 w-5" strokeWidth={2.5} />
-          </button>
-        )}
-
-        {/* Create Button */}
-        {canCreateInitiative && (
-          <Link
-            href="/initiatives/new"
-            className="text-gray-500 hover:text-gray-700 transition-colors"
-            title="Create New Initiative"
-          >
-            <Plus className="h-5 w-5" strokeWidth={2} />
-          </Link>
-        )}
-
-        {/* Edit Button */}
-        {canEditInitiative && (
-          <button
-            type="button"
-            onClick={handleEdit}
-            className="text-gray-500 hover:text-gray-700 transition-colors"
-            title="Edit Initiative"
-          >
-            <Edit className="h-5 w-5" strokeWidth={2} />
-          </button>
-        )}
-
-        {/* Delete Button */}
-        {canDeleteInitiative && (
-          <button
-            type="button"
-            onClick={handleDelete}
-            disabled={isDeleting}
-            className="text-gray-500 hover:text-gray-700 transition-colors disabled:opacity-50"
-            title="Delete Initiative"
-          >
-            <Trash2 className="h-5 w-5" strokeWidth={2} />
-          </button>
-        )}
-      </div>
-
-      {/* Main Content Area */}
-      <div className="flex-1 max-w-5xl">
+      <div className="min-w-0 max-w-5xl">
         <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
           {name}
         </h1>
@@ -380,20 +254,7 @@ export function InitiativeDetail({
           </div>
         )}
 
-        {features?.feedbackEnabled !== false && (
-          <EntityFeedbackDialog
-            entityName={name}
-            entityUrl={`/initiatives?id=${id}`}
-          />
-        )}
       </div>
-
-      <ShareModal
-        isOpen={shareModalOpen}
-        onClose={() => setShareModalOpen(false)}
-        initiativeName={name}
-        initiativeId={id}
-      />
     </div>
   )
 }
