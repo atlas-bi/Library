@@ -111,8 +111,8 @@ export function HomeStarsPanelView({
               onClick={() => {
                 onTypeFilterChange?.(filter.id)
               }}
-              className={`atlas-home-filter-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
-                selectedTypeFilter === filter.id ? "ring-2 ring-[var(--atlas-home-link)]" : ""
+              className={`inline-flex items-center gap-2 rounded-full border border-[var(--atlas-home-border-soft)] bg-white px-4 py-2 text-sm text-[var(--atlas-home-text)] hover:border-[var(--atlas-home-link)] ${
+                selectedTypeFilter === filter.id ? "border-[var(--atlas-home-link)] ring-2 ring-[var(--atlas-home-link)]" : ""
               }`}
             >
               {filterIcon(filter.label)}
@@ -167,15 +167,13 @@ export function HomeStarsPanelView({
           ) : null}
           {panel.cards.length > 0 ? (
             panel.cards.map((card) => {
-              const collectionCard = isCollectionCard(card)
               const initiativeCard = isInitiativeCard(card)
               const reportCard = isReportCard(card)
-              const goldCard = collectionCard && !initiativeCard
 
               return (
                 <article
                   key={`${card.itemType}-${card.id}`}
-                  className={`overflow-hidden ${goldCard ? "atlas-snippet-gold-card" : "atlas-home-card"}`}
+                  className="atlas-home-card overflow-hidden"
                 >
                   <div className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
                     <div className="flex items-center gap-3 text-[var(--atlas-home-text-strong)]">

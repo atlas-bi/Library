@@ -10,7 +10,7 @@ export function CollectionsListCard({ collection }: { collection: CollectionList
   const excerpt = collection.description?.trim() ? truncateText(collection.description) : null
 
   return (
-    <article className="atlas-snippet-gold-card overflow-hidden">
+    <article className="atlas-home-card overflow-hidden">
       <header className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
         <Link href={href} className="atlas-home-card-title flex min-w-0 items-center gap-2">
           <span className="truncate">{collection.name}</span>
