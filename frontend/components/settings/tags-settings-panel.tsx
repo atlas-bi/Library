@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react"
 import { createTagAction, deleteTagAction } from "@/app/settings/actions"
+import { Button } from "@/components/ui/button"
 import type { TagType } from "@/lib/settings/api"
 import type { ParameterDto } from "@/lib/settings/types"
 
@@ -126,14 +127,15 @@ function TagSection({ title, tagType, initialItems, hasDescription = false }: Ta
             onChange={(e) => setNewDesc(e.target.value)}
           />
         )}
-        <button
-          className="px-4 py-1.5 bg-primary text-primary-foreground rounded-r border border-primary text-[13px] font-medium hover:bg-brand-800 transition-colors disabled:opacity-50"
+        <Button
           type="submit"
+          size="sm"
+          className="rounded-l-none rounded-r-md"
           aria-label={`Add ${title}`}
           disabled={isPending}
         >
           Add
-        </button>
+        </Button>
       </form>
     </div>
   )

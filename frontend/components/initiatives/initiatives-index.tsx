@@ -83,14 +83,12 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
 
       {canCreateInitiative && (
         <div className="mb-6">
-          <Link href="/initiatives/new">
-            <Button
-              variant="outline"
-              className="h-10 rounded-[4px] border-[#dbdbdb] bg-white px-4 text-[1rem] font-normal text-[#363636] shadow-none hover:border-[#b5b5b5] hover:text-[#363636]"
-            >
-              <span className="mr-2 text-gray-500">+</span> Create an Initiative
-            </Button>
-          </Link>
+          <Button asChild>
+            <Link href="/initiatives/new">
+              <span className="mr-2 text-base font-bold leading-none">+</span>
+              <span>Create an Initiative</span>
+            </Link>
+          </Button>
         </div>
       )}
 

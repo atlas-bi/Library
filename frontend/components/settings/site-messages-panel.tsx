@@ -3,6 +3,7 @@
 import { Trash2 } from "lucide-react"
 import { useState, useTransition } from "react"
 import { addSiteMessageAction, deleteSiteMessageAction } from "@/app/settings/actions"
+import { Button } from "@/components/ui/button"
 import type { SiteMessageDto } from "@/lib/settings/types"
 
 interface Props {
@@ -79,13 +80,9 @@ export function SiteMessagesPanel({ initialMessages }: Props) {
             onChange={(e) => setNewDesc(e.target.value)}
           />
         </div>
-        <button
-          className="h-10 px-4 py-2 bg-blue-500 text-white rounded-md text-sm font-medium hover:bg-blue-600 transition-colors disabled:opacity-50"
-          type="submit"
-          disabled={isPending}
-        >
+        <Button type="submit" size="sm" disabled={isPending}>
           Add
-        </button>
+        </Button>
       </form>
 
       <div className="overflow-x-auto border border-slate-200 rounded-md">

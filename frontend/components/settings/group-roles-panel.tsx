@@ -3,6 +3,7 @@
 import { Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useCallback, useState, useTransition } from "react"
+import { Button } from "@/components/ui/button"
 import {
   addGroupRoleAction,
   removeGroupRoleAction,
@@ -129,13 +130,9 @@ export function GroupRolesPanel({ initialAssignments, availableRoles }: Props) {
             </select>
           </div>
 
-          <button
-            className="px-4 py-2 bg-blue-500 text-white rounded-md text-sm font-medium hover:bg-blue-600 transition-colors disabled:opacity-50"
-            type="submit"
-            disabled={isPending}
-          >
+          <Button type="submit" size="sm" disabled={isPending}>
             Save
-          </button>
+          </Button>
         </form>
       </div>
 

@@ -3,6 +3,7 @@
 import { RefreshCw } from "lucide-react"
 import { useState, useTransition } from "react"
 import { updateEtlAction, updateThemeAction } from "@/app/settings/actions"
+import { Button } from "@/components/ui/button"
 
 interface EtlThemePanelProps {
   initialEtl: string | null
@@ -102,14 +103,9 @@ export function EtlThemePanel({
           </div>
 
           <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={handleSaveEtl}
-              disabled={isPending}
-              className="px-4 py-2 bg-blue-500 text-white rounded-md text-sm font-medium hover:bg-blue-600 transition-colors disabled:opacity-50"
-            >
+            <Button type="button" size="sm" onClick={handleSaveEtl} disabled={isPending}>
               Save ETL
-            </button>
+            </Button>
             {defaultEtl !== null && (
               <button
                 type="button"
@@ -163,14 +159,9 @@ export function EtlThemePanel({
             />
           </div>
 
-          <button
-            type="button"
-            onClick={handleSaveTheme}
-            disabled={isPending}
-            className="px-4 py-2 bg-blue-500 text-white rounded-md text-sm font-medium hover:bg-blue-600 transition-colors disabled:opacity-50"
-          >
+          <Button type="button" size="sm" onClick={handleSaveTheme} disabled={isPending}>
             Save Theme
-          </button>
+          </Button>
         </div>
       )}
     </div>
