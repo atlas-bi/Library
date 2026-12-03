@@ -14,8 +14,8 @@ export function ReportMaintenanceSection({
 
   return (
     <section id="maintenance" className="space-y-4 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Maintenance</h2>
-      <div className="overflow-hidden rounded-md border border-[var(--atlas-home-border-soft)]">
+      <h2 className="text-2xl font-semibold text-foreground">Maintenance</h2>
+      <div className="overflow-hidden rounded-md border border-border">
         {logs.map((log) => {
           const maintainer = log.maintainer
           const maintainerLabel =
@@ -24,7 +24,7 @@ export function ReportMaintenanceSection({
           return (
             <div
               key={log.id}
-              className="border-b border-[var(--atlas-home-border-soft)] px-4 py-3 text-sm last:border-b-0"
+              className="border-b border-border px-4 py-3 text-sm last:border-b-0"
             >
               <div>
                 {maintainer && canViewUserProfiles ? (

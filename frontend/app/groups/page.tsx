@@ -160,13 +160,13 @@ export default async function GroupsPage({
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for groups..">
-      <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-        <div className="text-sm text-[var(--atlas-home-muted)]">
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
+      <div className="mb-6 space-y-4 border-b border-border pb-6">
+        <div className="text-sm text-muted-foreground">
+          <Link href="/" className="text-primary hover:underline">
             Home
           </Link>
-          <span className="mx-2 text-[var(--atlas-home-muted)]">/</span>
-          <Link href="/groups" className="text-[var(--atlas-home-link)] hover:underline">
+          <span className="mx-2 text-muted-foreground">/</span>
+          <Link href="/groups" className="text-primary hover:underline">
             Groups
           </Link>
         </div>
@@ -241,9 +241,9 @@ async function GroupsListView({ shellProps }: { shellProps: ShellProps }) {
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for groups..">
-      <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-        <div className="text-sm text-[var(--atlas-home-muted)]">
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
+      <div className="mb-6 space-y-4 border-b border-border pb-6">
+        <div className="text-sm text-muted-foreground">
+          <Link href="/" className="text-primary hover:underline">
             Home
           </Link>
         </div>

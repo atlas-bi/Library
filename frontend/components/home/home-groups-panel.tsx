@@ -4,7 +4,7 @@ import type { HomeGroupsPanel } from "@/lib/home/types"
 export function HomeGroupsPanelView({ panel }: { panel: HomeGroupsPanel }) {
   if (panel.rows.length === 0) {
     return (
-      <div className="atlas-home-card p-6 text-sm text-[var(--atlas-home-text)]">
+      <div className="atlas-home-card p-6 text-sm text-foreground">
         {panel.emptyMessage}
       </div>
     )
@@ -13,7 +13,7 @@ export function HomeGroupsPanelView({ panel }: { panel: HomeGroupsPanel }) {
   return (
     <div className="atlas-home-card overflow-hidden">
       <table className="atlas-home-table">
-        <thead className="bg-transparent text-[var(--atlas-home-title)]">
+        <thead className="bg-transparent text-foreground">
           <tr>
             <th className="px-4 py-3 font-semibold">Group Name</th>
             <th className="px-4 py-3 font-semibold">Type</th>
@@ -23,7 +23,7 @@ export function HomeGroupsPanelView({ panel }: { panel: HomeGroupsPanel }) {
         <tbody>
           {panel.rows.map((row) => (
             <tr key={row.id}>
-              <td className="px-4 py-3 font-semibold text-[var(--atlas-home-title)]">
+              <td className="px-4 py-3 font-semibold text-foreground">
                 {row.href ? (
                   <Link href={row.href} className="hover:underline">
                     {row.name}

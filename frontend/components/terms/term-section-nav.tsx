@@ -20,11 +20,11 @@ export function TermSectionNav({
         {links.map((link, index) => (
           <li key={link.href} className="flex items-center">
             {index > 0 ? (
-              <span className="mx-2 text-[var(--atlas-home-muted-light)]">/</span>
+              <span className="mx-2 text-muted-foreground">/</span>
             ) : null}
             <a
               href={link.href}
-              className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)] hover:underline"
+              className="text-primary hover:text-brand-800 hover:underline"
             >
               {link.label}
             </a>

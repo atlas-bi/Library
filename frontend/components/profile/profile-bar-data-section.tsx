@@ -67,11 +67,11 @@ export function ProfileBarDataSection({
               <tr key={item.key || idx} className="group">
                 <td className="py-2 pr-2 align-middle max-w-[150px] md:max-w-[200px] truncate">
                   {item.href ? (
-                    <Link href={item.href} className="font-medium text-[var(--atlas-home-link,theme(colors.blue.600))] hover:underline">
+                    <Link href={item.href} className="font-medium text-primary hover:underline">
                       {label}
                     </Link>
                   ) : (
-                    <span className="font-medium text-[var(--atlas-home-link,theme(colors.blue.600))]">{label}</span>
+                    <span className="font-medium text-primary">{label}</span>
                   )}
                 </td>
                 

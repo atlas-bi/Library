@@ -39,7 +39,7 @@ export function ReportCubeDownloadButton({ report }: { report: ReportDetail }) {
         disabled={pending}
         onClick={() => void handleDownload()}
       >
-        <Download className="size-6 text-[var(--atlas-home-link)]" strokeWidth={1.5} />
+        <Download className="size-6 text-primary" strokeWidth={1.5} />
         <span className="sr-only">Download cube connection file</span>
       </RailTooltipButton>
       {error ? (

@@ -26,18 +26,18 @@ function RecentUpdatesList({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-medium uppercase tracking-wide text-[var(--atlas-home-muted)]">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         {title}
       </p>
       {section.failed ? (
-        <p className="text-sm text-[var(--atlas-home-text)]">Unable to load {title.toLowerCase()}.</p>
+        <p className="text-sm text-foreground">Unable to load {title.toLowerCase()}.</p>
       ) : section.items.length === 0 ? (
-        <p className="text-sm text-[var(--atlas-home-muted)]">{emptyLabel}</p>
+        <p className="text-sm text-muted-foreground">{emptyLabel}</p>
       ) : (
         <ul className="space-y-2 text-sm">
           {section.items.map((item) => (
             <li key={item.id}>
-              <Link href={hrefForId(item.id)} className="text-[var(--atlas-home-link)] hover:underline">
+              <Link href={hrefForId(item.id)} className="text-primary hover:underline">
                 {formatRecentUpdateName(item.name)}
               </Link>
             </li>
@@ -53,7 +53,7 @@ export function HomeRecentUpdatesView({ status, data, error }: HomeRecentUpdates
     return (
       <aside
         aria-label="Recent updates"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-muted)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-muted-foreground"
       >
         Loading recent updates…
       </aside>
@@ -64,13 +64,13 @@ export function HomeRecentUpdatesView({ status, data, error }: HomeRecentUpdates
     return (
       <aside
         aria-label="Recent updates"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-text)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-foreground"
       >
         {error === "auth_required" ? (
           <>
             <a
               href="/auth/login"
-              className="font-medium text-[var(--atlas-home-link)] hover:underline"
+              className="font-medium text-primary hover:underline"
             >
               Sign in
             </a>{" "}
@@ -87,7 +87,7 @@ export function HomeRecentUpdatesView({ status, data, error }: HomeRecentUpdates
     return (
       <aside
         aria-label="Recent updates"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-muted)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-muted-foreground"
       >
         No recent updates to show.
       </aside>
@@ -106,7 +106,7 @@ export function HomeRecentUpdatesView({ status, data, error }: HomeRecentUpdates
     return (
       <aside
         aria-label="Recent updates"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-muted)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-muted-foreground"
       >
         No recent updates to show.
       </aside>
@@ -116,9 +116,9 @@ export function HomeRecentUpdatesView({ status, data, error }: HomeRecentUpdates
   return (
     <aside
       aria-label="Recent updates"
-      className="sticky top-20 self-start space-y-4 rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4"
+      className="sticky top-20 self-start space-y-4 rounded-md border border-border bg-white p-4"
     >
-      <h4 className="text-sm font-semibold text-[var(--atlas-home-text-strong)]">Recent Updates</h4>
+      <h4 className="text-sm font-semibold text-foreground">Recent Updates</h4>
 
       <RecentUpdatesList
         title="Reports"

@@ -89,8 +89,8 @@ export function HomeStarsPanelView({
     <section className="space-y-5">
       {showQuickFilterBar ? (
         <div className="my-4 flex flex-wrap items-center gap-4">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--atlas-home-text-strong)]">
-            <Search className="h-4 w-4 text-[var(--atlas-home-muted)]" strokeWidth={1.8} />
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Search className="h-4 w-4 text-muted-foreground" strokeWidth={1.8} />
             <strong>Quick Filter</strong>
           </div>
           <input
@@ -112,7 +112,7 @@ export function HomeStarsPanelView({
                 onTypeFilterChange?.(filter.id)
               }}
               className={`atlas-home-filter-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
-                selectedTypeFilter === filter.id ? "ring-2 ring-[var(--atlas-home-link)]" : ""
+                selectedTypeFilter === filter.id ? "ring-2 ring-primary" : ""
               }`}
             >
               {filterIcon(filter.label)}
@@ -136,12 +136,12 @@ export function HomeStarsPanelView({
                   onClick={() => {
                     onFolderChange?.(folder.id)
                   }}
-                  className={`atlas-home-card relative w-full border px-4 py-4 text-left text-[var(--atlas-home-text)] ${
-                    isActive ? "border-[var(--atlas-home-link)] font-bold" : "border-transparent font-medium"
+                  className={`atlas-home-card relative w-full border px-4 py-4 text-left text-foreground ${
+                    isActive ? "border-primary font-bold" : "border-transparent font-medium"
                   }`}
                 >
                   <span className="inline-flex items-center gap-3">
-                    <span className="relative inline-flex text-[var(--atlas-home-text)]">
+                    <span className="relative inline-flex text-foreground">
                       {index === 0 ? (
                         <FolderOpen className="h-5 w-5" strokeWidth={1.8} />
                       ) : (
@@ -161,7 +161,7 @@ export function HomeStarsPanelView({
 
         <div className="space-y-4">
           {panel.isSuggestionFallback && panel.suggestionHeading ? (
-            <h3 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">
+            <h3 className="text-2xl font-semibold text-foreground">
               {panel.suggestionHeading}
             </h3>
           ) : null}
@@ -177,8 +177,8 @@ export function HomeStarsPanelView({
                   key={`${card.itemType}-${card.id}`}
                   className={`overflow-hidden ${goldCard ? "atlas-snippet-gold-card" : "atlas-home-card"}`}
                 >
-                  <div className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
-                    <div className="flex items-center gap-3 text-[var(--atlas-home-text-strong)]">
+                  <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
+                    <div className="flex items-center gap-3 text-foreground">
                       {reportCard ? (
                         card.canRun && card.runUrl ? (
                           <a
@@ -186,14 +186,14 @@ export function HomeStarsPanelView({
                             target="_blank"
                             rel="noreferrer"
                             aria-label="Run report"
-                            className="inline-flex cursor-pointer items-center text-[var(--atlas-home-success)]"
+                            className="inline-flex cursor-pointer items-center text-success"
                           >
                             <PlayCircle className="h-8 w-8" strokeWidth={1.5} />
                           </a>
                         ) : (
                           <span
                             title={card.runDisabledReason ?? "Run report unavailable"}
-                            className="inline-flex items-center text-[var(--atlas-home-muted)]"
+                            className="inline-flex items-center text-muted-foreground"
                           >
                             <PlayCircle className="h-8 w-8" strokeWidth={1.5} />
                           </span>
@@ -207,7 +207,7 @@ export function HomeStarsPanelView({
                         )}
                         {card.isCertified ? (
                           <span
-                            className="inline-flex items-center gap-1 text-[var(--atlas-home-link)]"
+                            className="inline-flex items-center gap-1 text-primary"
                             title="Certified report"
                           >
                             <BadgeCheck className="h-4 w-4 fill-current" strokeWidth={1.8} />
@@ -238,15 +238,15 @@ export function HomeStarsPanelView({
                         <img
                           src={card.thumbnailUrl ?? card.placeholderImageUrl}
                           alt={`${card.title} thumbnail`}
-                          className="h-32 w-32 rounded-lg border border-[var(--atlas-home-border-soft)] object-cover"
+                          className="h-32 w-32 rounded-lg border border-border object-cover"
                         />
                       ) : (
                         <div className="atlas-home-thumbnail h-32 w-32 rounded-lg" />
                       )}
                     </div>
-                    <div className="flex min-h-24 flex-col justify-between gap-3 text-sm font-medium leading-6 text-[var(--atlas-home-text)]">
+                    <div className="flex min-h-24 flex-col justify-between gap-3 text-sm font-medium leading-6 text-foreground">
                       <p>{card.description}</p>
-                      <div className="text-sm text-[var(--atlas-home-link)]">
+                      <div className="text-sm text-primary">
                         {card.canOpenDetails ? (
                           <Link href={card.href} className="hover:underline">
                             read more
@@ -263,7 +263,7 @@ export function HomeStarsPanelView({
               )
             })
           ) : (
-            <div className="atlas-home-card min-h-[72px] px-6 py-6 text-sm text-[var(--atlas-home-text)]">
+            <div className="atlas-home-card min-h-[72px] px-6 py-6 text-sm text-foreground">
               {panel.emptyMessage}
             </div>
           )}

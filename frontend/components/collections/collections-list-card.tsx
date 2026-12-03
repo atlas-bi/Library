@@ -11,11 +11,11 @@ export function CollectionsListCard({ collection }: { collection: CollectionList
 
   return (
     <article className="atlas-snippet-gold-card overflow-hidden">
-      <header className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
         <Link href={href} className="atlas-home-card-title flex min-w-0 items-center gap-2">
           <span className="truncate">{collection.name}</span>
           <span
-            className="inline-flex shrink-0 items-center text-[var(--atlas-home-link)]"
+            className="inline-flex shrink-0 items-center text-primary"
             title="Certified collection"
           >
             <BadgeCheck className="h-4 w-4 fill-current" strokeWidth={1.8} />
@@ -31,21 +31,21 @@ export function CollectionsListCard({ collection }: { collection: CollectionList
           <img
             src="/img/report_placeholder_128x128.png"
             alt={`${collection.name} thumbnail`}
-            className="h-32 w-32 rounded-lg border border-[var(--atlas-home-border-soft)] object-cover"
+            className="h-32 w-32 rounded-lg border border-border object-cover"
             loading="lazy"
           />
         </div>
         <Link
           href={href}
-          className="flex min-h-24 flex-col justify-between gap-3 text-sm font-medium leading-6 text-[var(--atlas-home-text)] hover:text-[var(--atlas-home-text)]"
+          className="flex min-h-24 flex-col justify-between gap-3 text-sm font-medium leading-6 text-foreground hover:text-foreground"
         >
           <p>
             {excerpt ? (
               <>
-                {excerpt} <span className="text-[var(--atlas-home-link)]">read more</span>
+                {excerpt} <span className="text-primary">read more</span>
               </>
             ) : (
-              <span className="text-[var(--atlas-home-link)]">Open to view details.</span>
+              <span className="text-primary">Open to view details.</span>
             )}
           </p>
         </Link>

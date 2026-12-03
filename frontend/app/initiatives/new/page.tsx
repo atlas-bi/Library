@@ -24,7 +24,7 @@ export default async function NewInitiativePage() {
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Access Denied</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)]">
+        <p className="text-sm text-muted-foreground">
           You do not have permission to create initiatives.
         </p>
         <Button asChild className="mt-6" variant="outline">

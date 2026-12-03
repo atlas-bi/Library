@@ -61,7 +61,7 @@ export default async function TermsPage({
       return (
         <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
           <h1 className="atlas-home-heading">Term not found</h1>
-          <p className="text-sm text-[var(--atlas-home-muted)]">Missing or invalid term id.</p>
+          <p className="text-sm text-muted-foreground">Missing or invalid term id.</p>
           <Button asChild className="mt-6" variant="outline">
             <Link href="/terms">Back to terms</Link>
           </Button>
@@ -104,16 +104,16 @@ export default async function TermsPage({
 
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
-        <div className="mb-4 text-sm text-[var(--atlas-home-muted)]">
-          <Link href={`/terms?id=${term.id}`} className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)]">
+        <div className="mb-4 text-sm text-muted-foreground">
+          <Link href={`/terms?id=${term.id}`} className="text-primary hover:text-brand-800">
             {term.name}
           </Link>
           <span className="mx-2">/</span>
-          <Link href="/terms" className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)]">
+          <Link href="/terms" className="text-primary hover:text-brand-800">
             Terms
           </Link>
           <span className="mx-2">/</span>
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)]">
+          <Link href="/" className="text-primary hover:text-brand-800">
             Home
           </Link>
         </div>
@@ -228,12 +228,12 @@ export default async function TermsPage({
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
-      <div className="mb-4 text-sm text-[var(--atlas-home-muted)]">
-        <Link href="/terms" className="text-[var(--atlas-home-link)] hover:underline">
+      <div className="mb-4 text-sm text-muted-foreground">
+        <Link href="/terms" className="text-primary hover:underline">
           Terms
         </Link>
         <span className="mx-1.5">/</span>
-        <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
+        <Link href="/" className="text-primary hover:underline">
           Home
         </Link>
       </div>
@@ -253,7 +253,7 @@ export default async function TermsPage({
       </header>
 
       {list.items.length === 0 ? (
-        <p className="mt-4 text-sm text-[var(--atlas-home-muted)]">No terms found.</p>
+        <p className="mt-4 text-sm text-muted-foreground">No terms found.</p>
       ) : (
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {list.items.map((item) => (

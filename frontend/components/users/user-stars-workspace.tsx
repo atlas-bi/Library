@@ -224,7 +224,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
   if (stars.items.length === 0 && stars.suggestedReports.length > 0) {
     return (
       <div className="space-y-4">
-        <h3 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">
+        <h3 className="text-2xl font-semibold text-foreground">
           You don&apos;t have any favorites! Here&apos;s some reports you&apos;ve used.
         </h3>
         <div className="grid gap-4 md:grid-cols-2">
@@ -263,7 +263,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
 
   if (stars.items.length === 0) {
     return (
-      <div className="atlas-home-card min-h-[72px] px-6 py-6 text-sm text-[var(--atlas-home-text)]">
+      <div className="atlas-home-card min-h-[72px] px-6 py-6 text-sm text-foreground">
         You don&apos;t have any favorites! Search to get started.
       </div>
     )
@@ -273,8 +273,8 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
     <div className={cn("space-y-5", isPending && "opacity-70")}>
       {quickFilters.length > 0 ? (
         <div className="my-4 flex flex-wrap items-center gap-4">
-          <div className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--atlas-home-text-strong)]">
-            <Search className="h-4 w-4 text-[var(--atlas-home-muted)]" strokeWidth={1.8} />
+          <div className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Search className="h-4 w-4 text-muted-foreground" strokeWidth={1.8} />
             Quick Filter
           </div>
           <Input
@@ -309,10 +309,10 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
               "atlas-home-card relative w-full border border-transparent px-4 py-4 text-left transition-colors",
               folderFilter === "all"
                 ? "font-bold"
-                : "font-medium hover:bg-[var(--atlas-home-surface-muted)]",
+                : "font-medium hover:bg-muted",
             )}
           >
-            <span className="inline-flex items-center gap-3 text-[var(--atlas-home-text)]">
+            <span className="inline-flex items-center gap-3 text-foreground">
               <FolderOpen className="h-5 w-5" strokeWidth={1.8} />
               All
             </span>
@@ -329,10 +329,10 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
                 "atlas-home-card relative w-full border border-transparent px-4 py-4 text-left transition-colors",
                 folderFilter === "unsorted"
                   ? "font-bold"
-                  : "font-medium hover:bg-[var(--atlas-home-surface-muted)]",
+                  : "font-medium hover:bg-muted",
               )}
             >
-              <span className="inline-flex items-center gap-3 text-[var(--atlas-home-text)]">
+              <span className="inline-flex items-center gap-3 text-foreground">
                 <Folder className="h-5 w-5" strokeWidth={1.8} />
                 Unsorted
               </span>
@@ -351,10 +351,10 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
                   "atlas-home-card relative w-full border border-transparent px-4 py-4 text-left transition-colors",
                   folderFilter === folder.id
                     ? "font-bold"
-                    : "font-medium hover:bg-[var(--atlas-home-surface-muted)]",
+                    : "font-medium hover:bg-muted",
                 )}
               >
-                <span className="inline-flex items-center gap-3 text-[var(--atlas-home-text)]">
+                <span className="inline-flex items-center gap-3 text-foreground">
                   <Folder className="h-5 w-5" strokeWidth={1.8} />
                   {folder.name?.trim() || `Folder ${folder.id}`}
                 </span>
@@ -408,7 +408,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
 
           {stars.canEditWorkspace && stars.permissions.canCreateFolders ? (
             <div className="atlas-home-card space-y-2 p-3">
-              <div className="text-sm font-medium text-[var(--atlas-home-text-strong)]">
+              <div className="text-sm font-medium text-foreground">
                 New folder
               </div>
               <Input
@@ -425,7 +425,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
 
           {renameFolderId != null ? (
             <div className="atlas-home-card space-y-2 p-3">
-              <div className="text-sm font-medium text-[var(--atlas-home-text-strong)]">
+              <div className="text-sm font-medium text-foreground">
                 Rename folder
               </div>
               <Input
@@ -493,7 +493,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
               </div>
             ))
           ) : (
-            <div className="atlas-home-card px-6 py-7 text-sm text-[var(--atlas-home-text)]">
+            <div className="atlas-home-card px-6 py-7 text-sm text-foreground">
               No favorites match the current filters.
             </div>
           )}
