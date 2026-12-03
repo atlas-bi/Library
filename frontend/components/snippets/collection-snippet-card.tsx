@@ -12,7 +12,6 @@ export function CollectionSnippetCard({ collection }: { collection: CollectionLi
 
   return (
     <SnippetMediaCard
-      variant="collection"
       title={collection.name}
       href={href}
       tags={["collection"]}

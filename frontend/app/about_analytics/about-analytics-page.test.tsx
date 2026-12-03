@@ -46,10 +46,11 @@ describe("AboutAnalyticsPage", () => {
 
   it("renders the page heading", async () => {
     getCurrentUserMock.mockResolvedValue(null)
-    render(await AboutAnalyticsPage())
-    expect(
-      screen.getByRole("heading", { level: 1, name: "Analytics Cheat Sheet" }),
-    ).toBeInTheDocument()
+    const { container } = render(await AboutAnalyticsPage())
+    const heading = screen.getByRole("heading", { level: 1, name: "Analytics Cheat Sheet" })
+    expect(heading).toBeInTheDocument()
+    expect(heading).toHaveClass("atlas-home-heading")
+    expect(container.querySelector("#data-sources-heading")).toHaveClass("atlas-home-heading")
   })
 
   it("renders the Data Sources section", async () => {
