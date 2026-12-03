@@ -18,7 +18,7 @@ export function ReportDescriptionSection({ report }: { report: ReportDetail }) {
 
   return (
     <section id="description" className="space-y-4 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Description</h2>
+      <h2 className="text-2xl font-semibold text-foreground">Description</h2>
       {sections.map((section) => (
         <div key={section.title} className="space-y-2">
           <h3 className="text-lg font-semibold">{section.title}</h3>
@@ -28,10 +28,10 @@ export function ReportDescriptionSection({ report }: { report: ReportDetail }) {
       {parameters.length > 0 ? (
         <div className="space-y-2">
           <h3 className="text-lg font-semibold">Parameters</h3>
-          <div className="overflow-x-auto rounded-md border border-[var(--atlas-home-border-soft)]">
+          <div className="overflow-x-auto rounded-md border border-border">
             <table className="min-w-full text-sm" aria-label="report parameters">
               <thead>
-                <tr className="border-b border-[var(--atlas-home-border-soft)]">
+                <tr className="border-b border-border">
                   <th className="px-3 py-2 text-left font-medium">Name</th>
                   {showValueColumn ? (
                     <th className="px-3 py-2 text-left font-medium">Value</th>
@@ -40,7 +40,7 @@ export function ReportDescriptionSection({ report }: { report: ReportDetail }) {
               </thead>
               <tbody>
                 {parameters.map((parameter) => (
-                  <tr key={parameter.id} className="border-b border-[var(--atlas-home-border-soft)] last:border-b-0">
+                  <tr key={parameter.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-2">{parameter.name}</td>
                     {showValueColumn ? <td className="px-3 py-2">{parameter.value}</td> : null}
                   </tr>

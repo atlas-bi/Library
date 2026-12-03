@@ -22,7 +22,7 @@ function QueryCode({ text }: { text: string }) {
           <li key={`${index}-${line}`} className="grid grid-cols-[2.5rem_minmax(0,1fr)]">
             <span
               aria-hidden
-              className="select-none border-r border-[var(--atlas-home-border-soft)] px-2 text-right font-mono text-muted-foreground"
+              className="select-none border-r border-border px-2 text-right font-mono text-muted-foreground"
             >
               {index + 1}
             </span>
@@ -44,7 +44,7 @@ function PrimaryQueryBlock({
   const text = queryText(query)
 
   return (
-    <div className="space-y-3 rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4">
+    <div className="space-y-3 rounded-md border border-border bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-semibold">
           Query #{index + 1} | {query.name ?? `Query ${query.id}`}
@@ -52,7 +52,7 @@ function PrimaryQueryBlock({
         {text ? (
           <button
             type="button"
-            className="rounded-md border border-[var(--atlas-home-border-soft)] px-3 py-1.5 text-sm hover:bg-muted/40"
+            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted/40"
             onClick={() => void copyQueryText(text)}
           >
             Copy Query
@@ -75,7 +75,7 @@ function ComponentQueryBlock({ query }: { query: ReportQueryItem }) {
       : ""
 
   return (
-    <div className="space-y-3 rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4">
+    <div className="space-y-3 rounded-md border border-border bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-semibold">
           <Link href={`/reports?id=${reportId}`} className="text-link hover:underline">
@@ -86,7 +86,7 @@ function ComponentQueryBlock({ query }: { query: ReportQueryItem }) {
         {text ? (
           <button
             type="button"
-            className="rounded-md border border-[var(--atlas-home-border-soft)] px-3 py-1.5 text-sm hover:bg-muted/40"
+            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted/40"
             onClick={() => void copyQueryText(text)}
           >
             Copy Query
@@ -106,7 +106,7 @@ export function ReportQuerySection({ report }: { report: ReportDetail }) {
 
   return (
     <section id="query" className="space-y-4 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Query</h2>
+      <h2 className="text-2xl font-semibold text-foreground">Query</h2>
       <div className="space-y-4">
         {queries.map((query, index) => (
           <PrimaryQueryBlock key={query.id} query={query} index={index} />

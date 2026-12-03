@@ -24,7 +24,7 @@ export function TermsListCard({
 
   return (
     <article className="atlas-home-card atlas-snippet-card flex flex-col overflow-hidden border border-transparent transition-colors hover:border-sky-400">
-      <header className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2">
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
         <SnippetCardTitle
           title={term.name}
           href={href}
@@ -48,7 +48,7 @@ export function TermsListCard({
               <img
                 src="/img/report_placeholder_128x128.png"
                 alt={`${term.name} thumbnail`}
-                className="h-32 w-32 rounded-lg border border-[var(--atlas-home-border-soft)] object-cover"
+                className="h-32 w-32 rounded-lg border border-border object-cover"
                 loading="lazy"
               />
             </picture>
@@ -56,15 +56,15 @@ export function TermsListCard({
           <div className="flex flex-col flex-1 min-w-0 min-h-[96px]">
             <Link
               href={href}
-          className="text-sm font-medium leading-6 text-[var(--atlas-home-text)] hover:text-[var(--atlas-home-text)]"
+          className="text-sm font-medium leading-6 text-foreground hover:text-foreground"
             >
               <p>
                 {excerpt ? (
                   <>
-                {excerpt} <span className="text-[var(--atlas-home-link)] hover:underline">read more</span>
+                {excerpt} <span className="text-primary hover:underline">read more</span>
                   </>
                 ) : (
-              <span className="text-[var(--atlas-home-link)] hover:underline">Open to view details.</span>
+              <span className="text-primary hover:underline">Open to view details.</span>
                 )}
               </p>
             </Link>
@@ -72,8 +72,8 @@ export function TermsListCard({
         </div>
       </div>
 
-      <footer className="grid grid-cols-2 border-t border-[var(--atlas-home-border-soft)] bg-[#fafafa]">
-        <div className="flex items-center justify-center border-r border-[var(--atlas-home-border-soft)] p-0">
+      <footer className="grid grid-cols-2 border-t border-border bg-[#fafafa]">
+        <div className="flex items-center justify-center border-r border-border p-0">
           <StarToggleButton
             type="term"
             id={term.id}
@@ -82,7 +82,7 @@ export function TermsListCard({
             variant="card-footer"
           />
         </div>
-        <div className="flex items-center justify-center text-[var(--atlas-home-muted)] divide-x divide-[var(--atlas-home-border-soft)]">
+        <div className="flex items-center justify-center text-muted-foreground divide-x divide-border">
           {canOpenProfile && (
             <EntityProfileSheet entityName={term.name} entityLabel="term profile" variant="footer">
               <ProfileAnalyticsPanel

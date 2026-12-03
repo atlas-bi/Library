@@ -12,11 +12,11 @@ export function ReportSectionNav({ links }: { links: ReportSectionLink[] }) {
         {links.map((link, index) => (
           <li key={link.href}>
             {index > 0 ? (
-              <span className="mx-1.5 text-[var(--atlas-home-muted-light)]">/</span>
+              <span className="mx-1.5 text-muted-foreground">/</span>
             ) : null}
             <a
               href={link.href}
-              className="text-[0.9rem] text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)] hover:underline"
+              className="text-[0.9rem] text-primary hover:text-brand-800 hover:underline"
             >
               {link.label}
             </a>

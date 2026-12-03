@@ -28,17 +28,22 @@ export default async function AboutAnalyticsPage() {
 
   return (
     <LibraryShell {...shellProps}>
-      <article className="about-analytics-content mx-auto max-w-3xl py-6 text-sm leading-relaxed text-[var(--atlas-home-text)]">
-        <h1 className="atlas-home-heading mb-6">Analytics Cheat Sheet</h1>
+      <article className="about-analytics-content mx-auto max-w-3xl py-6 text-sm leading-relaxed text-foreground">
+        <h1 className="atlas-home-heading mb-6 text-3xl font-bold text-foreground">
+          Analytics Cheat Sheet
+        </h1>
 
         {/* ── Data Sources ─────────────────────────────────────────── */}
         <section aria-labelledby="data-sources-heading" className="mb-8">
-          <h2 id="data-sources-heading" className="atlas-home-heading mb-4 text-3xl">
+          <h2
+            id="data-sources-heading"
+            className="atlas-home-heading mb-4 text-2xl font-semibold text-foreground"
+          >
             Data Sources
           </h2>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">Chronicles</h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Chronicles</h3>
             <p className="mb-1 font-medium italic">Real-time production database</p>
             <p>
               Chronicles is the Epic production system, the database management system that
@@ -51,7 +56,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">Clarity</h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Clarity</h3>
             <p className="mb-1 font-medium italic">Operational data store</p>
             <p>
               Clarity extracts data from Chronicles and loads it to a dedicated reporting server.
@@ -62,7 +67,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">Caboodle</h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Caboodle</h3>
             <p className="mb-1 font-medium italic">Enterprise data warehouse</p>
             <p>
               Caboodle, an enterprise data warehouse platform, brings together information from
@@ -74,7 +79,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">
+            <h3 className="mb-1 text-lg font-semibold text-primary">
               Other Third-Party Sources
             </h3>
             <p>
@@ -93,7 +98,7 @@ export default async function AboutAnalyticsPage() {
         <section aria-labelledby="reporting-tools-heading" className="mb-8">
           <h2
             id="reporting-tools-heading"
-            className="atlas-home-heading mb-4 text-3xl"
+            className="atlas-home-heading mb-4 text-2xl font-semibold text-foreground"
           >
             Reporting Tools
           </h2>
@@ -104,7 +109,7 @@ export default async function AboutAnalyticsPage() {
           </p>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">
+            <h3 className="mb-1 text-lg font-semibold text-primary">
               Reporting Workbench
             </h3>
             <p className="mb-1 font-medium italic">Real Time Epic-Native Reports</p>
@@ -119,7 +124,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">
+            <h3 className="mb-1 text-lg font-semibold text-primary">
               Radar Dashboards
             </h3>
             <p className="mb-1 font-medium italic">Real-Time Monitoring and Long Term Trending</p>
@@ -135,7 +140,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">
+            <h3 className="mb-1 text-lg font-semibold text-primary">
               SQL Server Reporting Service (SSRS)
             </h3>
             <p className="mb-1 font-medium italic">Custom Long Term Reports</p>
@@ -154,7 +159,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="atlas-home-heading mb-1 text-2xl">Tableau</h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Tableau</h3>
             <p className="mb-1 font-medium italic">Powerful Data Visualization</p>
             <p>
               Tableau was new to Riverside in 2020. It is a visualization platform that can
@@ -173,21 +178,21 @@ export default async function AboutAnalyticsPage() {
         <section aria-labelledby="other-tools-heading" className="mb-8">
           <h2
             id="other-tools-heading"
-            className="atlas-home-heading mb-4 text-3xl"
+            className="atlas-home-heading mb-4 text-2xl font-semibold text-foreground"
           >
             Other Tools
           </h2>
 
           <ul className="space-y-3">
             <li>
-              <span className="font-semibold text-[var(--atlas-home-text-strong)]">Cobalt</span>
+              <span className="font-semibold text-primary">Cobalt</span>
               {" \u2013 "}
               Internally developed dashboard platform that leverages the speed and power of
               Microsoft Analysis Services. Go-to tool for monitoring market conditions using
               COMPData.
             </li>
             <li>
-              <span className="font-semibold text-[var(--atlas-home-text-strong)]">Cubes</span>
+              <span className="font-semibold text-primary">Cubes</span>
               {" \u2013 "}
               Interactive data sources that can be used for self-service reporting in Excel. We have
               over 20 cubes in production covering topics such as Denials, Perioperative Services,
@@ -195,7 +200,7 @@ export default async function AboutAnalyticsPage() {
               Narcotic Orders, Accounts, AR Aging, and Payments.
             </li>
             <li>
-              <span className="font-semibold text-[var(--atlas-home-text-strong)]">SlicerDicer</span>
+              <span className="font-semibold text-primary">SlicerDicer</span>
               {" \u2013 "}
               This is Epic&rsquo;s self-service reporting tool that is built into Hyperspace.
               Similar to cubes, SlicerDicer is designed to make it easier for end users to pull data
@@ -206,7 +211,7 @@ export default async function AboutAnalyticsPage() {
               Surgical Services.
             </li>
             <li>
-              <span className="font-semibold text-[var(--atlas-home-text-strong)]">Crystal Reports</span>
+              <span className="font-semibold text-primary">Crystal Reports</span>
               {" \u2013 "}
               Crystal Reports is a tool similar to SSRS that can be used for long-term, SQL based
               reporting. Due to platform limitations and licensing costs, SSRS is the preferred
@@ -221,7 +226,7 @@ export default async function AboutAnalyticsPage() {
         <section aria-labelledby="validation-tags-heading" className="mb-8">
           <h2
             id="validation-tags-heading"
-            className="atlas-home-heading mb-2 text-3xl"
+            className="atlas-home-heading mb-2 text-2xl font-semibold text-foreground"
           >
             Validation Tags
           </h2>

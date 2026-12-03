@@ -3,13 +3,13 @@ import type { ReportListItem } from "@/lib/reports/types"
 
 export function ReportsListTable({ reports }: { reports: ReportListItem[] }) {
   if (reports.length === 0) {
-    return <p className="text-sm text-[var(--atlas-home-muted)]">No reports found.</p>
+    return <p className="text-sm text-muted-foreground">No reports found.</p>
   }
 
   return (
     <div className="atlas-home-card overflow-hidden">
       <table className="atlas-home-table">
-        <thead className="bg-transparent text-[var(--atlas-home-title)]">
+        <thead className="bg-transparent text-foreground">
           <tr>
             <th className="px-4 py-3 font-semibold">Name</th>
             <th className="px-4 py-3 font-semibold">Type</th>
@@ -21,7 +21,7 @@ export function ReportsListTable({ reports }: { reports: ReportListItem[] }) {
             const title = report.displayTitle || report.displayName || report.name
             return (
               <tr key={report.id}>
-                <td className="px-4 py-3 font-semibold text-[var(--atlas-home-title)]">
+                <td className="px-4 py-3 font-semibold text-foreground">
                   <Link href={`/reports?id=${report.id}`} className="hover:underline">
                     {title}
                   </Link>

@@ -18,7 +18,7 @@ export function UserGroupsTable({
 }) {
   if (rows.length === 0) {
     return (
-      <div className="atlas-home-card p-6 text-sm text-[var(--atlas-home-text)]">
+      <div className="atlas-home-card p-6 text-sm text-foreground">
         No groups to show.
       </div>
     )
@@ -41,7 +41,7 @@ export function UserGroupsTable({
                 {canViewGroups ? (
                   <Link
                     href={`/groups?id=${group.id}`}
-                    className="text-[var(--atlas-home-link)] hover:underline"
+                    className="text-primary hover:underline"
                   >
                     {group.name?.trim() || `Group ${group.id}`}
                   </Link>

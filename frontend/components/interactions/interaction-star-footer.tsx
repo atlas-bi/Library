@@ -5,7 +5,7 @@ import type { InteractionStarTarget } from "@/lib/interactions/resolve-star-targ
 
 export function InteractionStarFooter({ target }: { target: InteractionStarTarget }) {
   return (
-    <div className="grid border-t border-[var(--atlas-home-border-soft)] grid-cols-1">
+    <div className="grid border-t border-border grid-cols-1">
       <StarToggleButton
         type={target.type}
         id={target.type === "search" ? 0 : target.id}

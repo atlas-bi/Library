@@ -62,7 +62,7 @@ export default async function TermsPage({
       return (
         <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
           <h1 className="atlas-home-heading">Term not found</h1>
-          <p className="text-sm text-[var(--atlas-home-muted)]">Missing or invalid term id.</p>
+          <p className="text-sm text-muted-foreground">Missing or invalid term id.</p>
           <Button asChild className="mt-6" variant="outline">
             <Link href="/terms">Back to terms</Link>
           </Button>
@@ -239,7 +239,7 @@ export default async function TermsPage({
       </header>
 
       {list.items.length === 0 ? (
-        <p className="mt-4 text-sm text-[var(--atlas-home-muted)]">No terms found.</p>
+        <p className="mt-4 text-sm text-muted-foreground">No terms found.</p>
       ) : (
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {list.items.map((item) => (

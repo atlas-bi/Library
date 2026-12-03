@@ -161,7 +161,7 @@ export default async function GroupsPage({
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for groups..">
-      <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
+      <div className="mb-6 space-y-4 border-b border-border pb-6">
         <PageBreadcrumb
           items={[
             { label: "Groups", href: "/groups" },
@@ -239,7 +239,7 @@ async function GroupsListView({ shellProps }: { shellProps: ShellProps }) {
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for groups..">
-      <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
+      <div className="mb-6 space-y-4 border-b border-border pb-6">
         <PageBreadcrumb items={[{ label: "Groups" }]} />
         <h1 className="atlas-home-heading mb-0">Groups</h1>
       </div>

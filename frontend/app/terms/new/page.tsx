@@ -35,7 +35,7 @@ export default async function NewTermPage() {
     return (
       <LibraryShell {...shellProps}>
         <h1 className="atlas-home-heading text-destructive border-transparent pb-0 mb-2">Access Denied</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)] mb-6">
+        <p className="text-sm text-muted-foreground mb-6">
           You do not have permission to create terms.
         </p>
         <Button asChild variant="outline">
