@@ -6,6 +6,7 @@ import {
   deleteRoleAction,
   updateRolePermissionAction,
 } from "@/app/settings/actions"
+import { Button } from "@/components/ui/button"
 import type { PermissionDto, RoleDto } from "@/lib/settings/types"
 
 interface Props {
@@ -109,13 +110,14 @@ export function RolesPanel({ initialRoles, permissions }: Props) {
             onChange={(e) => setNewRoleName(e.target.value)}
             required
           />
-          <button
-            className="px-4 py-1.5 bg-primary text-primary-foreground rounded-r border border-primary text-[13px] font-medium hover:bg-brand-800 transition-colors disabled:opacity-50"
+          <Button
             type="submit"
+            size="sm"
+            className="rounded-l-none rounded-r-md"
             disabled={isPending}
           >
             Save
-          </button>
+          </Button>
         </div>
       </form>
 
