@@ -18,7 +18,10 @@ export function ActionRail({
     <TooltipProvider>
       <aside
         aria-label={label}
-        className={className ?? "atlas-action-rail sticky z-10 w-full max-w-full shrink-0 xl:w-[var(--atlas-action-rail-width)]"}
+        className={
+          className ??
+          "atlas-action-rail sticky z-10 h-fit w-full max-w-full shrink-0 self-start justify-self-start xl:w-[var(--atlas-action-rail-width)]"
+        }
       >
         <span className="atlas-action-rail-label">{label}</span>
         <div className="atlas-action-rail-toolbar flex w-full flex-row flex-wrap items-center justify-start gap-1 xl:flex-col xl:items-center">
