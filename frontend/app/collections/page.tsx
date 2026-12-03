@@ -143,7 +143,7 @@ export default async function CollectionsPage({
           </div>
         </div>
 
-        <div className="grid gap-10 xl:grid-cols-[4.75rem_minmax(0,1fr)]">
+        <div className="grid items-start gap-10 xl:grid-cols-[auto_minmax(0,1fr)]">
           <CollectionActionRail
             collection={collection}
             profilePanel={<ProfileAnalyticsPanel id={collection.id} type="collection" />}

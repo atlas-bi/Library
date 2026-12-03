@@ -16,9 +16,15 @@ export function ActionRail({
 }) {
   return (
     <TooltipProvider>
-      <aside aria-label={label} className={className ?? "atlas-action-rail sticky z-10 shrink-0"}>
+      <aside
+        aria-label={label}
+        className={
+          className ??
+          "atlas-action-rail sticky z-10 h-fit shrink-0 self-start justify-self-start"
+        }
+      >
         <span className="atlas-action-rail-label">{label}</span>
-        <div className="flex w-full flex-col items-center gap-1">{children}</div>
+        <div className="atlas-action-rail-stack flex flex-col items-center gap-1">{children}</div>
       </aside>
     </TooltipProvider>
   )
@@ -35,8 +41,8 @@ export function ActionRailGroup({
     <div
       className={
         separated
-          ? "atlas-action-rail-group atlas-action-rail-group-separated flex w-full flex-col items-center gap-1 pt-2"
-          : "atlas-action-rail-group flex w-full flex-col items-center gap-1"
+          ? "atlas-action-rail-group atlas-action-rail-group-separated flex w-fit flex-col items-center gap-1 pt-2"
+          : "atlas-action-rail-group flex w-fit flex-col items-center gap-1"
       }
     >
       {children}
