@@ -4,7 +4,6 @@ import { Award, ImageIcon } from "lucide-react"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 
 export function SnippetThumbnail({
@@ -43,6 +42,46 @@ export function SnippetThumbnail({
   )
 }
 
+function SnippetCardTitle({
+  title,
+  href,
+  showCertified,
+}: {
+  title: string
+  href?: string
+  showCertified?: boolean
+}) {
+  const slash = (
+    <span className="shrink-0 text-[var(--atlas-home-muted)]" aria-hidden>
+      /
+    </span>
+  )
+  const certified = showCertified ? (
+    <Award className="ml-1.5 inline size-4 text-info" aria-label="Certified" />
+  ) : null
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className="atlas-home-card-title flex min-w-0 items-baseline gap-1 hover:underline"
+      >
+        {slash}
+        <span className="min-w-0 truncate">{title}</span>
+        {certified}
+      </Link>
+    )
+  }
+
+  return (
+    <span className="atlas-home-card-title flex min-w-0 items-baseline gap-1">
+      {slash}
+      <span className="min-w-0 truncate">{title}</span>
+      {certified}
+    </span>
+  )
+}
+
 export function SnippetMediaCard({
   title,
   href,
@@ -51,7 +90,6 @@ export function SnippetMediaCard({
   footer,
   headerLeading,
   showCertified = false,
-  variant = "default",
   imageSrc,
   imageFallbackSrc,
   imageAlt,
@@ -63,40 +101,23 @@ export function SnippetMediaCard({
   footer?: ReactNode
   headerLeading?: ReactNode
   showCertified?: boolean
-  variant?: "default" | "collection"
   imageSrc?: string
   imageFallbackSrc?: string
   imageAlt?: string
 }) {
-  const titleNode = href ? (
-    <Link href={href} className="atlas-home-card-title hover:underline">
-      {title}
-      {showCertified ? (
-        <Award className="ml-1.5 inline size-4 text-info" aria-label="Certified" />
-      ) : null}
-    </Link>
-  ) : (
-    <span className="atlas-home-card-title">
-      {title}
-      {showCertified ? (
-        <Award className="ml-1.5 inline size-4 text-info" aria-label="Certified" />
-      ) : null}
-    </span>
-  )
-
   return (
-    <Card
+    <article
       className={cn(
-        "h-full overflow-hidden transition-shadow hover:shadow-md",
-        variant === "collection" &&
-          "border-amber-200/70 shadow-sm ring-1 ring-amber-100/80 dark:border-amber-900/50 dark:ring-amber-950/50",
+        "atlas-home-card atlas-snippet-card flex h-full flex-col overflow-hidden border border-transparent transition-colors hover:border-sky-400",
       )}
     >
-      <CardHeader className="gap-2 border-b bg-muted/20 py-3">
+      <header className="gap-2 border-b border-[var(--atlas-home-border-soft)] px-4 py-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2">
             {headerLeading}
-            <div className="min-w-0 flex-1">{titleNode}</div>
+            <div className="min-w-0 flex-1">
+              <SnippetCardTitle title={title} href={href} showCertified={showCertified} />
+            </div>
           </div>
           <div className="flex flex-wrap justify-end gap-1">
             {tags.map((tag) => (
@@ -106,13 +127,13 @@ export function SnippetMediaCard({
             ))}
           </div>
         </div>
-      </CardHeader>
-      <CardContent className="py-3">
+      </header>
+      <div className="flex-1 px-4 py-3">
         <div className="flex gap-4">
           <SnippetThumbnail src={imageSrc} fallbackSrc={imageFallbackSrc} alt={imageAlt ?? title} />
-          <div className="min-w-0 flex-1 text-sm leading-relaxed text-muted-foreground">
+          <div className="min-w-0 flex-1 text-sm leading-relaxed text-[var(--atlas-home-text)]">
             {href ? (
-              <Link href={href} className="block hover:text-foreground">
+              <Link href={href} className="block hover:text-[var(--atlas-home-text-strong)]">
                 {excerpt}
               </Link>
             ) : (
@@ -120,8 +141,10 @@ export function SnippetMediaCard({
             )}
           </div>
         </div>
-      </CardContent>
-      {footer ? <CardFooter className="border-t bg-muted/10 p-0">{footer}</CardFooter> : null}
-    </Card>
+      </div>
+      {footer ? (
+        <footer className="border-t border-[var(--atlas-home-border-soft)]">{footer}</footer>
+      ) : null}
+    </article>
   )
 }

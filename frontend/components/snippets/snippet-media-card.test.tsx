@@ -20,4 +20,19 @@ describe("SnippetMediaCard", () => {
     fireEvent.error(img)
     expect(img.getAttribute("src")).toBe("/api/reports/images/placeholder?size=128x128")
   })
+
+  it("renders a slash title and hover border classes on the shared snippet card", () => {
+    const { container } = render(
+      <SnippetMediaCard
+        title="Finance and Productivity"
+        href="/collections?id=1"
+        tags={["collection"]}
+        excerpt="excerpt"
+      />,
+    )
+
+    expect(screen.getByRole("link", { name: /Finance and Productivity/ })).toBeInTheDocument()
+    expect(container.querySelector(".atlas-snippet-card")).toBeTruthy()
+    expect(container.querySelector(".atlas-snippet-card")?.className).toContain("hover:border-sky-400")
+  })
 })
