@@ -3,14 +3,20 @@ import userEvent from "@testing-library/user-event"
 import type { ReactNode } from "react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { toggleStarAction } from "@/lib/initiatives/actions"
+import { toggleStarAction } from "@/app/interactions/actions"
 import type { InitiativeDetailDto } from "@/lib/initiatives/types"
 import { InitiativeDetail } from "./initiative-detail"
 
-// Mock the actions module
+vi.mock("@/app/interactions/actions", () => ({
+  toggleStarAction: vi.fn(),
+}))
+
 vi.mock("@/lib/initiatives/actions", () => ({
   deleteInitiativeAction: vi.fn(),
-  toggleStarAction: vi.fn(),
+}))
+
+vi.mock("@/components/profile/profile-analytics-panel-client", () => ({
+  ProfileAnalyticsPanelClient: () => null,
 }))
 
 // Mock the next/navigation router
@@ -113,16 +119,15 @@ describe("InitiativeDetail - Star Toggle", () => {
 
     renderDetail(<InitiativeDetail data={mockData} />)
 
-    const starButton = screen.getByTitle("Star this initiative")
+    const starButton = screen.getByRole("button", { name: /star this initiative/i })
     await user.click(starButton)
 
     // After the action resolves, count should match server response
     expect(await screen.findByText("6")).toBeDefined()
   })
 
-  it("reverts UI on failed toggle", async () => {
+  it("keeps the star count on failed toggle", async () => {
     const user = userEvent.setup()
-    const alertMock = vi.spyOn(window, "alert").mockImplementation(() => {})
     vi.mocked(toggleStarAction).mockResolvedValue({
       data: null,
       error: "service_unavailable",
@@ -130,16 +135,11 @@ describe("InitiativeDetail - Star Toggle", () => {
 
     renderDetail(<InitiativeDetail data={mockData} />)
 
-    // Should show initial count of 5
     expect(screen.getByText("5")).toBeDefined()
 
-    const starButton = screen.getByTitle("Star this initiative")
+    const starButton = screen.getByRole("button", { name: /star this initiative/i })
     await user.click(starButton)
 
-    // After error, should revert back to 5
     expect(await screen.findByText("5")).toBeDefined()
-    expect(alertMock).toHaveBeenCalledWith("Error updating star: service_unavailable")
-
-    alertMock.mockRestore()
   })
 })

@@ -117,7 +117,7 @@ export default async function TermsPage({
             Home
           </Link>
         </div>
-        <div className="grid gap-10 xl:grid-cols-[4.75rem_minmax(0,1fr)]">
+        <div className="grid items-start gap-10 xl:grid-cols-[auto_minmax(0,1fr)]">
           <div className="pt-2">
             <TermActionRail
               term={term}
