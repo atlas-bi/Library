@@ -85,7 +85,7 @@ export default async function CollectionsPage({
       return (
         <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
           <h1 className="atlas-home-heading">Collection not found</h1>
-          <p className="text-sm text-[var(--atlas-home-muted)]">
+          <p className="text-sm text-muted-foreground">
             Missing or invalid collection id.
           </p>
           <Button asChild className="mt-6" variant="outline">
@@ -126,9 +126,9 @@ export default async function CollectionsPage({
 
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
-        <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-          <div className="text-sm text-[var(--atlas-home-muted)]">
-            <Link href="/collections" className="text-[var(--atlas-home-link)] hover:underline">
+        <div className="mb-6 space-y-4 border-b border-border pb-6">
+          <div className="text-sm text-muted-foreground">
+            <Link href="/collections" className="text-primary hover:underline">
               Collections
             </Link>
           </div>
@@ -255,7 +255,7 @@ export default async function CollectionsPage({
           <div>
             <Link
               href="/collections/new"
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--atlas-home-border)] bg-white px-3 py-2 text-sm text-[var(--atlas-home-text)] hover:bg-[var(--atlas-home-surface-muted)]"
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-white px-3 py-2 text-sm text-foreground hover:bg-muted"
             >
               <span className="font-bold">+</span>
               Create a Collection
@@ -265,7 +265,7 @@ export default async function CollectionsPage({
       </header>
 
       {list.collections.length === 0 ? (
-        <p className="mt-4 text-sm text-[var(--atlas-home-muted)]">No collections found.</p>
+        <p className="mt-4 text-sm text-muted-foreground">No collections found.</p>
       ) : (
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {list.collections.map((item) => (
@@ -275,7 +275,7 @@ export default async function CollectionsPage({
       )}
 
       {list.total > list.pageSize ? (
-        <div className="mt-6 flex items-center justify-between gap-2 border-t border-[var(--atlas-home-border-soft)] pt-4 text-sm text-[var(--atlas-home-muted)]">
+        <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
           <span>
             {list.total} total • page {list.page} of {totalPages}
           </span>

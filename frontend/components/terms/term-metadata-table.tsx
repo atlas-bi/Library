@@ -51,11 +51,11 @@ export function TermMetadataTable({ term }: { term: TermDetailDto }) {
             <tr key={row.label}>
               <th
                 scope="row"
-                className="w-48 whitespace-nowrap px-0 py-1.5 text-left font-medium text-[var(--atlas-home-text-strong)]"
+                className="w-48 whitespace-nowrap px-0 py-1.5 text-left font-medium text-foreground"
               >
                 {row.label}
               </th>
-              <td className="px-4 py-1.5 text-[var(--atlas-home-text)]">{row.value}</td>
+              <td className="px-4 py-1.5 text-foreground">{row.value}</td>
             </tr>
           ))}
         </tbody>

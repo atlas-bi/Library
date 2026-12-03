@@ -15,7 +15,7 @@ export function HomeFooter() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="atlas-home-footer mt-10 border-t border-[var(--atlas-home-border-soft)]">
+    <footer className="atlas-home-footer mt-10 border-t border-border">
       <div className="container mx-auto grid w-full gap-5 px-4 py-7 sm:px-6 md:px-8 md:grid-cols-[1fr_minmax(84px,1fr)_170px]">
         <div className="space-y-2">
           <Link href="/" className="group flex shrink-0 items-center">

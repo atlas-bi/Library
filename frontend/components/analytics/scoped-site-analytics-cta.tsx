@@ -18,7 +18,7 @@ export function ScopedSiteAnalyticsCta({ scope, id, className }: ScopedSiteAnaly
 
   return (
     <div className={className ?? "space-y-4"}>
-      <p className="text-sm text-[var(--atlas-home-muted)]">
+      <p className="text-sm text-muted-foreground">
         Site usage for {subject} is available on the Analytics dashboard (scoped to their activity).
       </p>
       <Button asChild variant="outline">

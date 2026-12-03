@@ -24,8 +24,8 @@ function PersonLink({
 function DetailRow({ label, value }: { label: string; value: ReactNode }) {
   if (value == null || value === "") return null
   return (
-    <tr className="border-b border-[var(--atlas-home-border-soft)]">
-      <th className="w-56 px-3 py-2 text-left font-medium text-[var(--atlas-home-muted)]">{label}</th>
+    <tr className="border-b border-border">
+      <th className="w-56 px-3 py-2 text-left font-medium text-muted-foreground">{label}</th>
       <td className="px-3 py-2 text-sm">{value}</td>
     </tr>
   )
@@ -61,8 +61,8 @@ export function ReportDetailsTable({
 
   return (
     <section id="details" className="space-y-4 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Details</h2>
-      <div className="overflow-x-auto rounded-md border border-[var(--atlas-home-border-soft)]">
+      <h2 className="text-2xl font-semibold text-foreground">Details</h2>
+      <div className="overflow-x-auto rounded-md border border-border">
         <table className="min-w-full text-sm">
           <tbody>
             <DetailRow
@@ -186,15 +186,15 @@ export function ReportDetailsTable({
         </table>
       </div>
       {doc?.serviceRequests && doc.serviceRequests.length > 0 ? (
-        <div className="overflow-hidden rounded-md border border-[var(--atlas-home-border-soft)]">
-          <h3 className="border-b border-[var(--atlas-home-border-soft)] px-4 py-3 text-sm font-semibold">
+        <div className="overflow-hidden rounded-md border border-border">
+          <h3 className="border-b border-border px-4 py-3 text-sm font-semibold">
             Service Requests
           </h3>
           <ul>
             {doc.serviceRequests.map((ticket) => (
               <li
                 key={ticket.id}
-                className="border-b border-[var(--atlas-home-border-soft)] px-4 py-3 text-sm last:border-b-0"
+                className="border-b border-border px-4 py-3 text-sm last:border-b-0"
               >
                 {ticket.ticketUrl ? (
                   <a

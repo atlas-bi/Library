@@ -108,14 +108,14 @@ export default async function ReportsPage({
 
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
-        <header className="mb-6 space-y-3 border-b border-[var(--atlas-home-border-soft)] pb-6">
-          <div className="text-sm text-[var(--atlas-home-muted)]">
-            <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
+        <header className="mb-6 space-y-3 border-b border-border pb-6">
+          <div className="text-sm text-muted-foreground">
+            <Link href="/" className="text-primary hover:underline">
               Home
             </Link>
           </div>
           <h1 className="atlas-home-heading mb-0">Reports</h1>
-          <p className="text-sm text-[var(--atlas-home-muted)]">
+          <p className="text-sm text-muted-foreground">
             Browse documented reports in the library.
           </p>
         </header>
@@ -123,7 +123,7 @@ export default async function ReportsPage({
         <ReportsListTable reports={list.reports} />
 
         {list.total > list.pageSize ? (
-          <div className="mt-6 flex items-center justify-between gap-2 border-t border-[var(--atlas-home-border-soft)] pt-4 text-sm text-[var(--atlas-home-muted)]">
+          <div className="mt-6 flex items-center justify-between gap-2 border-t border-border pt-4 text-sm text-muted-foreground">
             <span>
               Page {list.page} of {totalPages} ({list.total} reports)
             </span>
@@ -150,7 +150,7 @@ export default async function ReportsPage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
         <h1 className="atlas-home-heading">Report not found</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)]">Missing or invalid report id.</p>
+        <p className="text-sm text-muted-foreground">Missing or invalid report id.</p>
         <Button asChild className="mt-6" variant="outline">
           <Link href="/reports">Back to reports</Link>
         </Button>
@@ -194,19 +194,19 @@ export default async function ReportsPage({
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
-      <div className="mb-6 space-y-4 border-b border-[var(--atlas-home-border-soft)] pb-6">
-        <div className="text-sm text-[var(--atlas-home-muted)]">
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
+      <div className="mb-6 space-y-4 border-b border-border pb-6">
+        <div className="text-sm text-muted-foreground">
+          <Link href="/" className="text-primary hover:underline">
             Home
           </Link>
           <span className="px-1">/</span>
-          <Link href="/reports" className="text-[var(--atlas-home-link)] hover:underline">
+          <Link href="/reports" className="text-primary hover:underline">
             Reports
           </Link>
         </div>
         <div className="space-y-3">
           <h1 className="atlas-home-heading mb-0">{title}</h1>
-          <div className="text-sm text-[var(--atlas-home-muted)]">
+          <div className="text-sm text-muted-foreground">
             {report.typeShortName ? <span>{report.typeShortName}</span> : null}
             {report.availability ? <span> • {report.availability}</span> : null}
           </div>
@@ -217,7 +217,7 @@ export default async function ReportsPage({
                 .map((tag) => (
                   <span
                     key={tag.id}
-                    className="rounded-md border border-[var(--atlas-home-border-soft)] bg-white px-2 py-1 text-xs text-[var(--atlas-home-muted)]"
+                    className="rounded-md border border-border bg-white px-2 py-1 text-xs text-muted-foreground"
                     title={tag.description ?? tag.name ?? ""}
                   >
                     {tag.name ?? `Tag ${tag.id}`}

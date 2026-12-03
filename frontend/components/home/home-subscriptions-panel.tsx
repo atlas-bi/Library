@@ -3,7 +3,7 @@ import type { HomeSubscriptionsPanel } from "@/lib/home/types"
 export function HomeSubscriptionsPanelView({ panel }: { panel: HomeSubscriptionsPanel }) {
   if (panel.rows.length === 0) {
     return (
-      <div className="atlas-home-card p-6 text-sm text-[var(--atlas-home-text)]">
+      <div className="atlas-home-card p-6 text-sm text-foreground">
         {panel.emptyMessage}
       </div>
     )
@@ -12,7 +12,7 @@ export function HomeSubscriptionsPanelView({ panel }: { panel: HomeSubscriptions
   return (
     <div className="atlas-home-card overflow-hidden">
       <table className="atlas-home-table">
-        <thead className="bg-transparent text-[var(--atlas-home-title)]">
+        <thead className="bg-transparent text-foreground">
           <tr>
             <th className="px-4 py-3 font-semibold">Report</th>
             <th className="px-4 py-3 font-semibold">Subscription Description</th>
@@ -25,7 +25,7 @@ export function HomeSubscriptionsPanelView({ panel }: { panel: HomeSubscriptions
           {panel.rows.map((row) => (
             <tr key={row.id} className="align-top">
               <td className="px-4 py-3">
-                <div className="font-semibold text-[var(--atlas-home-title)]">{row.name}</div>
+                <div className="font-semibold text-foreground">{row.name}</div>
               </td>
               <td className="px-4 py-3">{row.description || "-"}</td>
               <td className="px-4 py-3">{row.lastRun || "Never"}</td>

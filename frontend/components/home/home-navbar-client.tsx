@@ -151,7 +151,7 @@ export function HomeNavbarClient({
   return (
     <div
       ref={containerRef}
-      className="flex shrink-0 items-center gap-1 text-sm text-[var(--atlas-home-text)]"
+      className="flex shrink-0 items-center gap-1 text-sm text-foreground"
     >
       <div className="relative">
         <button
@@ -212,7 +212,7 @@ export function HomeNavbarClient({
           onMouseEnter={() => openMenuOnHover("user")}
           onMouseLeave={scheduleCloseMenus}
         >
-          <div className="px-4 py-2 text-sm font-medium text-[var(--atlas-home-title)]">
+          <div className="px-4 py-2 text-sm font-medium text-foreground">
             {displayName}
           </div>
           <DropdownItems items={userItems} />
@@ -233,7 +233,7 @@ export function HomeNavbarClient({
         >
           <span
             className={`atlas-home-admin-toggle relative inline-flex h-7 w-12 items-center rounded-full ${
-              adminEnabled ? "bg-[var(--atlas-home-link)]" : "bg-[var(--atlas-home-muted-light)]"
+              adminEnabled ? "bg-primary" : "bg-muted-foreground/40"
             }`}
           >
             <span
@@ -242,7 +242,7 @@ export function HomeNavbarClient({
               }`}
             />
           </span>
-          <strong className="hidden text-base font-semibold text-[var(--atlas-home-title)] lg:inline">
+          <strong className="hidden text-base font-semibold text-foreground lg:inline">
             Admin
           </strong>
         </button>
@@ -251,7 +251,7 @@ export function HomeNavbarClient({
       {!isSignedIn ? (
         <Link
           href="/auth/login"
-          className="px-2 text-sm text-[var(--atlas-home-link)] hover:underline"
+          className="px-2 text-sm text-primary hover:underline"
         >
           Sign in
         </Link>

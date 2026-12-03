@@ -40,7 +40,7 @@ export default async function EditInitiativePage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Initiative not found</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)]">
+        <p className="text-sm text-muted-foreground">
           Missing or invalid initiative id.
         </p>
         <Button asChild className="mt-6" variant="outline">
@@ -55,7 +55,7 @@ export default async function EditInitiativePage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Initiative not found</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)]">
+        <p className="text-sm text-muted-foreground">
           Invalid initiative id format.
         </p>
         <Button asChild className="mt-6" variant="outline">
@@ -73,7 +73,7 @@ export default async function EditInitiativePage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Error</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)]">{message}</p>
+        <p className="text-sm text-muted-foreground">{message}</p>
         <Button asChild className="mt-6" variant="outline">
           <Link href="/initiatives">Back to initiatives</Link>
         </Button>
@@ -86,7 +86,7 @@ export default async function EditInitiativePage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Access Denied</h1>
-        <p className="text-sm text-[var(--atlas-home-muted)]">
+        <p className="text-sm text-muted-foreground">
           You do not have permission to edit this initiative.
         </p>
         <Button asChild className="mt-6" variant="outline">

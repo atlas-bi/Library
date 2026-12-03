@@ -17,14 +17,14 @@ function HistoryLinks({ items }: { items: UserHistoryItem[] }) {
       {items.map((item, index) => (
         <li key={`${item.url ?? item.name ?? index}`}>
           {item.url ? (
-            <Link href={item.url} className="text-[var(--atlas-home-link)] hover:underline">
+            <Link href={item.url} className="text-primary hover:underline">
               {item.name?.trim() || item.url}
             </Link>
           ) : (
             item.name?.trim() || "Untitled"
           )}
           {item.date ? (
-            <span className="text-[var(--atlas-home-muted)]"> · {item.date}</span>
+            <span className="text-muted-foreground"> · {item.date}</span>
           ) : null}
         </li>
       ))}
@@ -42,7 +42,7 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
 
   if (!hasEdits && !hasAtlasHistory) {
     return (
-      <div className="atlas-home-card p-6 text-sm text-[var(--atlas-home-text)]">
+      <div className="atlas-home-card p-6 text-sm text-foreground">
         No activity to show.
       </div>
     )
@@ -52,18 +52,18 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
     <div className="space-y-8">
       {hasEdits ? (
         <section className="atlas-home-card space-y-4 p-6">
-          <h3 className="text-lg font-semibold text-[var(--atlas-home-text-strong)]">
+          <h3 className="text-lg font-semibold text-foreground">
             Recent Edits - Last 30 Days
           </h3>
           {history.reportEdits.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-[var(--atlas-home-text-strong)]">Reports</h4>
+              <h4 className="text-sm font-medium text-foreground">Reports</h4>
               <HistoryLinks items={history.reportEdits} />
             </div>
           ) : null}
           {history.initiativeEdits.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-[var(--atlas-home-text-strong)]">
+              <h4 className="text-sm font-medium text-foreground">
                 Initiatives
               </h4>
               <HistoryLinks items={history.initiativeEdits} />
@@ -71,7 +71,7 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
           ) : null}
           {history.collectionEdits.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-[var(--atlas-home-text-strong)]">
+              <h4 className="text-sm font-medium text-foreground">
                 Collections
               </h4>
               <HistoryLinks items={history.collectionEdits} />
@@ -79,7 +79,7 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
           ) : null}
           {history.termEdits.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-[var(--atlas-home-text-strong)]">Terms</h4>
+              <h4 className="text-sm font-medium text-foreground">Terms</h4>
               <HistoryLinks items={history.termEdits} />
             </div>
           ) : null}
@@ -88,7 +88,7 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
 
       {hasAtlasHistory ? (
         <section className="space-y-4">
-          <h3 className="text-lg font-semibold text-[var(--atlas-home-text-strong)]">
+          <h3 className="text-lg font-semibold text-foreground">
             Atlas Browsing History - Last 7 Days
           </h3>
           <div className="atlas-home-card overflow-hidden">
@@ -108,7 +108,7 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
                       {item.url ? (
                         <Link
                           href={item.url}
-                          className="text-[var(--atlas-home-link)] hover:underline"
+                          className="text-primary hover:underline"
                         >
                           {item.url}
                         </Link>
