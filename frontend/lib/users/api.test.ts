@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
+const cookiesMock = vi.fn();
+
+vi.mock('next/headers', () => ({
+    cookies: () => cookiesMock(),
+}));
+
 vi.mock('@/lib/auth', () => ({
     getToken: vi.fn(async () => 'test-token'),
 }));
@@ -72,6 +78,7 @@ describe('user settings', () => {
         vi.clearAllMocks();
         vi.mocked(getToken).mockResolvedValue('test-token');
         vi.mocked(getServerApiBase).mockReturnValue(BASE);
+        cookiesMock.mockResolvedValue({ get: () => undefined });
     });
 
     describe('getUserSettings', () => {
@@ -89,10 +96,12 @@ describe('user settings', () => {
             });
             expect(apiFetchJson).toHaveBeenCalledWith(
                 `${BASE}/api/users/me/settings`,
-                {
-                    headers: { Authorization: 'Bearer test-token' },
+                expect.objectContaining({
                     cache: 'no-store',
-                },
+                    headers: expect.objectContaining({
+                        authorization: 'Bearer test-token',
+                    }),
+                }),
             );
         });
 
