@@ -8,7 +8,9 @@ import { UserHistorySectionView } from "@/components/users/user-history-section"
 import { ScopedSiteAnalyticsCta } from "@/components/analytics/scoped-site-analytics-cta"
 import { UserPageTabs } from "@/components/users/user-page-tabs"
 import { UserRunListPanel } from "@/components/users/user-run-list-panel"
+import { UserPageUrlSync } from "@/components/users/user-page-url-sync"
 import { UserStarsWorkspace } from "@/components/users/user-stars-workspace"
+import { userProfileHref } from "@/lib/user-menu-links"
 import { UserSubscriptionsTable } from "@/components/users/user-subscriptions-table"
 import { loginPath } from "@/app/auth/return-path"
 import { getCurrentUser, getToken } from "@/lib/auth"
@@ -63,7 +65,7 @@ export default async function UsersPage({
         <h1 className="atlas-home-heading">Unable to load user profile</h1>
         <p className="mb-4 text-sm text-[var(--atlas-home-muted)]">Missing or invalid user id.</p>
         <Button asChild variant="outline">
-          <Link href="/users">Your profile</Link>
+          <Link href={userProfileHref(Boolean(currentUser), currentUser?.userId)}>Your profile</Link>
         </Button>
       </LibraryShell>
     )
@@ -130,7 +132,9 @@ export default async function UsersPage({
       isSignedIn
       isAdministrator={currentUser?.roles.includes("Administrator") ?? false}
       adminEnabled={currentUser?.adminEnabled ?? false}
+      currentUserId={currentUser?.userId ?? null}
     >
+      <UserPageUrlSync userId={resolvedId} />
       <header>
         <h1 className="atlas-home-heading">{title}</h1>
       </header>

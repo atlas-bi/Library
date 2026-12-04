@@ -464,6 +464,37 @@
         border-top: 1px solid var(--atlas-home-border-soft);
     }
 
+    @media (max-width: 1279.98px) {
+        .atlas-action-rail {
+            width: 100%;
+            max-width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .atlas-action-rail-label {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .atlas-action-rail-group-separated {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+    }
+
     .atlas-footer-icon-group {
         color: var(--atlas-home-muted);
     }
