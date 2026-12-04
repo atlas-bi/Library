@@ -3,13 +3,24 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { AuthUser } from "@/lib/auth"
 import type { ReportDetail } from "@/lib/reports/types"
 
-const { getTokenMock, getCurrentUserMock, getReportDetailByIdMock, redirectMock } = vi.hoisted(() => ({
+const {
+  cookiesMock,
+  getTokenMock,
+  getCurrentUserMock,
+  getReportDetailByIdMock,
+  redirectMock,
+} = vi.hoisted(() => ({
+  cookiesMock: vi.fn(),
   getTokenMock: vi.fn<() => Promise<string | null>>(),
   getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
   getReportDetailByIdMock: vi.fn(),
   redirectMock: vi.fn((path: string) => {
     throw new Error(`NEXT_REDIRECT:${path}`)
   }),
+}))
+
+vi.mock("next/headers", () => ({
+  cookies: () => cookiesMock(),
 }))
 
 vi.mock("@/lib/auth", () => ({
@@ -133,6 +144,7 @@ describe("ReportsPage detail view", () => {
     getTokenMock.mockResolvedValue("token")
     getCurrentUserMock.mockResolvedValue(stubUser)
     getReportDetailByIdMock.mockResolvedValue({ data: report16, error: null })
+    cookiesMock.mockResolvedValue({ get: () => undefined })
   })
 
   it("renders report 16 sections and maintenance banner", async () => {
