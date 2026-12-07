@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileFullView } from "@/components/profile/profile-full-view"
 import { Button } from "@/components/ui/button"
 import { UserGroupsTable } from "@/components/users/user-groups-table"
@@ -135,6 +136,18 @@ export default async function UsersPage({
       currentUserId={currentUser?.userId ?? null}
     >
       <UserPageUrlSync userId={resolvedId} />
+      <PageBreadcrumb
+        items={[
+          { label: "Users", href: "/users" },
+          {
+            label:
+              page.user.fullName?.trim() ||
+              page.user.displayName?.trim() ||
+              page.user.username?.trim() ||
+              "Profile",
+          },
+        ]}
+      />
       <header>
         <h1 className="atlas-home-heading">{title}</h1>
       </header>

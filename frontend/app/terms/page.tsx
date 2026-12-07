@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { MarkdownContent } from "@/components/content/markdown-content"
 import { TechnicalDefinitionContent } from "@/components/content/technical-definition-content"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
 import { TermRelatedReportCard } from "@/components/snippets/term-related-report-card"
 import { TermActionRail } from "@/components/terms/term-action-rail"
@@ -104,19 +105,12 @@ export default async function TermsPage({
 
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
-        <div className="mb-4 text-sm text-[var(--atlas-home-muted)]">
-          <Link href={`/terms?id=${term.id}`} className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)]">
-            {term.name}
-          </Link>
-          <span className="mx-2">/</span>
-          <Link href="/terms" className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)]">
-            Terms
-          </Link>
-          <span className="mx-2">/</span>
-          <Link href="/" className="text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)]">
-            Home
-          </Link>
-        </div>
+        <PageBreadcrumb
+          items={[
+            { label: "Terms", href: "/terms" },
+            { label: term.name },
+          ]}
+        />
         <div className="grid min-w-0 gap-4 xl:grid-cols-[4.75rem_minmax(0,1fr)] xl:gap-10">
           <div className="pt-2">
             <TermActionRail
@@ -228,15 +222,7 @@ export default async function TermsPage({
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
-      <div className="mb-4 text-sm text-[var(--atlas-home-muted)]">
-        <Link href="/terms" className="text-[var(--atlas-home-link)] hover:underline">
-          Terms
-        </Link>
-        <span className="mx-1.5">/</span>
-        <Link href="/" className="text-[var(--atlas-home-link)] hover:underline">
-          Home
-        </Link>
-      </div>
+      <PageBreadcrumb items={[{ label: "Terms" }]} />
 
       <header className="space-y-4">
         <h1 className="atlas-home-heading mb-0">Terms</h1>
