@@ -42,7 +42,7 @@ export function SnippetThumbnail({
   )
 }
 
-function SnippetCardTitle({
+export function SnippetCardTitle({
   title,
   href,
   showCertified,

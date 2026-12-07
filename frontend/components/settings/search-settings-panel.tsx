@@ -5,6 +5,7 @@ import {
   updateSearchReportTypeTextAction,
   updateSearchVisibilityAction,
 } from "@/app/settings/actions"
+import { Button } from "@/components/ui/button"
 import type { SearchSettingsDto } from "@/lib/settings/types"
 
 interface Props {
@@ -167,14 +168,14 @@ export function SearchSettingsPanel({ initialData }: Props) {
                         }
                         disabled={isPending}
                       />
-                      <button
+                      <Button
                         type="button"
-                        className="px-4 py-1 bg-primary text-primary-foreground rounded text-[13px] hover:bg-brand-800 transition-colors disabled:opacity-50 font-medium"
+                        size="sm"
                         onClick={() => handleSaveOverride(t.id)}
                         disabled={isPending}
                       >
                         Save
-                      </button>
+                      </Button>
                     </div>
                   </td>
                 </tr>

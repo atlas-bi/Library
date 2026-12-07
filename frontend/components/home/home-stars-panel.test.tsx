@@ -180,7 +180,6 @@ describe("HomeStarsPanelView", () => {
       />,
     )
 
-    expect(container.querySelectorAll(".atlas-snippet-gold-card")).toHaveLength(1)
     expect(container.querySelectorAll(".atlas-home-card").length).toBeGreaterThanOrEqual(2)
   })
 

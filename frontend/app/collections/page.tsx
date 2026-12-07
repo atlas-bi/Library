@@ -145,7 +145,7 @@ export default async function CollectionsPage({
           </div>
         </div>
 
-        <div className="grid min-w-0 gap-4 xl:grid-cols-[4.75rem_minmax(0,1fr)] xl:gap-10">
+        <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-10">
           <CollectionActionRail
             collection={collection}
             profilePanel={<ProfileAnalyticsPanel id={collection.id} type="collection" />}
@@ -256,13 +256,12 @@ export default async function CollectionsPage({
         <h1 className="atlas-home-heading mb-0">Collections</h1>
         {canCreateCollection ? (
           <div>
-            <Link
-              href="/collections/new"
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--atlas-home-border)] bg-white px-3 py-2 text-sm text-[var(--atlas-home-text)] hover:bg-[var(--atlas-home-surface-muted)]"
-            >
-              <span className="font-bold">+</span>
-              Create a Collection
-            </Link>
+            <Button asChild>
+              <Link href="/collections/new">
+                <span className="mr-2 text-base font-bold leading-none">+</span>
+                <span>Create a Collection</span>
+              </Link>
+            </Button>
           </div>
         ) : null}
       </header>

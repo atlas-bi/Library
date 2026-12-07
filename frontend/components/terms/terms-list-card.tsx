@@ -1,5 +1,6 @@
-import { BadgeCheck, BarChart2, Share, Star } from "lucide-react"
+import { BarChart2, Share } from "lucide-react"
 import Link from "next/link"
+import { SnippetCardTitle } from "@/components/snippets/snippet-media-card"
 import { EntityProfileSheet } from "@/components/interactions/entity-profile-sheet"
 import { ShareMailDialog } from "@/components/interactions/share-mail-dialog"
 import { StarToggleButton } from "@/components/interactions/star-toggle-button"
@@ -22,31 +23,22 @@ export function TermsListCard({
   const sharingEnabled = isInteractionFeatureEnabled(features?.sharingEnabled)
 
   return (
-    <div className="atlas-home-card flex flex-col overflow-hidden border border-[var(--atlas-home-border-soft)]">
-      <div className="flex items-center justify-between px-4 py-2 border-b border-[var(--atlas-home-border-soft)]">
-        <Link href={href} className="atlas-home-card-title flex min-w-0 items-center gap-2">
-          <span className="truncate">{term.name}</span>
-          {term.isApproved ? (
-            <span className="inline-flex shrink-0 items-center text-[#3e8ed0]">
-              <BadgeCheck className="size-[1.1em] fill-[#3e8ed0] text-white" strokeWidth={2} />
-            </span>
-          ) : null}
-        </Link>
+    <article className="atlas-home-card atlas-snippet-card flex flex-col overflow-hidden border border-transparent transition-colors hover:border-sky-400">
+      <header className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2">
+        <SnippetCardTitle
+          title={term.name}
+          href={href}
+          showCertified={term.isApproved}
+        />
         <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm">
-          <div className="flex items-center">
-            <span className="bg-[#f5f5f5] text-[#4a4a4a] px-3 py-[0.15rem] text-[0.75rem] leading-tight rounded">
-              term
-            </span>
-          </div>
+          <span className="atlas-home-type-pill rounded-full px-3 py-1 text-xs normal-case">term</span>
           {term.isApproved ? (
-            <div className="flex items-center">
-              <span className="bg-[#48c78e] text-white px-3 py-[0.15rem] text-[0.75rem] leading-tight rounded">
-                Approved
-              </span>
-            </div>
+            <span className="atlas-home-type-pill rounded-full border-[#48c78e] bg-[#48c78e] px-3 py-1 text-xs font-medium normal-case text-white">
+              approved
+            </span>
           ) : null}
         </div>
-      </div>
+      </header>
 
       <div className="p-4 flex-1">
         <div className="flex flex-row items-stretch gap-4">
@@ -105,7 +97,7 @@ export function TermsListCard({
           )}
         </div>
       </footer>
-    </div>
+    </article>
   )
 }
 
