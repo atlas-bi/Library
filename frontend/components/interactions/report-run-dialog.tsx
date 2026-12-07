@@ -32,6 +32,17 @@ function CrystalAttachmentDownloadLink({
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  if (attachment.runUrl?.startsWith("EpicAct:")) {
+    return (
+      <a
+        href={attachment.runUrl}
+        className="font-medium text-[var(--atlas-home-link)] hover:underline"
+      >
+        {label}
+      </a>
+    )
+  }
+
   async function handleDownload() {
     setPending(true)
     setError(null)

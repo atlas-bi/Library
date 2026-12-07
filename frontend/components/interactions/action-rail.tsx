@@ -16,9 +16,14 @@ export function ActionRail({
 }) {
   return (
     <TooltipProvider>
-      <aside aria-label={label} className={className ?? "atlas-action-rail sticky z-10 shrink-0"}>
+      <aside
+        aria-label={label}
+        className={className ?? "atlas-action-rail sticky z-10 w-full max-w-full shrink-0 xl:w-[var(--atlas-action-rail-width)]"}
+      >
         <span className="atlas-action-rail-label">{label}</span>
-        <div className="flex w-full flex-col items-center gap-1">{children}</div>
+        <div className="atlas-action-rail-toolbar flex w-full flex-row flex-wrap items-center justify-start gap-1 xl:flex-col xl:items-center">
+          {children}
+        </div>
       </aside>
     </TooltipProvider>
   )
@@ -35,8 +40,8 @@ export function ActionRailGroup({
     <div
       className={
         separated
-          ? "atlas-action-rail-group atlas-action-rail-group-separated flex w-full flex-col items-center gap-1 pt-2"
-          : "atlas-action-rail-group flex w-full flex-col items-center gap-1"
+          ? "atlas-action-rail-group atlas-action-rail-group-separated flex w-auto flex-row flex-wrap items-center gap-1 max-xl:border-t-0 max-xl:border-l max-xl:border-[var(--atlas-home-border-soft)] max-xl:pl-2 max-xl:ml-0.5 xl:w-full xl:flex-col xl:border-l-0 xl:items-center xl:pt-2"
+          : "atlas-action-rail-group flex w-auto flex-row flex-wrap items-center gap-1 xl:w-full xl:flex-col xl:items-center"
       }
     >
       {children}
@@ -67,7 +72,7 @@ export function RailIconLink({
           <Link href={href}>{children}</Link>
         </Button>
       </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side="bottom">{label}</TooltipContent>
     </Tooltip>
   )
 }
@@ -97,7 +102,7 @@ export function RailExternalLink({
           </a>
         </Button>
       </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side="bottom">{label}</TooltipContent>
     </Tooltip>
   )
 }
@@ -129,7 +134,7 @@ export function RailTooltipButton({
           {children}
         </Button>
       </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side="bottom">{label}</TooltipContent>
     </Tooltip>
   )
 }

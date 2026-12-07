@@ -28,9 +28,17 @@ function resolveDisabledRunLabel(report: ReportDetail): string {
   return "Run report unavailable"
 }
 
-function ReportRunRailButton({ report, title }: { report: ReportDetail; title: string }) {
+function ReportRunRailButton({
+  report,
+  title,
+  isAgl,
+}: {
+  report: ReportDetail
+  title: string
+  isAgl: boolean
+}) {
   const attachments = report.attachments ?? []
-  if (attachments.length > 0) {
+  if (attachments.length > 0 && !isAgl) {
     return <ReportRunDialog reportName={title} attachments={attachments} />
   }
 
@@ -63,10 +71,12 @@ export function ReportActionRail({
   report,
   title,
   profilePanel,
+  isAgl = false,
 }: {
   report: ReportDetail
   title: string
   profilePanel: ReactNode
+  isAgl?: boolean
 }) {
   const features = report.features ?? {}
   const shareUrl = `/reports?id=${report.id}`
@@ -75,7 +85,7 @@ export function ReportActionRail({
   return (
     <ActionRail label="Report actions">
       <ActionRailGroup>
-        <ReportRunRailButton report={report} title={title} />
+        <ReportRunRailButton report={report} title={title} isAgl={isAgl} />
         {isCubeReportType(report) ? <ReportCubeDownloadButton report={report} /> : null}
       </ActionRailGroup>
 
