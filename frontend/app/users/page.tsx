@@ -64,7 +64,7 @@ export default async function UsersPage({
         adminEnabled={currentUser?.adminEnabled ?? false}
       >
         <h1 className="atlas-home-heading">Unable to load user profile</h1>
-        <p className="mb-4 text-sm text-[var(--atlas-home-muted)]">Missing or invalid user id.</p>
+        <p className="mb-4 text-sm text-muted-foreground">Missing or invalid user id.</p>
         <Button asChild variant="outline">
           <Link href={userProfileHref(Boolean(currentUser), currentUser?.userId)}>Your profile</Link>
         </Button>
@@ -96,7 +96,7 @@ export default async function UsersPage({
         <h1 className="atlas-home-heading">
           {denied ? "Access denied" : "Unable to load user profile"}
         </h1>
-        <p className="mb-4 text-sm text-[var(--atlas-home-muted)]">
+        <p className="mb-4 text-sm text-muted-foreground">
           {denied ? "You do not have access to this page." : message}
         </p>
         <Button asChild variant="outline">
@@ -159,7 +159,7 @@ export default async function UsersPage({
           stars ? (
             <UserStarsWorkspace stars={stars} />
           ) : (
-            <div className="atlas-home-card px-6 py-7 text-sm text-[var(--atlas-home-text)]">
+            <div className="atlas-home-card px-6 py-7 text-sm text-foreground">
               Unable to load stars workspace.
             </div>
           )
@@ -180,7 +180,7 @@ export default async function UsersPage({
           page.permissions.canViewAnalytics ? (
             <ScopedSiteAnalyticsCta scope="user" id={resolvedId} />
           ) : (
-            <div className="atlas-home-card px-6 py-7 text-sm text-[var(--atlas-home-text)]">
+            <div className="atlas-home-card px-6 py-7 text-sm text-foreground">
               Analytics are not available.
             </div>
           )

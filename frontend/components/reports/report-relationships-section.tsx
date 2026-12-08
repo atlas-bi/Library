@@ -19,13 +19,13 @@ export function ReportRelationshipsSection({ report }: { report: ReportDetail })
 
   return (
     <section id="relationships" className="space-y-6 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Relationships</h2>
+      <h2 className="text-2xl font-semibold text-foreground">Relationships</h2>
 
       {groups.length > 0 ? <ReportRelationshipGroupsTable groups={groups} /> : null}
 
       {children.length > 0 ? (
         <div className="space-y-3">
-          <h3 className="text-lg font-semibold text-[var(--atlas-home-text-strong)]">
+          <h3 className="text-lg font-semibold text-foreground">
             Reports included in this report.
           </h3>
           <div className="grid gap-4 md:grid-cols-2">
@@ -38,7 +38,7 @@ export function ReportRelationshipsSection({ report }: { report: ReportDetail })
 
       {parents.length > 0 ? (
         <div className="space-y-3">
-          <h3 className="text-lg font-semibold text-[var(--atlas-home-text-strong)]">
+          <h3 className="text-lg font-semibold text-foreground">
             Reports that include this report.
           </h3>
           <div className="grid gap-4 md:grid-cols-2">
@@ -51,7 +51,7 @@ export function ReportRelationshipsSection({ report }: { report: ReportDetail })
 
       {collections.length > 0 ? (
         <div className="space-y-3">
-          <h3 id="collections" className="text-lg font-semibold text-[var(--atlas-home-text-strong)]">
+          <h3 id="collections" className="text-lg font-semibold text-foreground">
             Linked Collections
           </h3>
           <div className="grid gap-4 md:grid-cols-2">

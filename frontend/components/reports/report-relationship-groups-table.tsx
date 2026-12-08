@@ -44,7 +44,7 @@ export function ReportRelationshipGroupsTable({ groups }: { groups: GroupRow[] }
   }
 
   return (
-    <div className="overflow-hidden rounded-md border border-[var(--atlas-home-border-soft)]">
+    <div className="overflow-hidden rounded-md border border-border">
       <button
         type="button"
         className="flex w-full items-center justify-between bg-muted/30 px-4 py-3 text-left text-sm font-semibold"
@@ -58,7 +58,7 @@ export function ReportRelationshipGroupsTable({ groups }: { groups: GroupRow[] }
         <div className="overflow-x-auto">
           <table className="min-w-full text-sm" aria-label="Related report groups">
             <thead>
-              <tr className="border-b border-[var(--atlas-home-border-soft)]">
+              <tr className="border-b border-border">
                 <th className="px-3 py-2 text-left">
                   <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("name")}>
                     {sortLabel("Group Name", "name")}
@@ -78,7 +78,7 @@ export function ReportRelationshipGroupsTable({ groups }: { groups: GroupRow[] }
             </thead>
             <tbody>
               {displayRows.map((group) => (
-                <tr key={group.id} className="border-b border-[var(--atlas-home-border-soft)] last:border-b-0">
+                <tr key={group.id} className="border-b border-border last:border-b-0">
                   <td className="px-3 py-2">
                     <Link href={`/groups?id=${group.id}`} className="text-link hover:underline">
                       {group.name ?? group.email ?? `Group ${group.id}`}

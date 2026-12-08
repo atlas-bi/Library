@@ -67,7 +67,7 @@ function CrystalAttachmentDownloadLink({
         type="button"
         disabled={pending}
         onClick={() => void handleDownload()}
-        className="font-medium text-[var(--atlas-home-link)] hover:underline disabled:opacity-60"
+        className="font-medium text-primary hover:underline disabled:opacity-60"
       >
         {pending ? `Opening ${label}…` : label}
       </button>
@@ -116,7 +116,7 @@ export function ReportRunDialog({
         <DialogHeader>
           <DialogTitle>Run this report</DialogTitle>
         </DialogHeader>
-        <div className="space-y-4 text-sm text-[var(--atlas-home-text)]">
+        <div className="space-y-4 text-sm text-foreground">
           <p>
             This is a Crystal Report. Here are the recent run outputs for{" "}
             <strong>{reportName}</strong>.
@@ -130,18 +130,18 @@ export function ReportRunDialog({
                   <li key={attachment.id}>
                     <CrystalAttachmentDownloadLink attachment={attachment} />
                     {dateLabel ? (
-                      <span className="text-[var(--atlas-home-muted)]"> · {dateLabel}</span>
+                      <span className="text-muted-foreground"> · {dateLabel}</span>
                     ) : null}
                   </li>
                 )
               })}
             </ul>
           ) : (
-            <p className="text-[var(--atlas-home-muted)]">No run outputs are available yet.</p>
+            <p className="text-muted-foreground">No run outputs are available yet.</p>
           )}
-          <div className="space-y-3 border-t border-[var(--atlas-home-border-soft)] pt-4 text-[var(--atlas-home-muted)]">
+          <div className="space-y-3 border-t border-border pt-4 text-muted-foreground">
             <p>
-              If you need a <strong className="text-[var(--atlas-home-text)]">newer</strong>{" "}
+              If you need a <strong className="text-foreground">newer</strong>{" "}
               dataset, request a new run from the Report Library.
             </p>
             <ol className="list-decimal space-y-1 pl-5">

@@ -61,10 +61,10 @@ export function StarToggleButton({
           type="button"
           disabled={pending}
           onClick={toggleStar}
-          className="atlas-home-footer-cell inline-flex w-full cursor-pointer items-center justify-center gap-2 border-r border-[var(--atlas-home-border-soft)] text-center text-sm text-[var(--atlas-home-link)] hover:bg-[var(--atlas-home-surface-muted)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="atlas-home-footer-cell inline-flex w-full cursor-pointer items-center justify-center gap-2 border-r border-border text-center text-sm text-primary hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60"
         >
           <Star
-            className={`h-4 w-4 ${isStarred ? "atlas-home-star-icon" : "text-[var(--atlas-home-muted)]"}`}
+            className={`h-4 w-4 ${isStarred ? "atlas-home-star-icon" : "text-muted-foreground"}`}
             strokeWidth={1.8}
             fill={isStarred ? "currentColor" : "none"}
           />

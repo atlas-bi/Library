@@ -35,7 +35,7 @@ export function AnalyticsActiveUsersTable({
                   <td className="p-2 whitespace-nowrap">
                     <Link
                       href={`/users?id=${row.userId}`}
-                      className="text-[var(--atlas-home-link,theme(colors.blue.600))] hover:underline"
+                      className="text-primary hover:underline"
                     >
                       {row.fullname}
                     </Link>

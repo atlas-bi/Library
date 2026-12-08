@@ -91,7 +91,7 @@ export function ReportEditWizard({
           <li>
             <Link
               href={cancelHref}
-              className="mr-2 inline-flex rounded-md border border-[var(--atlas-home-border-soft)] px-3 py-1.5 text-[0.9rem] text-[var(--atlas-home-link)] hover:bg-muted/40"
+              className="mr-2 inline-flex rounded-md border border-border px-3 py-1.5 text-[0.9rem] text-primary hover:bg-muted/40"
             >
               Cancel
             </Link>
@@ -99,7 +99,7 @@ export function ReportEditWizard({
           {REPORT_EDIT_WIZARD_STEPS.map((wizardStep, index) => (
             <li key={wizardStep.id}>
               {index > 0 ? (
-                <span className="mx-1.5 text-[var(--atlas-home-muted-light)]">/</span>
+                <span className="mx-1.5 text-muted-foreground">/</span>
               ) : null}
               <a
                 href={`#${wizardStep.id}`}
@@ -110,7 +110,7 @@ export function ReportEditWizard({
                 className={
                   step === wizardStep.id
                     ? "rounded-md bg-muted px-2.5 py-1 text-[0.9rem] font-semibold text-foreground"
-                    : "text-[0.9rem] text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)] hover:underline"
+                    : "text-[0.9rem] text-primary hover:text-brand-800 hover:underline"
                 }
                 aria-current={step === wizardStep.id ? "step" : undefined}
               >
@@ -156,7 +156,7 @@ export function ReportEditWizard({
 
       {step === "images" ? (
         <section id="images" className="scroll-mt-24">
-          <Card className="border-[var(--atlas-home-border-soft)]">
+          <Card className="border-border">
             <CardHeader className="pb-2">
               <CardTitle className="text-xl">Images</CardTitle>
               <p className="text-sm font-normal text-muted-foreground">

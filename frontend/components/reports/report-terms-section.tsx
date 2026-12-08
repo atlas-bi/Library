@@ -8,7 +8,7 @@ export function ReportTermsSection({ report }: { report: ReportDetail }) {
 
   return (
     <section id="terms" className="space-y-4 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Terms</h2>
+      <h2 className="text-2xl font-semibold text-foreground">Terms</h2>
       <div className="grid gap-4 md:grid-cols-2">
         {report.terms.map((term) => (
           <TermSnippetCard
