@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { EntityCardFooter } from "@/components/interactions/entity-card-footer"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
-import { SnippetCardTitle } from "@/components/snippets/snippet-media-card"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import type { CollectionListItemDto } from "@/lib/collections/types"
 import { truncateText } from "@/lib/text"
 
@@ -10,7 +10,7 @@ export function CollectionsListCard({ collection }: { collection: CollectionList
   const excerpt = collection.description?.trim() ? truncateText(collection.description) : null
 
   return (
-    <article className="atlas-home-card atlas-snippet-card overflow-hidden border border-transparent transition-colors hover:border-sky-400">
+    <article className={snippetCardClassName}>
       <header className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
         <SnippetCardTitle title={collection.name} href={href} showCertified />
         <span className="atlas-home-type-pill rounded-full px-3 py-1 text-xs normal-case">

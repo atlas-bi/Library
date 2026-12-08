@@ -1,5 +1,4 @@
 import {
-  BadgeCheck,
   BookOpen,
   ChartBar,
   Folder,
@@ -14,6 +13,7 @@ import {
 import Link from "next/link"
 import { HomeSharedWithMeRail } from "@/components/home/home-shared-with-me-rail"
 import { HomeStarCardFooter } from "@/components/home/home-star-card-footer"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import type { HomeStarCard, HomeStarsPanel } from "@/lib/home/types"
 
 function filterIcon(label: string) {
@@ -33,26 +33,6 @@ function filterIcon(label: string) {
     default:
       return <Search className="h-4 w-4" strokeWidth={1.8} />
   }
-}
-
-function renderDetailsLink(card: HomeStarCard, className: string, labelClassName: string) {
-  if (card.canOpenDetails) {
-    return (
-      <Link href={card.href} className={className}>
-        <span className={labelClassName}>{card.title}</span>
-      </Link>
-    )
-  }
-
-  return <span className={labelClassName}>{card.title}</span>
-}
-
-function isCollectionCard(card: HomeStarCard) {
-  return card.itemType === "collection"
-}
-
-function isInitiativeCard(card: HomeStarCard) {
-  return card.itemType === "initiative"
 }
 
 function isReportCard(card: HomeStarCard) {
@@ -167,16 +147,15 @@ export function HomeStarsPanelView({
           ) : null}
           {panel.cards.length > 0 ? (
             panel.cards.map((card) => {
-              const initiativeCard = isInitiativeCard(card)
               const reportCard = isReportCard(card)
 
               return (
                 <article
                   key={`${card.itemType}-${card.id}`}
-                  className="atlas-home-card overflow-hidden"
+                  className={snippetCardClassName}
                 >
                   <div className="flex items-center justify-between gap-3 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
-                    <div className="flex items-center gap-3 text-[var(--atlas-home-text-strong)]">
+                    <div className="flex min-w-0 items-center gap-3 text-[var(--atlas-home-text-strong)]">
                       {reportCard ? (
                         card.canRun && card.runUrl ? (
                           <a
@@ -197,20 +176,12 @@ export function HomeStarsPanelView({
                           </span>
                         )
                       ) : null}
-                      <div className="flex flex-wrap items-center gap-2">
-                        {renderDetailsLink(
-                          card,
-                          "atlas-home-card-title hover:underline",
-                          "atlas-home-card-title",
-                        )}
-                        {card.isCertified ? (
-                          <span
-                            className="inline-flex items-center gap-1 text-[var(--atlas-home-link)]"
-                            title="Certified report"
-                          >
-                            <BadgeCheck className="h-4 w-4 fill-current" strokeWidth={1.8} />
-                          </span>
-                        ) : null}
+                      <div className="min-w-0 flex-1">
+                        <SnippetCardTitle
+                          title={card.title}
+                          href={card.canOpenDetails ? card.href : undefined}
+                          showCertified={card.isCertified}
+                        />
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center justify-end gap-2">

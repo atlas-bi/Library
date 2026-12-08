@@ -6,6 +6,9 @@ import type { ReactNode } from "react"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
+export const snippetCardClassName =
+  "atlas-home-card atlas-snippet-card flex h-full flex-col overflow-hidden border border-transparent transition-colors hover:border-sky-400"
+
 export function SnippetThumbnail({
   alt = "Preview",
   src,
@@ -106,11 +109,7 @@ export function SnippetMediaCard({
   imageAlt?: string
 }) {
   return (
-    <article
-      className={cn(
-        "atlas-home-card atlas-snippet-card flex h-full flex-col overflow-hidden border border-transparent transition-colors hover:border-sky-400",
-      )}
-    >
+    <article className={cn(snippetCardClassName)}>
       <header className="gap-2 border-b border-[var(--atlas-home-border-soft)] px-4 py-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-2">

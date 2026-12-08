@@ -1,11 +1,11 @@
 "use client"
 
-import { BadgeCheck, BarChart3, MessageSquare, Share, Star, TrendingUp } from "lucide-react"
+import { MessageSquare, Share, Star } from "lucide-react"
 import Link from "next/link"
 import { useState, useTransition } from "react"
-import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { SnippetMediaCard } from "@/components/snippets/snippet-media-card"
 import { toggleStarAction } from "@/lib/initiatives/actions"
 import type { InitiativesListResponseDto } from "@/lib/initiatives/types"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
@@ -98,51 +98,26 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
             const starCountDisplay = countMap[item.id]
 
             return (
-              <div key={item.id} className="flex flex-col overflow-hidden rounded-[4px] bg-white shadow-[0_2px_3px_rgba(10,10,10,0.1),0_0_0_1px_rgba(10,10,10,0.1)]">
-                {/* Card Header */}
-                <div className="relative z-10 flex items-center justify-between bg-white px-5 py-3 shadow-[0_0.125em_0.25em_rgba(10,10,10,0.1)]">
-                  <div className="flex items-center gap-2">
-                    <Link href={`/initiatives?id=${item.id}`} className="text-[1rem] font-bold text-[#363636] hover:text-[#363636]">
-                      {item.name}
-                    </Link>
-                    <BadgeCheck className="h-[1.15rem] w-[1.15rem] text-[#209cee]" fill="currentColor" stroke="white" />
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex h-[2em] items-center whitespace-nowrap rounded-[4px] bg-[#f5f5f5] px-2 text-[0.75rem] leading-none text-[#4a4a4a]">
-                      initiative
-                    </span>
-                  </div>
-                </div>
-
-                {/* Card Content */}
-                <div className="flex flex-1 gap-5 px-5 pb-4 pt-5">
-                  <div className="h-[128px] w-[128px] shrink-0">
-                    <picture>
-                      <source srcSet="/img/report_placeholder_128x128.webp" type="image/webp" />
-                      <img
-                        src="/img/report_placeholder_128x128.png"
-                        alt="placeholder image"
-                        className="block h-auto max-w-full"
-                        loading="lazy"
-                      />
-                    </picture>
-                  </div>
-                  <div className="flex min-h-[96px] flex-1 flex-col justify-between">
-                    <p className="text-[1rem] leading-normal text-[#363636]">
-                      {item.description ? (
-                        <>
-                          {item.description.substring(0, 160)}...{" "}
-                          <span className="cursor-pointer text-[#3273dc]">read more</span>
-                        </>
-                      ) : (
-                        <span className="cursor-pointer text-[#3273dc]">Open to view details</span>
-                      )}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Card Footer */}
-                <div className="flex items-stretch border-t border-[#dbdbdb] bg-white">
+              <SnippetMediaCard
+                key={item.id}
+                title={item.name}
+                href={`/initiatives?id=${item.id}`}
+                tags={["initiative"]}
+                showCertified
+                imageSrc="/img/report_placeholder_128x128.png"
+                imageAlt={`${item.name} thumbnail`}
+                excerpt={
+                  item.description ? (
+                    <>
+                      {item.description.substring(0, 160)}...{" "}
+                      <span className="text-[var(--atlas-home-link)]">read more</span>
+                    </>
+                  ) : (
+                    <span className="text-[var(--atlas-home-link)]">Open to view details</span>
+                  )
+                }
+                footer={
+                <div className="flex items-stretch">
                   <button
                     type="button"
                     disabled={isPending}
@@ -174,7 +149,8 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
                     </button>
                   )}
                 </div>
-              </div>
+                }
+              />
             )
           })}
         </div>

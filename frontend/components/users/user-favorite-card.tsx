@@ -1,5 +1,6 @@
-import { BadgeCheck, PlayCircle } from "lucide-react"
+import { PlayCircle } from "lucide-react"
 import Link from "next/link"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import { EntityCardFooter } from "@/components/interactions/entity-card-footer"
 import { InteractionStarFooter } from "@/components/interactions/interaction-star-footer"
 import { resolveInteractionStarTarget } from "@/lib/interactions/resolve-star-target"
@@ -44,9 +45,7 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
     : null
 
   const card = (
-    <article
-      className="atlas-home-card overflow-hidden"
-    >
+    <article className={snippetCardClassName}>
       <div className="gap-2 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex min-w-0 flex-1 items-center gap-3 text-[var(--atlas-home-text-strong)]">
@@ -61,19 +60,7 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
               />
             ) : null}
             <div className="min-w-0 flex-1">
-              {href ? (
-                <Link href={href} className="atlas-home-card-title hover:underline">
-                  {title}
-                </Link>
-              ) : (
-                <span className="atlas-home-card-title">{title}</span>
-              )}
-              {item.isCertified ? (
-                <BadgeCheck
-                  className="ml-1.5 inline size-4 text-[var(--atlas-home-link)]"
-                  aria-label="Certified"
-                />
-              ) : null}
+              <SnippetCardTitle title={title} href={href} showCertified={item.isCertified} />
             </div>
           </div>
           <div className="flex flex-wrap justify-end gap-1">
