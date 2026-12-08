@@ -16,41 +16,49 @@ describe("HomeNavbarClient", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /user menu/i }))
 
-    expect(screen.getByRole("link", { name: "Your profile" })).toHaveAttribute(
-      "href",
+    expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe(
       "/users?id=42",
     )
-    expect(screen.getByRole("link", { name: "Your stars" })).toHaveAttribute(
-      "href",
+    expect(screen.getByRole("link", { name: "Your stars" }).getAttribute("href")).toBe(
       "/users?id=42#stars",
     )
   })
 
-  it("opens and closes dropdown menus", () => {
+  it("opens and closes the user menu", () => {
     render(<HomeNavbarClient displayName="Chris" isSignedIn isAdministrator adminEnabled />)
 
-    const libraryButton = screen.getByRole("button", { name: /library menu/i })
-    expect(libraryButton).toHaveClass("cursor-pointer")
-
-    fireEvent.click(libraryButton)
-    expect(screen.getByRole("link", { name: "Collections" })).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: "About Analytics" })).toBeInTheDocument()
-
     const userButton = screen.getByRole("button", { name: /user menu/i })
-    fireEvent.click(userButton)
-    expect(screen.getByRole("link", { name: "Sign out" })).toBeInTheDocument()
-    expect(screen.getByText("Admin")).toBeInTheDocument()
+    expect(userButton.classList.contains("cursor-pointer")).toBe(true)
 
     fireEvent.click(userButton)
-    expect(screen.queryByRole("link", { name: "Sign out" })).not.toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Site settings" }).getAttribute("href")).toBe(
+      "/settings",
+    )
+    expect(screen.getByRole("link", { name: "Settings" }).getAttribute("href")).toBe(
+      "/users/settings",
+    )
+    expect(screen.getByRole("link", { name: "About Analytics" }).getAttribute("href")).toBe(
+      "/about_analytics",
+    )
+    expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
+    expect(screen.getByRole("link", { name: "Sign out" }).getAttribute("href")).toBe(
+      "/auth/logout",
+    )
+    expect(screen.getByRole("button", { name: "Admin" })).toBeTruthy()
+
+    fireEvent.click(userButton)
+    expect(screen.queryByRole("link", { name: "Sign out" })).toBeNull()
   })
 
   it("opens the consolidated site menu on small viewports", () => {
     render(<HomeNavbarClient displayName="Chris" isSignedIn isAdministrator adminEnabled={false} />)
 
     fireEvent.click(screen.getByRole("button", { name: /site menu/i }))
-    expect(screen.getByRole("link", { name: "Tasks" })).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: "Terms" })).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: "Your profile" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
+    expect(screen.getByRole("link", { name: "Terms" }).getAttribute("href")).toBe("/terms")
+    expect(screen.getByRole("link", { name: "Reports" }).getAttribute("href")).toBe("/reports")
+    expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe(
+      "/users",
+    )
   })
 })

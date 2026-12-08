@@ -1,8 +1,9 @@
 "use client"
 
-import { ChevronDown, List, Menu, UserRound, Wrench } from "lucide-react"
+import { ChevronDown, Menu, UserRound } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { siteSectionLinks, siteToolLinks } from "@/lib/site-nav"
 import {
   userProfileHref,
   userSettingsHref,
@@ -17,7 +18,7 @@ type HomeNavbarClientProps = {
   currentUserId?: string | null
 }
 
-type MenuId = "tools" | "library" | "user" | "mobile" | null
+type MenuId = "user" | "mobile" | null
 
 type DropdownItem = {
   label: string
@@ -60,7 +61,7 @@ function DropdownLink({ href, children }: { href: string; children: React.ReactN
 
 function DropdownItems({ items }: { items: DropdownItem[] }) {
   return items.map((item) => (
-    <div key={item.label}>
+    <div key={item.href}>
       {item.dividerBefore ? <hr className="atlas-home-dropdown-divider my-1" /> : null}
       <DropdownLink href={item.href}>{item.label}</DropdownLink>
     </div>
@@ -91,26 +92,6 @@ export function HomeNavbarClient({
   const profileHref = userProfileHref(isSignedIn, currentUserId)
   const starsHref = userStarsHref(isSignedIn, currentUserId)
   const accountSettingsHref = userSettingsHref(isSignedIn)
-  const toolsItems: DropdownItem[] = [
-    { label: "Settings", href: "/settings" },
-    { label: "Analytics", href: "/analytics" },
-    { label: "Tasks", href: "/tasks" },
-    {
-      label: "Report Activity",
-      href: "/profile",
-      dividerBefore: true,
-    },
-  ]
-  const libraryItems: DropdownItem[] = [
-    { label: "Initiatives", href: "/initiatives" },
-    { label: "Collections", href: "/collections" },
-    { label: "Terms", href: "/terms" },
-    {
-      label: "About Analytics",
-      href: "/about_analytics",
-      dividerBefore: true,
-    },
-  ]
   const userItems: DropdownItem[] = useMemo(
     () => [
       { label: "Your profile", href: profileHref },
@@ -120,6 +101,7 @@ export function HomeNavbarClient({
         href: accountSettingsHref,
         dividerBefore: true,
       },
+      ...siteToolLinks.map((link) => ({ label: link.label, href: link.href })),
     ],
     [accountSettingsHref, profileHref, starsHref],
   )
@@ -192,9 +174,7 @@ export function HomeNavbarClient({
             <div className="px-4 py-2 text-sm font-medium text-[var(--atlas-home-title)]">
               {displayName}
             </div>
-            <DropdownSection title="Tools" items={toolsItems} />
-            <hr className="atlas-home-dropdown-divider my-1" />
-            <DropdownSection title="Library" items={libraryItems} />
+            <DropdownSection title="Library" items={[...siteSectionLinks]} />
             <hr className="atlas-home-dropdown-divider my-1" />
             <DropdownSection title="Account" items={userItems} />
             {isAdministrator ? (
@@ -222,48 +202,6 @@ export function HomeNavbarClient({
       <div className="relative hidden lg:block">
         <button
           type="button"
-          aria-label="Tools menu"
-          className="atlas-home-navbar-link inline-flex cursor-pointer items-center gap-1 px-1.5 py-2 lg:px-2"
-          onClick={() => toggleMenu("tools")}
-          onMouseEnter={() => openMenuOnHover("tools")}
-          onMouseLeave={scheduleCloseMenus}
-        >
-          <Wrench className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.8} />
-          <ChevronDown className="hidden h-3.5 w-3.5 lg:block" strokeWidth={1.8} />
-        </button>
-        <DropdownMenu
-          open={openMenu === "tools"}
-          onMouseEnter={() => openMenuOnHover("tools")}
-          onMouseLeave={scheduleCloseMenus}
-        >
-          <DropdownItems items={toolsItems} />
-        </DropdownMenu>
-      </div>
-
-      <div className="relative hidden lg:block">
-        <button
-          type="button"
-          aria-label="Library menu"
-          className="atlas-home-navbar-link inline-flex cursor-pointer items-center gap-1 px-1.5 py-2 lg:px-2"
-          onClick={() => toggleMenu("library")}
-          onMouseEnter={() => openMenuOnHover("library")}
-          onMouseLeave={scheduleCloseMenus}
-        >
-          <List className="h-[1.1rem] w-[1.1rem]" strokeWidth={1.8} />
-          <ChevronDown className="hidden h-3.5 w-3.5 lg:block" strokeWidth={1.8} />
-        </button>
-        <DropdownMenu
-          open={openMenu === "library"}
-          onMouseEnter={() => openMenuOnHover("library")}
-          onMouseLeave={scheduleCloseMenus}
-        >
-          <DropdownItems items={libraryItems} />
-        </DropdownMenu>
-      </div>
-
-      <div className="relative hidden lg:block">
-        <button
-          type="button"
           aria-label="User menu"
           className="atlas-home-navbar-link inline-flex cursor-pointer items-center gap-1 px-1.5 py-2 lg:px-2"
           onClick={() => toggleMenu("user")}
@@ -282,6 +220,29 @@ export function HomeNavbarClient({
             {displayName}
           </div>
           <DropdownItems items={userItems} />
+          {isAdministrator ? (
+            <>
+              <hr className="atlas-home-dropdown-divider my-1" />
+              <button
+                type="button"
+                onClick={handleAdminToggle}
+                className="atlas-home-dropdown-item flex w-full items-center gap-2 px-4 py-2 text-left text-sm"
+              >
+                <span
+                  className={`relative inline-flex h-5 w-9 items-center rounded-full ${
+                    adminEnabled ? "bg-primary" : "bg-muted-foreground/40"
+                  }`}
+                >
+                  <span
+                    className={`absolute h-4 w-4 rounded-full bg-white transition-transform ${
+                      adminEnabled ? "translate-x-4" : "translate-x-0.5"
+                    }`}
+                  />
+                </span>
+                Admin
+              </button>
+            </>
+          ) : null}
           <hr className="atlas-home-dropdown-divider my-1" />
           {isSignedIn ? (
             <DropdownLink href="/auth/logout">Sign out</DropdownLink>
@@ -290,29 +251,6 @@ export function HomeNavbarClient({
           )}
         </DropdownMenu>
       </div>
-
-      {isAdministrator ? (
-        <button
-          type="button"
-          onClick={handleAdminToggle}
-          className="ml-3 hidden cursor-pointer items-center gap-2 lg:inline-flex"
-        >
-          <span
-            className={`atlas-home-admin-toggle relative inline-flex h-7 w-12 items-center rounded-full ${
-              adminEnabled ? "bg-primary" : "bg-muted-foreground/40"
-            }`}
-          >
-            <span
-              className={`absolute h-5 w-5 rounded-full bg-white transition-transform ${
-                adminEnabled ? "translate-x-6" : "translate-x-1"
-              }`}
-            />
-          </span>
-          <strong className="hidden text-base font-semibold text-foreground lg:inline">
-            Admin
-          </strong>
-        </button>
-      ) : null}
 
       {!isSignedIn ? (
         <Link
