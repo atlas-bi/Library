@@ -18,6 +18,8 @@ type PickerRow = { id: number; label: string }
 
 type ReportEditMode = "full" | "description" | "meta" | "maintenance"
 
+export const saveConfirmationMs = 5000
+
 const EMPTY_LOOKUPS: ReportEditLookupOptions = {
   organizationalValues: [],
   runFrequencies: [],
@@ -171,6 +173,12 @@ export function ReportEditForm({
   const [formError, setFormError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
   const [pending, startTransition] = useTransition()
+
+  useEffect(() => {
+    if (!successMessage) return
+    const handle = window.setTimeout(() => setSuccessMessage(null), saveConfirmationMs)
+    return () => window.clearTimeout(handle)
+  }, [successMessage])
 
   const imageIds = useMemo(() => (initial.images ?? []).map((img) => img.id), [initial.images])
 
@@ -598,7 +606,11 @@ export function ReportEditForm({
         ) : null}
 
         {formError ? <p className="text-sm text-destructive">{formError}</p> : null}
-        {successMessage ? <p className="text-sm text-emerald-700">{successMessage}</p> : null}
+        {successMessage ? (
+          <p role="status" className="text-sm text-emerald-700">
+            {successMessage}
+          </p>
+        ) : null}
 
         <div className="flex flex-wrap gap-2">
           {isWizardStep ? (

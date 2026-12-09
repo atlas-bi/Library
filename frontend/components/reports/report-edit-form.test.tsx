@@ -1,7 +1,7 @@
-import { render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { beforeEach, describe, expect, it, vi } from "vitest"
-import { ReportEditForm } from "@/components/reports/report-edit-form"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { ReportEditForm, saveConfirmationMs } from "@/components/reports/report-edit-form"
 import type { ReportDetail, ReportUpdateBody } from "@/lib/reports/types"
 
 const { updateReportActionMock } = vi.hoisted(() => ({
@@ -42,6 +42,10 @@ describe("ReportEditForm service requests", () => {
     updateReportActionMock.mockClear()
   })
 
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it("keeps existing service requests when saving another step", async () => {
     const user = userEvent.setup()
     renderForm("description")
@@ -50,6 +54,25 @@ describe("ReportEditForm service requests", () => {
 
     expect(lastBody().serviceRequestIds).toEqual([7, 8])
     expect(lastBody().newServiceRequest).toBeNull()
+  })
+
+  it("hides the save confirmation after a few seconds", async () => {
+    vi.useFakeTimers()
+    renderForm("description")
+
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }))
+    await act(async () => {
+      await Promise.resolve()
+      await Promise.resolve()
+    })
+
+    expect(screen.getByRole("status").textContent).toBe("Changes saved.")
+
+    await act(async () => {
+      vi.advanceTimersByTime(saveConfirmationMs)
+    })
+
+    expect(screen.queryByRole("status")).toBeNull()
   })
 
   it("drops a removed service request", async () => {
