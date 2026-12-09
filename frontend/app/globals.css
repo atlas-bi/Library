@@ -346,12 +346,6 @@
         text-decoration: underline;
     }
 
-    .atlas-home-filter-button {
-        border: 1px solid var(--border);
-        color: var(--foreground);
-        background: var(--background);
-    }
-
     .atlas-home-folder-badge {
         background: var(--primary);
         color: var(--primary-foreground);

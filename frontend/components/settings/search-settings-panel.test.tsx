@@ -36,7 +36,7 @@ describe("SearchSettingsPanel", () => {
 
     render(<SearchSettingsPanel initialData={INITIAL_DATA} />)
 
-    await user.click(screen.getByRole("checkbox", { name: /show groups in search/i }))
+    await user.click(screen.getByRole("switch", { name: /show groups in search/i }))
 
     expect(
       await screen.findByText("You do not have permission to view this content."),

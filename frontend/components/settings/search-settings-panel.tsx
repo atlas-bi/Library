@@ -6,6 +6,7 @@ import {
   updateSearchVisibilityAction,
 } from "@/app/settings/actions"
 import { Button } from "@/components/ui/button"
+import { Switch } from "@/components/ui/switch"
 import type { SearchSettingsDto } from "@/lib/settings/types"
 
 interface Props {
@@ -105,17 +106,12 @@ export function SearchSettingsPanel({ initialData }: Props) {
                   className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50 transition-colors"
                 >
                   <td className="py-2.5 text-center align-middle">
-                    <label className="relative inline-flex items-center cursor-pointer opacity-90 hover:opacity-100">
-                      <input
-                        type="checkbox"
-                        className="sr-only peer"
-                        aria-label={`Show ${obj.label} in search`}
-                        checked={data.visibility[obj.key] === "Y"}
-                        disabled={isPending}
-                        onChange={(e) => handleVisibilityToggle(obj.key, e.target.checked)}
-                      />
-                      <div className="w-10 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#3b82f6]"></div>
-                    </label>
+                    <Switch
+                      aria-label={`Show ${obj.label} in search`}
+                      checked={data.visibility[obj.key] === "Y"}
+                      disabled={isPending}
+                      onCheckedChange={(checked) => handleVisibilityToggle(obj.key, checked)}
+                    />
                   </td>
                   <td className="py-2.5 text-gray-800 font-medium">{obj.label}</td>
                 </tr>
@@ -143,17 +139,14 @@ export function SearchSettingsPanel({ initialData }: Props) {
                   className="border-b border-gray-200 last:border-b-0 hover:bg-gray-50 transition-colors"
                 >
                   <td className="py-2.5 text-center align-middle">
-                    <label className="relative inline-flex items-center cursor-pointer opacity-90 hover:opacity-100">
-                      <input
-                        type="checkbox"
-                        className="sr-only peer"
-                        aria-label={`Show ${t.name} report type in search`}
-                        checked={t.visible}
-                        disabled={isPending}
-                        onChange={(e) => handleVisibilityToggle("reports", e.target.checked, t.id)}
-                      />
-                      <div className="w-10 h-5 bg-gray-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#3b82f6]"></div>
-                    </label>
+                    <Switch
+                      aria-label={`Show ${t.name} report type in search`}
+                      checked={t.visible}
+                      disabled={isPending}
+                      onCheckedChange={(checked) =>
+                        handleVisibilityToggle("reports", checked, t.id)
+                      }
+                    />
                   </td>
                   <td className="py-2.5 text-gray-800 font-medium">{t.name}</td>
                   <td className="py-2.5">
