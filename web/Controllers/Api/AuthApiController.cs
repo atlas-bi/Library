@@ -21,12 +21,19 @@ public class AuthApiController : ControllerBase
     private readonly JwtTokenService _jwt;
     private readonly Atlas_WebContext _context;
     private readonly IConfiguration _config;
+    private readonly LoginCodeStore _loginCodes;
 
-    public AuthApiController(JwtTokenService jwt, Atlas_WebContext context, IConfiguration config)
+    public AuthApiController(
+        JwtTokenService jwt,
+        Atlas_WebContext context,
+        IConfiguration config,
+        LoginCodeStore loginCodes
+    )
     {
         _jwt = jwt;
         _context = context;
         _config = config;
+        _loginCodes = loginCodes;
     }
 
     [AllowAnonymous]
@@ -73,7 +80,7 @@ public class AuthApiController : ControllerBase
                 user.UserId
             );
 
-            return Redirect(BuildTokenRedirectUrl(safeReturnUrl, demoToken));
+            return RedirectWithLoginCode(safeReturnUrl, demoToken);
         }
         else if (User.Identity?.IsAuthenticated != true)
         {
@@ -92,7 +99,7 @@ public class AuthApiController : ControllerBase
             apiUser.UserId
         );
 
-        return Redirect(BuildTokenRedirectUrl(safeReturnUrl, token));
+        return RedirectWithLoginCode(safeReturnUrl, token);
     }
 
     private static bool IsSamlAuthenticated(ClaimsPrincipal user)
@@ -220,9 +227,22 @@ public class AuthApiController : ControllerBase
         );
     }
 
-    private static string BuildTokenRedirectUrl(string safeReturnUrl, string token)
+    private IActionResult RedirectWithLoginCode(string safeReturnUrl, string token)
     {
-        return QueryHelpers.AddQueryString(safeReturnUrl, "token", token);
+        var code = _loginCodes.Issue(token);
+        return Redirect(QueryHelpers.AddQueryString(safeReturnUrl, "code", code));
+    }
+
+    [AllowAnonymous]
+    [HttpPost("session")]
+    public IActionResult RedeemLoginCode([FromBody] LoginCodeRedeemRequest? request)
+    {
+        if (!_loginCodes.TryConsume(request?.Code, out var token))
+        {
+            return Unauthorized();
+        }
+
+        return Ok(new { token });
     }
 
     [Authorize(AuthenticationSchemes = "Bearer")]
@@ -264,4 +284,9 @@ public class AuthApiController : ControllerBase
     {
         return Ok(new { ok = true });
     }
+}
+
+public sealed class LoginCodeRedeemRequest
+{
+    public string? Code { get; set; }
 }

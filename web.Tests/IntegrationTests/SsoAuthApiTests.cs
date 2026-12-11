@@ -1,5 +1,8 @@
+using System;
 using System.Net;
 using System.Net.Http.Headers;
+using System.Net.Http.Json;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Atlas_Web.Authentication;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -25,7 +28,12 @@ namespace web.Tests.IntegrationTests
             var redirectUrl = loginResponse.Headers.Location;
             Assert.NotNull(redirectUrl);
 
-            var token = QueryHelpers.ParseQuery(redirectUrl.Query)["token"].ToString();
+            Assert.DoesNotContain("token=", redirectUrl.Query, StringComparison.OrdinalIgnoreCase);
+            var code = QueryHelpers.ParseQuery(redirectUrl.Query)["code"].ToString();
+            var redeem = await client.PostAsJsonAsync("/api/auth/session", new { code });
+            Assert.Equal(HttpStatusCode.OK, redeem.StatusCode);
+            var redeemed = await redeem.Content.ReadFromJsonAsync<JsonElement>();
+            var token = redeemed.GetProperty("token").GetString();
             Assert.False(string.IsNullOrWhiteSpace(token));
 
             client.DefaultRequestHeaders.Remove(TestSsoSchemeOptions.HeaderName);

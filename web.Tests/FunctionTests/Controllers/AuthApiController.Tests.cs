@@ -37,14 +37,17 @@ public class AuthApiControllerTests
         );
         await context.SaveChangesAsync();
 
-        var controller = BuildController(context, BuildConfig(("Demo", "True"), ("DEMO_ADMIN_USERNAME", "local-admin")));
+        var codes = new LoginCodeStore();
+        var controller = BuildController(
+            context,
+            BuildConfig(("Demo", "True"), ("DEMO_ADMIN_USERNAME", "local-admin")),
+            codes: codes
+        );
 
         var result = await controller.Login("http://localhost:3000/auth/callback");
 
         var redirect = Assert.IsType<RedirectResult>(result);
-        var target = new Uri(redirect.Url!, UriKind.Absolute);
-        var token = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(target.Query)["token"]
-            .Single();
+        var token = ReadIssuedToken(redirect, codes);
         var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(token);
 
         Assert.Equal(
@@ -73,12 +76,15 @@ public class AuthApiControllerTests
         context.Users.Add(new User { UserId = 7, Username = "Default", FullnameCalc = "Default User" });
         await context.SaveChangesAsync();
 
-        var controller = BuildController(context, BuildConfig(("Demo", "True")));
+        var codes = new LoginCodeStore();
+        var controller = BuildController(context, BuildConfig(("Demo", "True")), codes: codes);
 
         var result = await controller.Login();
 
         var redirect = Assert.IsType<RedirectResult>(result);
-        Assert.StartsWith("http://localhost:3000/auth/callback?token=", redirect.Url);
+        Assert.StartsWith("http://localhost:3000/auth/callback?code=", redirect.Url);
+        Assert.DoesNotContain("token=", redirect.Url, StringComparison.OrdinalIgnoreCase);
+        Assert.False(string.IsNullOrWhiteSpace(ReadIssuedToken(redirect, codes)));
     }
 
     [Theory]
@@ -90,12 +96,14 @@ public class AuthApiControllerTests
         context.Users.Add(new User { UserId = 7, Username = "Default", FullnameCalc = "Default User" });
         await context.SaveChangesAsync();
 
-        var controller = BuildController(context, BuildConfig(("Demo", "True")));
+        var codes = new LoginCodeStore();
+        var controller = BuildController(context, BuildConfig(("Demo", "True")), codes: codes);
 
         var result = await controller.Login(returnUrl);
 
         var redirect = Assert.IsType<RedirectResult>(result);
-        Assert.StartsWith("http://localhost:3000/auth/callback?token=", redirect.Url);
+        Assert.StartsWith("http://localhost:3000/auth/callback?code=", redirect.Url);
+        Assert.DoesNotContain("token=", redirect.Url, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -207,10 +215,12 @@ public class AuthApiControllerTests
         );
         await context.SaveChangesAsync();
 
+        var codes = new LoginCodeStore();
         var controller = BuildController(
             context,
             BuildConfig(("Demo", "True"), ("Saml2:Issuer", "atlas-library")),
-            BuildPrincipal(
+            codes: codes,
+            principal: BuildPrincipal(
                 userId: 42,
                 username: "saml.jackson@example.com",
                 fullname: "Saml Jackson",
@@ -222,7 +232,8 @@ public class AuthApiControllerTests
         var result = await controller.Login("http://localhost:3000/auth/callback");
 
         var redirect = Assert.IsType<RedirectResult>(result);
-        Assert.StartsWith("http://localhost:3000/auth/callback?token=", redirect.Url);
+        Assert.StartsWith("http://localhost:3000/auth/callback?code=", redirect.Url);
+        Assert.False(string.IsNullOrWhiteSpace(ReadIssuedToken(redirect, codes)));
     }
 
     [Fact]
@@ -240,10 +251,12 @@ public class AuthApiControllerTests
         );
         await context.SaveChangesAsync();
 
+        var codes = new LoginCodeStore();
         var controller = BuildController(
             context,
             BuildConfig(("Demo", "False")),
-            BuildPrincipal(
+            codes: codes,
+            principal: BuildPrincipal(
                 userId: 42,
                 username: "saml-user",
                 fullname: "Saml Principal",
@@ -254,9 +267,7 @@ public class AuthApiControllerTests
         var result = await controller.Login("http://localhost:3000/auth/callback");
 
         var redirect = Assert.IsType<RedirectResult>(result);
-        var token = Microsoft.AspNetCore.WebUtilities.QueryHelpers
-            .ParseQuery(new Uri(redirect.Url!, UriKind.Absolute).Query)["token"]
-            .Single();
+        var token = ReadIssuedToken(redirect, codes);
         var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(token);
 
         Assert.Equal("saml-user", jwtToken.Claims.Single(c => c.Type == ClaimTypes.Name).Value);
@@ -373,13 +384,29 @@ public class AuthApiControllerTests
         return new Atlas_WebContext(options);
     }
 
+    private static string ReadIssuedToken(RedirectResult redirect, LoginCodeStore codes)
+    {
+        var target = new Uri(redirect.Url!, UriKind.Absolute);
+        Assert.DoesNotContain("token=", target.Query, StringComparison.OrdinalIgnoreCase);
+        var code = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(target.Query)["code"].Single();
+        Assert.True(codes.TryConsume(code, out var token));
+        Assert.False(codes.TryConsume(code, out _));
+        return token;
+    }
+
     private static AuthApiController BuildController(
         Atlas_WebContext context,
         IConfiguration config = null,
-        ClaimsPrincipal principal = null
+        ClaimsPrincipal principal = null,
+        LoginCodeStore codes = null
     )
     {
-        var controller = new AuthApiController(CreateJwtService(), context, config ?? BuildConfig())
+        var controller = new AuthApiController(
+            CreateJwtService(),
+            context,
+            config ?? BuildConfig(),
+            codes ?? new LoginCodeStore()
+        )
         {
             ControllerContext = new ControllerContext
             {

@@ -78,6 +78,7 @@ if (!builder.Environment.IsEnvironment("Test"))
 }
 
 builder.Services.AddSingleton<IConfiguration>(builder.Configuration);
+builder.Services.AddSingleton<LoginCodeStore>();
 
 builder.Services.AddResponseCompression(options =>
 {

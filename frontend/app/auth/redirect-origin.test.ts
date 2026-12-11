@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { GET as callbackGet } from './callback/route';
 import { GET as logoutGet } from './logout/route';
 
@@ -7,6 +7,7 @@ describe('auth public redirect origin', () => {
     const originalEnv = process.env.AUTH_RETURN_URL_ORIGIN;
     const originalDemo = process.env.DEMO;
     const originalApiUrl = process.env.NEXT_PUBLIC_API_URL;
+    const originalServerApiUrl = process.env.API_URL;
 
     afterEach(() => {
         if (originalEnv === undefined) {
@@ -24,13 +25,28 @@ describe('auth public redirect origin', () => {
         } else {
             process.env.NEXT_PUBLIC_API_URL = originalApiUrl;
         }
+        if (originalServerApiUrl === undefined) {
+            delete process.env.API_URL;
+        } else {
+            process.env.API_URL = originalServerApiUrl;
+        }
+        vi.unstubAllGlobals();
     });
 
-    test('callback redirects to configured public origin after setting token', () => {
-        process.env.AUTH_RETURN_URL_ORIGIN = 'https://library.atlas.bi';
+    function stubSessionExchange(token = 'session-token') {
+        process.env.API_URL = 'http://library-api.test';
+        vi.stubGlobal(
+            'fetch',
+            vi.fn(async () => Response.json({ token })),
+        );
+    }
 
-        const response = callbackGet(
-            new Request('https://0.0.0.0:3000/auth/callback?token=test-token'),
+    test('callback redirects to configured public origin after setting token', async () => {
+        process.env.AUTH_RETURN_URL_ORIGIN = 'https://library.atlas.bi';
+        stubSessionExchange();
+
+        const response = await callbackGet(
+            new Request('https://0.0.0.0:3000/auth/callback?code=one-time'),
         );
 
         expect(response.headers.get('location')).toBe(
@@ -38,27 +54,30 @@ describe('auth public redirect origin', () => {
         );
     });
 
-    test('callback returns to the user route that started sign-in', () => {
+    test('callback returns to the user route that started sign-in', async () => {
         process.env.AUTH_RETURN_URL_ORIGIN = 'https://library.atlas.bi';
+        stubSessionExchange('session-token');
 
-        const response = callbackGet(
+        const response = await callbackGet(
             new Request(
-                'https://0.0.0.0:3000/auth/callback?token=test-token&returnTo=%2Fusers%2Fsettings',
+                'https://0.0.0.0:3000/auth/callback?code=one-time&returnTo=%2Fusers%2Fsettings',
             ),
         );
 
         expect(response.headers.get('location')).toBe(
             'https://library.atlas.bi/users/settings',
         );
-        expect(response.cookies.get('atlas_token')?.value).toBe('test-token');
+        expect(response.headers.get('location')).not.toContain('session-token');
+        expect(response.cookies.get('atlas_token')?.value).toBe('session-token');
     });
 
-    test('callback ignores an off-site return path', () => {
+    test('callback ignores an off-site return path', async () => {
         process.env.AUTH_RETURN_URL_ORIGIN = 'https://library.atlas.bi';
+        stubSessionExchange();
 
-        const response = callbackGet(
+        const response = await callbackGet(
             new Request(
-                'https://0.0.0.0:3000/auth/callback?token=test-token&returnTo=https://evil.test',
+                'https://0.0.0.0:3000/auth/callback?code=one-time&returnTo=https://evil.test',
             ),
         );
 
