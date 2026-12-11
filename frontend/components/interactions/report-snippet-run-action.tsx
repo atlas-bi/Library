@@ -44,7 +44,7 @@ export function ReportSnippetRunAction({
 
   const playIcon = (enabled: boolean) => (
     <CirclePlay
-      className={`h-8 w-8 ${enabled ? "text-[var(--atlas-home-success)]" : "text-[var(--atlas-home-muted)]"}`}
+      className={`h-8 w-8 ${enabled ? "text-success" : "text-muted-foreground"}`}
       strokeWidth={1.5}
     />
   )

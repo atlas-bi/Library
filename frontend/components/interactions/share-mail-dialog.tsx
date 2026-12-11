@@ -125,7 +125,7 @@ export function ShareMailDialog({
     variant === "footer" ? (
       <button
         type="button"
-        className="inline-flex cursor-pointer items-center text-[var(--atlas-home-muted)] hover:text-[var(--atlas-home-link)]"
+        className="inline-flex cursor-pointer items-center text-muted-foreground hover:text-brand-800"
       >
         <Share2 className="h-4 w-4" strokeWidth={1.8} />
         <span className="sr-only">Share</span>

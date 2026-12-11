@@ -18,7 +18,7 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
     return (
       <aside
         aria-label="Recent terms"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-muted)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-muted-foreground"
       >
         Loading terms…
       </aside>
@@ -29,13 +29,13 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
     return (
       <aside
         aria-label="Recent terms"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-text)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-foreground"
       >
         {error === "auth_required" ? (
           <>
             <a
               href="/auth/login"
-              className="font-medium text-[var(--atlas-home-link)] hover:underline"
+              className="font-medium text-primary hover:underline"
             >
               Sign in
             </a>{" "}
@@ -55,7 +55,7 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
     return (
       <aside
         aria-label="Recent terms"
-        className="sticky top-20 self-start rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4 text-sm text-[var(--atlas-home-muted)]"
+        className="sticky top-20 self-start rounded-md border border-border bg-white p-4 text-sm text-muted-foreground"
       >
         No recent terms to show.
       </aside>
@@ -65,13 +65,13 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
   return (
     <aside
       aria-label="Recent terms"
-      className="sticky top-20 self-start space-y-4 rounded-md border border-[var(--atlas-home-border-soft)] bg-white p-4"
+      className="sticky top-20 self-start space-y-4 rounded-md border border-border bg-white p-4"
     >
-      <h4 className="text-sm font-semibold text-[var(--atlas-home-text-strong)]">Terms</h4>
+      <h4 className="text-sm font-semibold text-foreground">Terms</h4>
 
       {approved.length > 0 ? (
         <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wide text-[var(--atlas-home-muted)]">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Approved
           </p>
           <ul className="space-y-2 text-sm">
@@ -79,10 +79,10 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
               <li key={`approved-${term.id}`}>
                 <Link
                   href={termDetailHref(term.id)}
-                  className="inline-flex items-start gap-1.5 text-[var(--atlas-home-link)] hover:underline"
+                  className="inline-flex items-start gap-1.5 text-primary hover:underline"
                 >
                   <BadgeCheck
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[var(--atlas-home-muted)]"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground"
                     strokeWidth={1.8}
                     aria-hidden
                   />
@@ -96,7 +96,7 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
 
       {pending.length > 0 ? (
         <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wide text-[var(--atlas-home-muted)]">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Pending
           </p>
           <ul className="space-y-2 text-sm">
@@ -104,7 +104,7 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
               <li key={`pending-${term.id}`}>
                 <Link
                   href={termDetailHref(term.id)}
-                  className="text-[var(--atlas-home-link)] hover:underline"
+                  className="text-primary hover:underline"
                 >
                   {formatRecentTermName(term.name)}
                 </Link>

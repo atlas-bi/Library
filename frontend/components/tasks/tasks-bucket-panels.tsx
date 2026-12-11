@@ -62,9 +62,9 @@ function MaintenanceDueList({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">{hint}</p>
+      <p className="text-sm text-muted-foreground">{hint}</p>
       {items.length === 0 ? (
-        <p className="text-sm text-[var(--atlas-home-muted)]">No reports to show.</p>
+        <p className="text-sm text-muted-foreground">No reports to show.</p>
       ) : (
         <ul className="space-y-2">
           {items.map((item) => {
@@ -74,11 +74,11 @@ function MaintenanceDueList({
               <li key={item.reportId} className="text-sm">
                 <Link
                   href={`/reports?id=${item.reportId}`}
-                  className="font-medium text-[var(--atlas-home-link)] hover:underline"
+                  className="font-medium text-primary hover:underline"
                 >
                   {item.name}
                 </Link>
-                <span className="text-[var(--atlas-home-muted)]">
+                <span className="text-muted-foreground">
                   {" "}
                   ·{" "}
                   {pastDue ? (
@@ -106,9 +106,9 @@ function LastMaintainedOnList({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">{SIX_MONTH_REVIEW_HINT}</p>
+      <p className="text-sm text-muted-foreground">{SIX_MONTH_REVIEW_HINT}</p>
       {items.length === 0 ? (
-        <p className="text-sm text-[var(--atlas-home-muted)]">No reports to show.</p>
+        <p className="text-sm text-muted-foreground">No reports to show.</p>
       ) : (
         <ul className="space-y-2">
           {items.map((item) => {
@@ -124,11 +124,11 @@ function LastMaintainedOnList({
                 ) : null}
                 <Link
                   href={`/reports?id=${item.reportId}`}
-                  className="font-medium text-[var(--atlas-home-link)] hover:underline"
+                  className="font-medium text-primary hover:underline"
                 >
                   {item.name}
                 </Link>
-                <span className="text-[var(--atlas-home-muted)]">
+                <span className="text-muted-foreground">
                   {" "}
                   · Last updated/maintained by {item.user} on {item.date}
                 </span>
@@ -144,22 +144,22 @@ function LastMaintainedOnList({
 export function RecommendRetirePanel({ items }: { items: TaskRetireReportDto[] }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">
+      <p className="text-sm text-muted-foreground">
         Reports with red outline have not been reviewed in the last 6 months.
       </p>
       {items.length === 0 ? (
-        <p className="text-sm text-[var(--atlas-home-muted)]">No reports to show.</p>
+        <p className="text-sm text-muted-foreground">No reports to show.</p>
       ) : (
         <ul className="space-y-4">
           {items.map((item) => (
             <li key={item.reportId}>
               <Link
                 href={`/reports?id=${item.reportId}`}
-                className="font-medium text-[var(--atlas-home-link)] hover:underline"
+                className="font-medium text-primary hover:underline"
               >
                 {item.name}
               </Link>
-              <span className="text-sm text-[var(--atlas-home-muted)]">
+              <span className="text-sm text-muted-foreground">
                 {" "}
                 · Recommended by {item.fullName} on {item.maintenanceDateString}
               </span>
@@ -179,14 +179,14 @@ export function RecommendRetirePanel({ items }: { items: TaskRetireReportDto[] }
 export function UnusedPanel({ items }: { items: TaskUnusedReportDto[] }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">
+      <p className="text-sm text-muted-foreground">
         Reports with no run data collected for last two years & edited over 2 months ago.
       </p>
       {items.length === 0 ? (
-        <p className="text-sm text-[var(--atlas-home-muted)]">No reports to show.</p>
+        <p className="text-sm text-muted-foreground">No reports to show.</p>
       ) : (
         <TasksTable ariaLabel="unused reports">
-          <thead className="bg-transparent text-[var(--atlas-home-title)]">
+          <thead className="bg-transparent text-foreground">
             <tr>
               <th className="px-4 py-3 font-semibold">Report Name</th>
               <th className="px-4 py-3 font-semibold">Report Type</th>
@@ -240,11 +240,11 @@ export function MissingSchedulePanel({ items }: { items: TaskMaintenanceReportDt
 export function NotInAnalyticsPanel({ items }: { items: TaskAnalyticsReportDto[] }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">
+      <p className="text-sm text-muted-foreground">
         Reports edited outside of Analytics in last 6 months.
       </p>
       <TasksTable ariaLabel="edited outside analytics">
-        <thead className="bg-transparent text-[var(--atlas-home-title)]">
+        <thead className="bg-transparent text-foreground">
           <tr>
             <th className="px-4 py-3 font-semibold">Report Name</th>
             <th className="px-4 py-3 font-semibold">Report Type</th>
@@ -271,7 +271,7 @@ export function NotInAnalyticsPanel({ items }: { items: TaskAnalyticsReportDto[]
               <td className="px-4 py-3">{item.runs}</td>
               <td className="px-4 py-3">
                 {item.recordViewerUrl ? (
-                  <a href={item.recordViewerUrl} className="text-[var(--atlas-home-link)] hover:underline">
+                  <a href={item.recordViewerUrl} className="text-primary hover:underline">
                     {item.epic}
                   </a>
                 ) : (
@@ -280,7 +280,7 @@ export function NotInAnalyticsPanel({ items }: { items: TaskAnalyticsReportDto[]
               </td>
               <td className="px-4 py-3">
                 {item.editReportUrl ? (
-                  <a href={item.editReportUrl} className="text-[var(--atlas-home-link)] hover:underline">
+                  <a href={item.editReportUrl} className="text-primary hover:underline">
                     Edit
                   </a>
                 ) : (
@@ -306,9 +306,9 @@ function UndocumentedTable({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">{hint}</p>
+      <p className="text-sm text-muted-foreground">{hint}</p>
       <TasksTable ariaLabel={ariaLabel}>
-        <thead className="bg-transparent text-[var(--atlas-home-title)]">
+        <thead className="bg-transparent text-foreground">
           <tr>
             <th className="px-4 py-3 font-semibold">Report Name</th>
             <th className="px-4 py-3 font-semibold">Report Type</th>
@@ -370,11 +370,11 @@ export function CanMakeReportsPanel({
 }) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--atlas-home-muted)]">
+      <p className="text-sm text-muted-foreground">
         Users that can create reports in Prod Hyperspace
       </p>
       <TasksTable ariaLabel="prod access users">
-        <thead className="bg-transparent text-[var(--atlas-home-title)]">
+        <thead className="bg-transparent text-foreground">
           <tr>
             <th className="px-4 py-3 font-semibold">User</th>
             <th className="px-4 py-3 font-semibold">Role Granting Access</th>

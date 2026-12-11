@@ -163,7 +163,7 @@ function SearchFilterTag({
       <span className="rounded-l-md border border-r-0 bg-muted px-2 py-1 text-xs text-muted-foreground">
         {label}
       </span>
-      <span className="flex items-center gap-1 rounded-r-md border border-[var(--atlas-home-border-soft)] bg-amber-100 px-2 py-1 text-xs font-medium text-amber-950">
+      <span className="flex items-center gap-1 rounded-r-md border border-border bg-amber-100 px-2 py-1 text-xs font-medium text-amber-950">
         {value}
         <Link
           href={removeHref}
@@ -299,7 +299,7 @@ export default async function SearchPage({
   return (
     <LibraryShell {...shellProps} searchPlaceholder="type to search..">
       <div className="mb-4 flex flex-wrap items-center gap-3">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[var(--atlas-home-logo-text)]">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
           <Filter className="size-4" aria-hidden />
           Filter Results
         </div>
@@ -362,7 +362,7 @@ export default async function SearchPage({
       </div>
 
       <div className="grid w-full gap-6 lg:grid-cols-[minmax(220px,280px)_1fr]">
-      <aside className="space-y-4 lg:sticky lg:top-[calc(var(--atlas-home-navbar-height)+1rem)] lg:max-h-[calc(100vh-var(--atlas-home-navbar-height)-2rem)] lg:overflow-y-auto">
+      <aside className="space-y-4 lg:sticky lg:top-[calc(var(--atlas-layout-navbar-height)+1rem)] lg:max-h-[calc(100vh-var(--atlas-layout-navbar-height)-2rem)] lg:overflow-y-auto">
         <Card>
           <CardHeader>
             <CardTitle className="text-base">Search filters</CardTitle>

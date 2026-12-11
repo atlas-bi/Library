@@ -78,13 +78,13 @@ export function HomeTabsClient({
           {tabs.map((tab, index) => (
             <li key={tab.id}>
               {index > 0 ? (
-                <span className="mx-1.5 text-[var(--atlas-home-muted-light)]">/</span>
+                <span className="mx-1.5 text-muted-foreground">/</span>
               ) : null}
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === tab.id}
-                className={`cursor-pointer text-[0.9rem] ${activeTab === tab.id ? "font-medium text-[var(--atlas-home-link)]" : "text-[var(--atlas-home-link)]"} hover:text-[var(--atlas-home-link-hover)] hover:underline`}
+                className={`cursor-pointer text-[0.9rem] ${activeTab === tab.id ? "font-medium text-primary" : "text-primary"} hover:text-brand-800 hover:underline`}
                 onClick={() => setActiveTab(tab.id)}
               >
                 {tab.label}
@@ -96,18 +96,18 @@ export function HomeTabsClient({
 
       <div role="tabpanel" aria-label={HOME_TABS.find((tab) => tab.id === activeTab)?.label}>
         {activePanel.status === "loading" || activePanel.status === "idle" ? (
-          <div className="atlas-home-card px-6 py-7 text-sm text-[var(--atlas-home-text)]">
+          <div className="atlas-home-card px-6 py-7 text-sm text-foreground">
             Loading {HOME_TABS.find((tab) => tab.id === activeTab)?.label}...
           </div>
         ) : null}
 
         {activePanel.status === "error" ? (
-          <div className="atlas-home-card px-6 py-7 text-sm text-[var(--atlas-home-text)]">
+          <div className="atlas-home-card px-6 py-7 text-sm text-foreground">
             {activePanel.error === "http_401" ? (
               <>
                 <a
                   href="/auth/login"
-                  className="font-medium text-[var(--atlas-home-link)] hover:underline"
+                  className="font-medium text-primary hover:underline"
                 >
                   Sign in
                 </a>{" "}

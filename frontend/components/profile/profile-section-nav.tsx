@@ -52,8 +52,8 @@ export function ProfileSectionNav({
               className={cn(
                 "transition-colors",
                 activeTab === tab
-                  ? "text-[var(--atlas-home-link,theme(colors.blue.600))] cursor-default"
-                  : "text-[var(--atlas-home-link,theme(colors.blue.600))] hover:underline",
+                  ? "text-primary cursor-default"
+                  : "text-primary hover:underline",
               )}
               aria-current={activeTab === tab ? "page" : undefined}
             >

@@ -28,7 +28,7 @@ function renderFooterLink(href: string, icon: ReactNode, label: string, key: str
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="atlas-home-footer-cell inline-flex items-center justify-center gap-2 border-r border-[var(--atlas-home-border-soft)] text-center text-sm text-[var(--atlas-home-link)] hover:bg-[var(--atlas-home-surface-muted)]"
+      className="atlas-home-footer-cell inline-flex items-center justify-center gap-2 border-r border-border text-center text-sm text-primary hover:bg-muted"
     >
       {icon}
       <span>{label}</span>
@@ -93,7 +93,7 @@ export function EntityCardFooter({
 
   if (entityType === "collection") {
     return (
-      <div className="grid grid-cols-2 border-t border-[var(--atlas-home-border-soft)]">
+      <div className="grid grid-cols-2 border-t border-border">
         {starCell}
         <FooterIconActions>
           {canOpenProfile && profilePanel ? (
@@ -166,7 +166,7 @@ export function EntityCardFooter({
         : "grid-cols-2 md:grid-cols-4"
 
   return (
-    <div className={`grid border-t border-[var(--atlas-home-border-soft)] ${columnClass}`}>
+    <div className={`grid border-t border-border ${columnClass}`}>
       {segments}
     </div>
   )

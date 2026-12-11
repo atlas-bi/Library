@@ -46,9 +46,9 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
 
   const card = (
     <article className={snippetCardClassName}>
-      <div className="gap-2 border-b border-[var(--atlas-home-border-soft)] px-4 py-2.5">
+      <div className="gap-2 border-b border-border px-4 py-2.5">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <div className="flex min-w-0 flex-1 items-center gap-3 text-[var(--atlas-home-text-strong)]">
+          <div className="flex min-w-0 flex-1 items-center gap-3 text-foreground">
             {isReport && item.itemId ? (
               <ReportSnippetRunAction
                 reportId={item.itemId}
@@ -87,17 +87,17 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
             <img
               src={item.thumbnailUrl ?? item.placeholderImageUrl ?? ""}
               alt={`${title} thumbnail`}
-              className="size-32 rounded-lg border border-[var(--atlas-home-border-soft)] object-cover"
+              className="size-32 rounded-lg border border-border object-cover"
             />
           ) : (
-            <div className="atlas-home-thumbnail flex size-32 shrink-0 items-center justify-center rounded-lg border border-[var(--atlas-home-border-soft)] text-[var(--atlas-home-muted)]">
+            <div className="atlas-home-thumbnail flex size-32 shrink-0 items-center justify-center rounded-lg border border-border text-muted-foreground">
               {isReport ? <PlayCircle className="size-10 opacity-60" /> : null}
             </div>
           )}
-          <div className="flex min-h-24 min-w-0 flex-col justify-between gap-3 text-sm font-medium leading-6 text-[var(--atlas-home-text)]">
+          <div className="flex min-h-24 min-w-0 flex-col justify-between gap-3 text-sm font-medium leading-6 text-foreground">
             <p>{excerpt ? truncateText(excerpt) : "Open to view details."}</p>
             {href ? (
-              <Link href={href} className="text-[var(--atlas-home-link)] hover:underline">
+              <Link href={href} className="text-primary hover:underline">
                 read more
               </Link>
             ) : null}
@@ -105,7 +105,7 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
         </div>
       </div>
       {isReport && item.itemId ? (
-        <div className="border-t border-[var(--atlas-home-border-soft)] p-0">
+        <div className="border-t border-border p-0">
           <EntityCardFooter
             entityType="report"
             id={item.itemId}
@@ -131,7 +131,7 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
           />
         </div>
       ) : isCollection && item.itemId ? (
-        <div className="border-t border-[var(--atlas-home-border-soft)] p-0">
+        <div className="border-t border-border p-0">
           <EntityCardFooter
             entityType="collection"
             id={item.itemId}

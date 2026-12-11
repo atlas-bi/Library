@@ -16,7 +16,7 @@ function formatStatus(value?: string | null) {
 export function UserSubscriptionsTable({ rows }: { rows: UserSubscription[] }) {
   if (rows.length === 0) {
     return (
-      <div className="atlas-home-card p-6 text-sm text-[var(--atlas-home-text)]">
+      <div className="atlas-home-card p-6 text-sm text-foreground">
         No subscriptions to show.
       </div>
     )
@@ -41,7 +41,7 @@ export function UserSubscriptionsTable({ rows }: { rows: UserSubscription[] }) {
                 {subscription.reportId ? (
                   <Link
                     href={`/reports?id=${subscription.reportId}`}
-                    className="text-[var(--atlas-home-link)] hover:underline"
+                    className="text-primary hover:underline"
                   >
                     {subscription.name?.trim() || `Report ${subscription.reportId}`}
                   </Link>

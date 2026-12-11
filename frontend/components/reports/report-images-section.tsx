@@ -24,7 +24,7 @@ export function ReportImagesSection({ report }: { report: ReportDetail }) {
 
   return (
     <section id="images" className="space-y-4 scroll-mt-24">
-      <h2 className="text-2xl font-semibold text-[var(--atlas-home-text-strong)]">Images</h2>
+      <h2 className="text-2xl font-semibold text-foreground">Images</h2>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((image, index) => (
           <a

@@ -105,9 +105,9 @@ export function ReportEditImagesSection({
           {imageIds.map((imageId, index) => (
             <li
               key={imageId}
-              className="w-full max-w-[17rem] flex-shrink-0 rounded-lg border border-[var(--atlas-home-border-soft)] bg-white shadow-sm"
+              className="w-full max-w-[17rem] flex-shrink-0 rounded-lg border border-border bg-white shadow-sm"
             >
-              <div className="flex items-center justify-between gap-2 border-b border-[var(--atlas-home-border-soft)] px-3 py-2">
+              <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                   <GripVertical className="size-4 shrink-0" aria-hidden />
                   Image {index + 1}
@@ -178,7 +178,7 @@ export function ReportEditImagesSection({
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--atlas-home-border-soft)] bg-muted/20 px-6 py-12 text-center">
+        <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/20 px-6 py-12 text-center">
           <ImageIcon className="size-10 text-muted-foreground/70" aria-hidden />
           <p className="text-sm font-medium text-foreground">No images yet</p>
           <p className="max-w-sm text-sm text-muted-foreground">
@@ -189,11 +189,11 @@ export function ReportEditImagesSection({
       )}
 
       <h3 className="text-sm font-semibold text-foreground">Add image</h3>
-      <div className="rounded-lg border border-dashed border-[var(--atlas-home-border-soft)] bg-muted/10 p-4">
+      <div className="rounded-lg border border-dashed border-border bg-muted/10 p-4">
         <ReportImageUpload reportId={report.id} variant="inline" />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--atlas-home-border-soft)] pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <Button type="button" variant="outline" onClick={onBack} disabled={pending}>
           Back
         </Button>

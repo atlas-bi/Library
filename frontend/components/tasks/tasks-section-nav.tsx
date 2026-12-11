@@ -58,7 +58,7 @@ export function TasksSectionNav({
         {TASK_TAB_ORDER.map((tab, index) => (
           <li key={tab}>
             {index > 0 ? (
-              <span className="mx-1.5 text-[var(--atlas-home-muted-light)]">/</span>
+              <span className="mx-1.5 text-muted-foreground">/</span>
             ) : null}
             <a
               href={`#${tab}`}
@@ -69,8 +69,8 @@ export function TasksSectionNav({
               }}
               className={
                 activeTab === tab
-                  ? "text-[0.9rem] font-medium text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)] hover:underline"
-                  : "text-[0.9rem] text-[var(--atlas-home-link)] hover:text-[var(--atlas-home-link-hover)] hover:underline"
+                  ? "text-[0.9rem] font-medium text-primary hover:text-brand-800 hover:underline"
+                  : "text-[0.9rem] text-primary hover:text-brand-800 hover:underline"
               }
               aria-current={activeTab === tab ? "page" : undefined}
             >
