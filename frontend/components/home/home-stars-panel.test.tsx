@@ -10,7 +10,7 @@ function renderWithTooltipProvider(ui: ReactNode) {
 
 describe("HomeStarsPanelView", () => {
   it("renders richer card content with tags, image, and footer actions", () => {
-    renderWithTooltipProvider(
+    const { container } = renderWithTooltipProvider(
       <HomeStarsPanelView
         panel={{
           kind: "stars",
@@ -49,6 +49,7 @@ describe("HomeStarsPanelView", () => {
     )
 
     expect(screen.getByText("Executive Dashboard")).toBeInTheDocument()
+    expect(container.querySelector(".atlas-snippet-card")).toBeTruthy()
     expect(screen.getByText("Analytics Certified")).toBeInTheDocument()
     expect(screen.getByRole("img", { name: "Executive Dashboard thumbnail" })).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Run report" })).toBeInTheDocument()
