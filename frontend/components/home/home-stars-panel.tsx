@@ -13,8 +13,8 @@ import {
 import Link from "next/link"
 import { HomeSharedWithMeRail } from "@/components/home/home-shared-with-me-rail"
 import { HomeStarCardFooter } from "@/components/home/home-star-card-footer"
-import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import type { HomeStarCard, HomeStarsPanel } from "@/lib/home/types"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 
 function filterIcon(label: string) {
   switch (label) {
