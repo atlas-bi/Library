@@ -14,6 +14,7 @@ import {
 import Link from "next/link"
 import { HomeSharedWithMeRail } from "@/components/home/home-shared-with-me-rail"
 import { HomeStarCardFooter } from "@/components/home/home-star-card-footer"
+import { Button } from "@/components/ui/button"
 import type { HomeStarCard, HomeStarsPanel } from "@/lib/home/types"
 
 function filterIcon(label: string) {
@@ -105,19 +106,19 @@ export function HomeStarsPanelView({
             aria-label="Filter starred items"
           />
           {panel.filters.map((filter) => (
-            <button
+            <Button
               key={filter.id}
               type="button"
+              size="sm"
+              variant={selectedTypeFilter === filter.id ? "default" : "outline"}
               onClick={() => {
                 onTypeFilterChange?.(filter.id)
               }}
-              className={`atlas-home-filter-button inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm ${
-                selectedTypeFilter === filter.id ? "ring-2 ring-primary" : ""
-              }`}
+              className="gap-2 rounded-full px-4 py-2 text-sm"
             >
               {filterIcon(filter.label)}
               {filter.label}
-            </button>
+            </Button>
           ))}
         </div>
       ) : null}

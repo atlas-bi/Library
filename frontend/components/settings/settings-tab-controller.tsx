@@ -36,17 +36,17 @@ export function SettingsTabController({ defaultTab, children }: Props) {
 
       if (isActive) {
         link.classList.add("text-brand-700", "bg-brand-50")
-        link.classList.remove("text-[#363636]", "hover:bg-[#f5f5f5]")
+        link.classList.remove("text-foreground", "hover:bg-muted")
         if (iconSpan) {
           iconSpan.classList.add("text-brand-700")
-          iconSpan.classList.remove("text-[#4a4a4a]")
+          iconSpan.classList.remove("text-muted-foreground")
         }
       } else {
         link.classList.remove("text-brand-700", "bg-brand-50")
-        link.classList.add("text-[#363636]", "hover:bg-[#f5f5f5]")
+        link.classList.add("text-foreground", "hover:bg-muted")
         if (iconSpan) {
           iconSpan.classList.remove("text-brand-700")
-          iconSpan.classList.add("text-[#4a4a4a]")
+          iconSpan.classList.add("text-muted-foreground")
         }
       }
     })

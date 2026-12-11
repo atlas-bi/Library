@@ -53,9 +53,9 @@ export default async function SettingsLayout({ children }: { children: ReactNode
                   <a
                     key={item.href}
                     href={item.href}
-                    className="panel-tab flex items-center px-4 py-[0.875rem] text-[15px] font-medium transition-colors border-b border-[#ededed] last:border-b-0 text-[#363636] hover:bg-[#f5f5f5]"
+                    className="panel-tab flex items-center border-b border-border px-4 py-[0.875rem] text-[15px] font-medium text-foreground transition-colors last:border-b-0 hover:bg-muted"
                   >
-                    <span className="w-7 text-center mr-3 text-lg text-[#4a4a4a]">
+                    <span className="mr-3 w-7 text-center text-lg text-muted-foreground">
                       <i className={`fas ${item.icon}`} aria-hidden="true" />
                     </span>
                     {item.label}
