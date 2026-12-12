@@ -1,6 +1,7 @@
 ﻿"use client"
 
-import { useOptimistic, useState, useTransition } from "react"
+import { Trash2 } from "lucide-react"
+import { useState, useTransition } from "react"
 import {
   createRoleAction,
   deleteRoleAction,
@@ -22,7 +23,7 @@ function isProtected(role: RoleDto) {
 }
 
 export function RolesPanel({ initialRoles, permissions }: Props) {
-  const [roles, setRoles] = useOptimistic<RoleDto[]>(initialRoles)
+  const [roles, setRoles] = useState<RoleDto[]>(initialRoles)
   const [newRoleName, setNewRoleName] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
@@ -32,18 +33,19 @@ export function RolesPanel({ initialRoles, permissions }: Props) {
   }
 
   function handleToggle(roleId: number, permId: number, currentChecked: boolean) {
+    const next = !currentChecked
+    setRoles((prev) =>
+      prev.map((r) => {
+        if (r.id !== roleId) return r
+        const perms = next
+          ? [...r.permissions, { id: permId, name: "" }]
+          : r.permissions.filter((p) => p.id !== permId)
+        return { ...r, permissions: perms }
+      }),
+    )
+
     startTransition(async () => {
       setError(null)
-      const next = !currentChecked
-      setRoles((prev) =>
-        prev.map((r) => {
-          if (r.id !== roleId) return r
-          const perms = next
-            ? [...r.permissions, { id: permId, name: "" }]
-            : r.permissions.filter((p) => p.id !== permId)
-          return { ...r, permissions: perms }
-        }),
-      )
       const res = await updateRolePermissionAction(roleId, permId, next)
       if (res && "error" in res) {
         setError(res.error as string)
@@ -62,13 +64,16 @@ export function RolesPanel({ initialRoles, permissions }: Props) {
 
   function handleDeleteRole(roleId: number) {
     if (!confirm("Are you sure you want to remove this?")) return
+
+    const previous = roles
+    setRoles((prev) => prev.filter((r) => r.id !== roleId))
+
     startTransition(async () => {
       setError(null)
-      setRoles((prev) => prev.filter((r) => r.id !== roleId))
       const res = await deleteRoleAction(roleId)
       if (res && "error" in res) {
         setError(res.error as string)
-        setRoles(initialRoles)
+        setRoles(previous)
       }
     })
   }
@@ -142,7 +147,7 @@ export function RolesPanel({ initialRoles, permissions }: Props) {
                       aria-label={`Delete role ${role.name}`}
                       className="ml-2 text-blue-600 hover:text-blue-800 inline-flex align-middle"
                     >
-                      <i className="fas fa-trash"></i>
+                      <Trash2 size={14} aria-hidden="true" />
                     </button>
                   )}
                 </th>

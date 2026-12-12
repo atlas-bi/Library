@@ -49,18 +49,21 @@ export default async function SettingsLayout({ children }: { children: ReactNode
           <div className="flex flex-col md:flex-row gap-[1.5rem] items-start">
             <div className="w-full md:w-[280px] shrink-0">
               <nav className="bg-white rounded-[6px] shadow-[0_0.5em_1em_-0.125em_rgba(10,10,10,0.1),0_0_0_1px_rgba(10,10,10,0.02)] overflow-hidden flex flex-col">
-                {navItems.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="panel-tab flex items-center border-b border-border px-4 py-[0.875rem] text-[15px] font-medium text-foreground transition-colors last:border-b-0 hover:bg-muted"
-                  >
-                    <span className="mr-3 w-7 text-center text-lg text-muted-foreground">
-                      <i className={`fas ${item.icon}`} aria-hidden="true" />
-                    </span>
-                    {item.label}
-                  </a>
-                ))}
+                {navItems.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className="panel-tab flex items-center border-b border-border px-4 py-[0.875rem] text-[15px] font-medium text-foreground transition-colors last:border-b-0 hover:bg-muted"
+                    >
+                      <span className="mr-3 inline-flex w-7 items-center justify-center text-muted-foreground">
+                        <Icon className="size-[1.1em]" aria-hidden="true" />
+                      </span>
+                      {item.label}
+                    </a>
+                  )
+                })}
               </nav>
             </div>
 
