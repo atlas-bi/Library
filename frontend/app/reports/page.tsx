@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
@@ -73,10 +74,10 @@ export default async function ReportsPage({
 }: {
   searchParams: Promise<ReportsSearchParams>
 }) {
-  const token = await getToken()
-  if (!token) redirect("/auth/login")
-
   const resolvedSearchParams = await searchParams
+  const token = await getToken()
+  if (!token) redirect(loginPath(pathWithQuery("/reports", resolvedSearchParams)))
+
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)
 

@@ -1,5 +1,6 @@
 ﻿import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
 import type { ReactNode } from "react"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 
 export default async function SettingsLayout({ children }: { children: ReactNode }) {
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath("/settings"))
 
   const user = await getCurrentUser()
   const access = getSettingsAccess(user)

@@ -1,5 +1,10 @@
 const fallbackOrigin = 'https://atlas.invalid';
 
+export type SearchParamsLike = Record<
+    string,
+    string | string[] | undefined
+>;
+
 export function safeReturnPath(value: string | null | undefined): string {
     if (!value) return '/';
 
@@ -22,6 +27,29 @@ export function safeReturnPath(value: string | null | undefined): string {
 
     if (parsed.origin !== fallbackOrigin) return '/';
     return `${parsed.pathname}${parsed.search}${parsed.hash}` || '/';
+}
+
+/** Build pathname + query for login returnTo from page searchParams. */
+export function pathWithQuery(
+    pathname: string,
+    searchParams?: SearchParamsLike | null,
+): string {
+    if (!searchParams) return pathname;
+
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(searchParams)) {
+        if (value === undefined) continue;
+        if (Array.isArray(value)) {
+            for (const item of value) {
+                if (item !== undefined) params.append(key, item);
+            }
+        } else {
+            params.set(key, value);
+        }
+    }
+
+    const qs = params.toString();
+    return qs ? `${pathname}?${qs}` : pathname;
 }
 
 export function loginPath(returnTo: string): string {

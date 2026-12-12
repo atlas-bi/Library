@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { CollectionForm } from "@/components/collections/collection-form"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -19,8 +20,9 @@ export default async function EditCollectionPage({
 }: {
   searchParams: Promise<EditSearchParams>
 }) {
+  const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath(pathWithQuery("/collections/edit", resolvedSearchParams)))
 
   const user = await getCurrentUser()
   if (!user || !hasPermission(user, "Edit Collection")) {
@@ -43,7 +45,6 @@ export default async function EditCollectionPage({
     )
   }
 
-  const resolvedSearchParams = await searchParams
   const idRaw = getSingleValue(resolvedSearchParams.id)
   const id = idRaw ? Number(idRaw) : NaN
   if (!Number.isFinite(id) || id <= 0) {

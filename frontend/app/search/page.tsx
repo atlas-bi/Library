@@ -1,6 +1,7 @@
 import { Filter, X } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import type { ReactNode } from "react"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { SearchQueryStarButton } from "@/components/search/search-query-star-button"
@@ -220,13 +221,13 @@ export default async function SearchPage({
 }: {
   searchParams: Promise<SearchPageParams>
 }) {
+  const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath(pathWithQuery("/search", resolvedSearchParams)))
 
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)
   const canUseAdvancedSearch = !!user && hasPermission(user, "Show Advanced Search")
-  const resolvedSearchParams = await searchParams
 
   const q = getSingleValue(resolvedSearchParams.q) ?? ""
   const type = normalizeSearchType(getSingleValue(resolvedSearchParams.type))

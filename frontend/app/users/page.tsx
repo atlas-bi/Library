@@ -13,7 +13,7 @@ import { UserPageUrlSync } from "@/components/users/user-page-url-sync"
 import { UserStarsWorkspace } from "@/components/users/user-stars-workspace"
 import { userProfileHref } from "@/lib/user-menu-links"
 import { UserSubscriptionsTable } from "@/components/users/user-subscriptions-table"
-import { loginPath } from "@/app/auth/return-path"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { getCurrentUser, getToken } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import {
@@ -48,11 +48,11 @@ export default async function UsersPage({
 }: {
   searchParams: Promise<UsersSearchParams>
 }) {
+  const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect(loginPath("/users"))
+  if (!token) redirect(loginPath(pathWithQuery("/users", resolvedSearchParams)))
 
   const currentUser = await getCurrentUser()
-  const resolvedSearchParams = await searchParams
   const idRaw = getSingleValue(resolvedSearchParams.id)
   const resolvedId = idRaw ? Number(idRaw) : Number(currentUser?.userId)
   if (!Number.isFinite(resolvedId) || resolvedId <= 0) {

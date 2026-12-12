@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { Button } from "@/components/ui/button"
 import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
@@ -8,7 +9,7 @@ import { InitiativeForm } from "@/components/initiatives/initiative-form"
 
 export default async function NewInitiativePage() {
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath("/initiatives/new"))
 
   const currentUser = await getCurrentUser()
   const canCreateInitiative = !!currentUser && hasPermission(currentUser, "Create Initiative")

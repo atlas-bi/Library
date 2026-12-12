@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
 import { TasksPageTabs } from "@/components/tasks/tasks-page-tabs"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
@@ -17,7 +18,7 @@ function getShellDisplayName(user: AuthUser | null): string {
 
 export default async function TasksPage() {
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath("/tasks"))
 
   const [user, tasksResult] = await Promise.all([getCurrentUser(), getTasks()])
   const canViewGroups = !!user && hasPermission(user, "View Groups")

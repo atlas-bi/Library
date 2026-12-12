@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
 import { CollectionForm } from "@/components/collections/collection-form"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -7,7 +8,7 @@ import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
 
 export default async function NewCollectionPage() {
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath("/collections/new"))
 
   const user = await getCurrentUser()
   if (!user || !hasPermission(user, "Create Collection")) {
