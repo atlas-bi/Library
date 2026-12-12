@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { InitiativeForm } from "@/components/initiatives/initiative-form"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { Button } from "@/components/ui/button"
 import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
-
-import { InitiativeForm } from "@/components/initiatives/initiative-form"
+import { getInitiativeLookupOptionsAction } from "@/lib/initiatives/actions"
 
 export default async function NewInitiativePage() {
   const token = await getToken()
@@ -12,6 +12,7 @@ export default async function NewInitiativePage() {
 
   const currentUser = await getCurrentUser()
   const canCreateInitiative = !!currentUser && hasPermission(currentUser, "Create Initiative")
+  const lookups = canCreateInitiative ? await getInitiativeLookupOptionsAction() : null
 
   const shellProps = {
     displayName: currentUser?.fullname || currentUser?.username || "Guest",
@@ -36,16 +37,12 @@ export default async function NewInitiativePage() {
 
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
-      <div className="mx-auto max-w-5xl px-4 py-8">
-        <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
-          Create Initiative
-        </h1>
-        
-        <InitiativeForm 
-          mode="create" 
-          cancelHref="/initiatives" 
-        />
-      </div>
+      <InitiativeForm
+        mode="create"
+        cancelHref="/initiatives"
+        financialImpacts={lookups?.financialImpacts}
+        strategicImportances={lookups?.strategicImportances}
+      />
     </LibraryShell>
   )
 }
