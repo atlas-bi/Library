@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import type { Metadata } from "next"
 import { GroupDetailsTable } from "@/components/groups/group-details-table"
 import { GroupPageTabs } from "@/components/groups/group-page-tabs"
@@ -78,10 +79,10 @@ export default async function GroupsPage({
 }: {
   searchParams: Promise<GroupsSearchParams>
 }) {
-  const token = await getToken()
-  if (!token) redirect("/auth/login")
-
   const resolvedSearchParams = await searchParams
+  const token = await getToken()
+  if (!token) redirect(loginPath(pathWithQuery("/groups", resolvedSearchParams)))
+
   const idRaw = getSingleValue(resolvedSearchParams.id)
   
   const user = await getCurrentUser()

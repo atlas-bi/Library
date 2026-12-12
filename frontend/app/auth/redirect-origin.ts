@@ -16,7 +16,14 @@ export function getAuthRedirectOrigin(requestUrl: string): string {
 
     const url = new URL(requestUrl);
     if (internalHosts.has(url.hostname)) {
-        return 'http://localhost:3000';
+        // Keep the active local port (e.g. 3001 from `pnpm frontend:dev`).
+        const port = url.port || (url.protocol === 'https:' ? '443' : '80');
+        const defaultHttpPort =
+            (url.protocol === 'https:' && port === '443') ||
+            (url.protocol === 'http:' && port === '80');
+        return defaultHttpPort
+            ? `http://localhost`
+            : `http://localhost:${port}`;
     }
 
     return url.origin;

@@ -1,6 +1,7 @@
 import { FileText, BadgeCheck } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { MarkdownContent } from "@/components/content/markdown-content"
 import { TechnicalDefinitionContent } from "@/components/content/technical-definition-content"
 import { LibraryShell } from "@/components/layout/library-shell"
@@ -48,10 +49,10 @@ export default async function TermsPage({
 }: {
   searchParams: Promise<TermsSearchParams>
 }) {
-  const token = await getToken()
-  if (!token) redirect("/auth/login")
-
   const resolvedSearchParams = await searchParams
+  const token = await getToken()
+  if (!token) redirect(loginPath(pathWithQuery("/terms", resolvedSearchParams)))
+
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)
 

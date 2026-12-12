@@ -2,6 +2,43 @@ import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { GET as callbackGet } from './callback/route';
 import { GET as logoutGet } from './logout/route';
+import { getAuthRedirectOrigin } from './redirect-origin';
+
+describe('getAuthRedirectOrigin', () => {
+    const originalEnv = process.env.AUTH_RETURN_URL_ORIGIN;
+
+    afterEach(() => {
+        if (originalEnv === undefined) {
+            delete process.env.AUTH_RETURN_URL_ORIGIN;
+        } else {
+            process.env.AUTH_RETURN_URL_ORIGIN = originalEnv;
+        }
+    });
+
+    test('uses AUTH_RETURN_URL_ORIGIN when set', () => {
+        process.env.AUTH_RETURN_URL_ORIGIN = 'https://library.atlas.bi';
+        expect(getAuthRedirectOrigin('http://localhost:3001/auth/callback')).toBe(
+            'https://library.atlas.bi',
+        );
+    });
+
+    test('preserves local frontend:dev port 3001', () => {
+        delete process.env.AUTH_RETURN_URL_ORIGIN;
+        expect(getAuthRedirectOrigin('http://localhost:3001/auth/callback')).toBe(
+            'http://localhost:3001',
+        );
+        expect(getAuthRedirectOrigin('http://127.0.0.1:3001/auth/callback')).toBe(
+            'http://localhost:3001',
+        );
+    });
+
+    test('maps internal hosts to localhost with the request port', () => {
+        delete process.env.AUTH_RETURN_URL_ORIGIN;
+        expect(getAuthRedirectOrigin('https://0.0.0.0:3000/auth/callback')).toBe(
+            'http://localhost:3000',
+        );
+    });
+});
 
 describe('auth public redirect origin', () => {
     const originalEnv = process.env.AUTH_RETURN_URL_ORIGIN;

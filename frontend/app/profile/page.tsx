@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileFullView } from "@/components/profile/profile-full-view"
@@ -37,11 +38,11 @@ export default async function ProfilePage({
 }: {
   searchParams: Promise<ProfileSearchParams>
 }) {
+  const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath(pathWithQuery("/profile", resolvedSearchParams)))
 
   const currentUser = await getCurrentUser()
-  const resolvedSearchParams = await searchParams
 
   const idRaw = getSingleValue(resolvedSearchParams.id)
   const typeRaw = getSingleValue(resolvedSearchParams.type)
@@ -58,7 +59,7 @@ export default async function ProfilePage({
   const analyticsResult = await loadProfileAnalyticsAction(resolvedId, resolvedType)
 
   if (analyticsResult.error === "auth_required") {
-    redirect("/auth/login")
+    redirect(loginPath(pathWithQuery("/profile", resolvedSearchParams)))
   }
 
   const shellProps = {

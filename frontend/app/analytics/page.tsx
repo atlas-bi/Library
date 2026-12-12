@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { loadAnalyticsDashboardAction } from "@/app/analytics/actions"
 import { AnalyticsDashboard } from "@/components/analytics/analytics-dashboard"
 import { AnalyticsPageHeader } from "@/components/analytics/analytics-page-header"
@@ -29,10 +30,10 @@ type AnalyticsPageProps = {
 }
 
 export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps) {
-  const token = await getToken()
-  if (!token) redirect("/auth/login")
-
   const resolvedSearch = await searchParams
+  const token = await getToken()
+  if (!token) redirect(loginPath(pathWithQuery("/analytics", resolvedSearch)))
+
   const filters = buildInitialAnalyticsFilters(resolvedSearch)
   const [user, dashboardResult] = await Promise.all([
     getCurrentUser(),

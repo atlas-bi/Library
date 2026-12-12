@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
 import { HomeShell } from "@/components/home/home-shell"
 import { getCurrentUser, getToken } from "@/lib/auth"
 import { getHomeUserPageSummary } from "@/lib/home/api"
@@ -18,7 +19,7 @@ function samlLoginRequired(): boolean {
 
 export default async function HomePage() {
   if (!(await getToken()) && samlLoginRequired()) {
-    redirect("/auth/login")
+    redirect(loginPath("/"))
   }
 
   const user = await getCurrentUser()

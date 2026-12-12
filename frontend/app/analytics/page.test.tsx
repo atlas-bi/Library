@@ -74,7 +74,7 @@ describe("AnalyticsPage", () => {
   it("redirects unauthenticated users to login", async () => {
     getTokenMock.mockResolvedValueOnce(null)
     await expect(AnalyticsPage({ searchParams: Promise.resolve({}) })).rejects.toThrow(
-      "NEXT_REDIRECT:/auth/login",
+      "NEXT_REDIRECT:/auth/login?returnTo=%2Fanalytics",
     )
   })
 
