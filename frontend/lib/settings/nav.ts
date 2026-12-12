@@ -1,3 +1,14 @@
+import type { LucideIcon } from 'lucide-react';
+import {
+    Database,
+    List,
+    Lock,
+    MessageSquare,
+    Palette,
+    Search,
+    UserLock,
+    Users,
+} from 'lucide-react';
 import { hasPermission } from '@/lib/auth/auth-service';
 import type { AuthUser } from '@/lib/auth/types';
 
@@ -15,7 +26,7 @@ export interface SettingsNavItem {
     id: SettingsTabId;
     href: string;
     label: string;
-    icon: string;
+    icon: LucideIcon;
 }
 
 export interface SettingsAccess {
@@ -47,56 +58,56 @@ const NAV_DEFINITIONS: Array<
         id: 'roles',
         href: '#roles',
         label: 'Role Configuration',
-        icon: 'fa-lock',
+        icon: Lock,
         show: (access) => access.canEditRoles,
     },
     {
         id: 'user-roles',
         href: '#user-roles',
         label: 'User Roles',
-        icon: 'fa-user-lock',
+        icon: UserLock,
         show: (access) => access.canEditUsers,
     },
     {
         id: 'user-groups',
         href: '#user-groups',
         label: 'Group Roles',
-        icon: 'fa-users',
+        icon: Users,
         show: (access) => access.canEditGroups,
     },
     {
         id: 'meta-fields',
         href: '#meta-fields',
         label: 'Meta Fields',
-        icon: 'fa-list-ul',
+        icon: List,
         show: (access) => access.canManageMetaFields,
     },
     {
         id: 'site-message',
         href: '#site-message',
         label: 'Site Message',
-        icon: 'fa-comment',
+        icon: MessageSquare,
         show: (access) => access.canManageSiteSettings,
     },
     {
         id: 'search',
         href: '#search',
         label: 'Search',
-        icon: 'fa-search',
+        icon: Search,
         show: (access) => access.canManageSiteSettings,
     },
     {
         id: 'theme',
         href: '#theme',
         label: 'Theme',
-        icon: 'fa-palette',
+        icon: Palette,
         show: (access) => access.canManageSiteSettings,
     },
     {
         id: 'etl',
         href: '#etl',
         label: 'ETL',
-        icon: 'fa-database',
+        icon: Database,
         show: (access) => access.canManageSiteSettings,
     },
 ];

@@ -1,5 +1,6 @@
 ﻿"use client"
 
+import { Trash2 } from "lucide-react"
 import { useState, useTransition } from "react"
 import { createTagAction, deleteTagAction } from "@/app/settings/actions"
 import { Button } from "@/components/ui/button"
@@ -100,7 +101,7 @@ function TagSection({ title, tagType, initialItems, hasDescription = false }: Ta
                     onClick={() => handleDelete(item.id)}
                     aria-label={`Delete ${item.name}`}
                   >
-                    <i className="fas fa-trash"></i>
+                    <Trash2 size={14} aria-hidden="true" />
                   </button>
                 </td>
               </tr>

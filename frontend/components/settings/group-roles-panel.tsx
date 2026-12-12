@@ -44,6 +44,7 @@ export function GroupRolesPanel({ initialAssignments, availableRoles }: Props) {
         setAssignments((prev) => {
           const existing = prev.find((a) => a.groupId === selectedGroupId)
           if (existing) {
+            if (existing.roles.some((r) => r.id === role.id)) return prev
             return prev.map((a) =>
               a.groupId === selectedGroupId
                 ? { ...a, roles: [...a.roles, { id: role.id, name: role.name }] }
@@ -121,7 +122,7 @@ export function GroupRolesPanel({ initialAssignments, availableRoles }: Props) {
             >
               <option value="">Select a role...</option>
               {availableRoles
-                .filter((r) => r.name !== "Administrator" && r.name !== "User")
+                .filter((r) => r.name !== "User")
                 .map((r) => (
                   <option key={r.id} value={r.id}>
                     {r.name}
