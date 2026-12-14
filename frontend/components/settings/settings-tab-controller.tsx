@@ -7,26 +7,33 @@ interface Props {
   children: ReactNode
 }
 
+function resolveTabId(
+  rawTabId: string,
+  defaultTab: string,
+  validIds: Set<string>,
+): string | null {
+  if (rawTabId && validIds.has(rawTabId)) return rawTabId
+  if (defaultTab && validIds.has(defaultTab)) return defaultTab
+  return validIds.values().next().value ?? null
+}
+
 export function SettingsTabController({ defaultTab, children }: Props) {
   const containerRef = useRef<HTMLDivElement>(null)
 
-  function activateTab(tabId: string) {
+  function activateTab(rawTabId: string) {
     const container = containerRef.current
     if (!container) return
 
-    // Hide all panels by adding 'hidden'
-    const panels = container.querySelectorAll<HTMLElement>(".panel-tab-data")
-    panels.forEach((p) => {
-      p.classList.add("hidden")
-      p.classList.remove("block")
-    })
+    const panels = Array.from(container.querySelectorAll<HTMLElement>(".panel-tab-data"))
+    const validIds = new Set(panels.map((panel) => panel.id).filter(Boolean))
+    const tabId = resolveTabId(rawTabId, defaultTab, validIds)
+    if (!tabId) return
 
-    // Show target
-    const target = container.querySelector<HTMLElement>(`#${tabId}`)
-    if (target) {
-      target.classList.remove("hidden")
-      target.classList.add("block")
-    }
+    panels.forEach((panel) => {
+      const isActive = panel.id === tabId
+      panel.classList.toggle("hidden", !isActive)
+      panel.classList.toggle("block", isActive)
+    })
 
     // Update nav active state
     document.querySelectorAll(".panel-tab").forEach((a) => {
@@ -53,14 +60,13 @@ export function SettingsTabController({ defaultTab, children }: Props) {
   }
 
   useEffect(() => {
-    // Read hash on mount
-    const hash = window.location.hash.replace("#", "") || defaultTab
-    activateTab(hash)
+    // Read hash on mount — never pass unsanitized hash into CSS selectors
+    const hash = window.location.hash.replace(/^#/, "")
+    activateTab(hash || defaultTab)
 
-    // Listen for hash changes
     const handleHashChange = () => {
-      const id = window.location.hash.replace("#", "") || defaultTab
-      activateTab(id)
+      const id = window.location.hash.replace(/^#/, "")
+      activateTab(id || defaultTab)
     }
 
     window.addEventListener("hashchange", handleHashChange)
@@ -70,7 +76,7 @@ export function SettingsTabController({ defaultTab, children }: Props) {
     const clickHandlers = Array.from(navLinks).map((link) => {
       const handler = (e: Event) => {
         e.preventDefault()
-        const id = link.hash.replace("#", "")
+        const id = link.hash.replace(/^#/, "")
         window.history.pushState(null, "", `#${id}`)
         activateTab(id)
       }
