@@ -1,6 +1,6 @@
 FROM node:26-alpine AS base
 RUN apk add --no-cache git
-RUN npm install -g pnpm@10.32.1
+RUN npm install -g pnpm@12.28.0
 
 FROM base AS deps
 WORKDIR /app
