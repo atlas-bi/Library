@@ -35,7 +35,7 @@
     "bulma-steps-component": "github:atlas-bi/bulma-steps",
     "bulma-switch": "2.0.4",
     "chart.js": "2.9.4",
-    "commitizen": "^4.3.0",
+    "commitizen": "^5.0.0",
     "cz-conventional-changelog": "3.3.0",
     "date-fns": "^4.0.0",
     "dompurify": "3.0.0",
@@ -129,7 +129,7 @@
       "path": "./node_modules/cz-conventional-changelog"
     }
   },
-  "version": "3.15.90",
+  "version": "3.15.91",
   "dependencies": {
     "@codemirror/lang-markdown": "^6.5.0",
     "@codemirror/view": "^6.43.5",
