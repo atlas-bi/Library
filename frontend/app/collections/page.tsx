@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { CollectionActionRail } from "@/components/collections/collection-action-rail"
 import {
   CollectionDetailSection,
@@ -71,10 +72,10 @@ export default async function CollectionsPage({
 }: {
   searchParams: Promise<CollectionsSearchParams>
 }) {
-  const token = await getToken()
-  if (!token) redirect("/auth/login")
-
   const resolvedSearchParams = await searchParams
+  const token = await getToken()
+  if (!token) redirect(loginPath(pathWithQuery("/collections", resolvedSearchParams)))
+
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)
   const canCreateCollection = !!user && hasPermission(user, "Create Collection")

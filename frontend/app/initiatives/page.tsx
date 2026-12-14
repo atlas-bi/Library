@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { Button } from "@/components/ui/button"
@@ -33,11 +34,11 @@ export default async function InitiativesPage({
 }: {
   searchParams: Promise<InitiativesSearchParams>
 }) {
+  const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath(pathWithQuery("/initiatives", resolvedSearchParams)))
 
   const currentUser = await getCurrentUser()
-  const resolvedSearchParams = await searchParams
   const idRaw = getSingleValue(resolvedSearchParams.id)
   const resolvedId = idRaw ? Number(idRaw) : undefined
 

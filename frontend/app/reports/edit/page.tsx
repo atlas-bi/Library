@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { ReportEditWizard } from "@/components/reports/report-edit-wizard"
 import { Button } from "@/components/ui/button"
@@ -39,7 +40,7 @@ export default async function EditReportPage({
 }) {
   const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath(pathWithQuery("/reports/edit", resolvedSearchParams)))
 
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)

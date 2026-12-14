@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { TermForm } from "@/components/terms/term-form"
 import { Button } from "@/components/ui/button"
@@ -23,7 +24,7 @@ function getShellProps(user: AuthUser | null) {
 
 export default async function NewTermPage() {
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath("/terms/new"))
 
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)

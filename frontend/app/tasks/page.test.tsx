@@ -74,8 +74,10 @@ describe("TasksPage", () => {
   it("redirects unauthenticated users to login", async () => {
     getTokenMock.mockResolvedValue(null)
 
-    await expect(TasksPage()).rejects.toThrow("NEXT_REDIRECT:/auth/login")
-    expect(redirectMock).toHaveBeenCalledWith("/auth/login")
+    await expect(TasksPage()).rejects.toThrow(
+      "NEXT_REDIRECT:/auth/login?returnTo=%2Ftasks",
+    )
+    expect(redirectMock).toHaveBeenCalledWith("/auth/login?returnTo=%2Ftasks")
   })
 
   it("renders the tasks dashboard when data loads", async () => {

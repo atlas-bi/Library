@@ -70,7 +70,7 @@ describe("ProfilePage", () => {
     getTokenMock.mockResolvedValueOnce(null)
     await expect(
       ProfilePage({ searchParams: Promise.resolve({ id: "16", type: "report" }) }),
-    ).rejects.toThrow("NEXT_REDIRECT:/auth/login")
+    ).rejects.toThrow("NEXT_REDIRECT:/auth/login?returnTo=%2Fprofile%3Fid%3D16%26type%3Dreport")
   })
 
   it.each(["term", "collection"] as const)(

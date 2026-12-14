@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { TermForm } from "@/components/terms/term-form"
 import { Button } from "@/components/ui/button"
@@ -38,10 +39,10 @@ export default async function EditTermPage({
 }: {
   searchParams: Promise<TermEditSearchParams>
 }) {
-  const token = await getToken()
-  if (!token) redirect("/auth/login")
-
   const resolvedSearchParams = await searchParams
+  const token = await getToken()
+  if (!token) redirect(loginPath(pathWithQuery("/terms/edit", resolvedSearchParams)))
+
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)
 

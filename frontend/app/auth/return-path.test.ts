@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
     buildLoginCallbackUrl,
     loginPath,
+    pathWithQuery,
     safeReturnPath,
 } from './return-path';
 
@@ -28,6 +29,18 @@ describe('auth return path', () => {
             '/auth/login?returnTo=%2Fusers%23stars',
         );
         expect(loginPath('/')).toBe('/auth/login');
+        expect(loginPath(pathWithQuery('/reports', { id: '42' }))).toBe(
+            '/auth/login?returnTo=%2Freports%3Fid%3D42',
+        );
+    });
+
+    test('pathWithQuery preserves search params for returnTo', () => {
+        expect(pathWithQuery('/users', { id: '7' })).toBe('/users?id=7');
+        expect(pathWithQuery('/reports', { id: '42', page: '2' })).toBe(
+            '/reports?id=42&page=2',
+        );
+        expect(pathWithQuery('/settings')).toBe('/settings');
+        expect(pathWithQuery('/terms', { id: undefined })).toBe('/terms');
     });
 
     test('adds the return path to the auth callback', () => {

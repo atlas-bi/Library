@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath, pathWithQuery } from "@/app/auth/return-path"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { Button } from "@/components/ui/button"
 import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
@@ -22,12 +23,12 @@ export default async function EditInitiativePage({
 }: {
   searchParams: Promise<EditInitiativeSearchParams>
 }) {
+  const resolvedSearchParams = await searchParams
   const token = await getToken()
-  if (!token) redirect("/auth/login")
+  if (!token) redirect(loginPath(pathWithQuery("/initiatives/edit", resolvedSearchParams)))
 
   const currentUser = await getCurrentUser()
-  const resolvedSearchParams = await searchParams
-  
+
   const shellProps = {
     displayName: currentUser?.fullname || currentUser?.username || "Guest",
     isSignedIn: !!currentUser,
