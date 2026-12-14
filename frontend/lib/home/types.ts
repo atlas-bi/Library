@@ -88,6 +88,7 @@ export type HomeSubscriptionsPanel = HomePanelBase & {
     rows: Array<{
         id: string;
         name: string;
+        href?: string;
         description?: string;
         lastStatus?: string;
         lastRun?: string;

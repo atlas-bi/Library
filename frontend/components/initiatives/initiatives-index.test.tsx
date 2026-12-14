@@ -60,7 +60,6 @@ describe("InitiativesIndex - Star Toggle", () => {
 
   it("reverts UI on failed toggle", async () => {
     const user = userEvent.setup()
-    const alertMock = vi.spyOn(window, "alert").mockImplementation(() => { })
     vi.mocked(toggleStarAction).mockResolvedValue({
       data: null,
       error: "service_unavailable",
@@ -74,8 +73,6 @@ describe("InitiativesIndex - Star Toggle", () => {
     await user.click(starButton)
 
     expect(await screen.findByText("3")).toBeDefined()
-    expect(alertMock).toHaveBeenCalled()
-
-    alertMock.mockRestore()
+    expect(await screen.findByText(/error updating star/i)).toBeDefined()
   })
 })

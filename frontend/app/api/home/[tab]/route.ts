@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { mapErrorCodeToHttpStatus } from '@/lib/app-error';
 import { getCurrentUser } from '@/lib/auth';
 import { getHomeTabPanel, getHomeUserPageSummary } from '@/lib/home/api';
 import { isHomeTabId } from '@/lib/home/constants';
@@ -33,9 +34,10 @@ export async function GET(
 
     const page = await getHomeUserPageSummary(userId);
     if (!page.data) {
+        const code = page.error ?? 'unknown';
         return NextResponse.json(
-            { ok: false, error: page.error ?? 'unknown' },
-            { status: 400 },
+            { ok: false, error: code },
+            { status: mapErrorCodeToHttpStatus(code) },
         );
     }
 
@@ -45,9 +47,10 @@ export async function GET(
         tab,
     );
     if (!panel.data) {
+        const code = panel.error ?? 'unknown';
         return NextResponse.json(
-            { ok: false, error: panel.error ?? 'unknown' },
-            { status: 400 },
+            { ok: false, error: code },
+            { status: mapErrorCodeToHttpStatus(code) },
         );
     }
 

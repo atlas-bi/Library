@@ -1,9 +1,9 @@
 "use client"
 
-import { Bold, Code, ExternalLink, Eye, Heading2, Italic, Link, List } from "lucide-react"
-import { Share2 } from "lucide-react"
-import { useCallback, useEffect, useRef, useState, useTransition } from "react"
+import { Bold, Code, ExternalLink, Eye, Heading2, Italic, Link, List, Share2 } from "lucide-react"
+import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react"
 import { searchRecipientsAction, sendShareMailAction } from "@/app/interactions/actions"
+import { MarkdownContent } from "@/components/content/markdown-content"
 import { InteractionTooltip } from "@/components/interactions/interaction-tooltip"
 import { Button } from "@/components/ui/button"
 import {
@@ -18,6 +18,33 @@ import { Label } from "@/components/ui/label"
 import type { ShareRecipientInput } from "@/lib/interactions/types"
 
 type SelectedRecipient = ShareRecipientInput & { name: string }
+
+function entityLabelFromShareUrl(shareUrl: string): string {
+  const path = shareUrl.toLowerCase()
+  if (path.includes("/collections")) return "collection"
+  if (path.includes("/terms")) return "term"
+  if (path.includes("/initiatives")) return "initiative"
+  if (path.includes("/users")) return "user"
+  if (path.includes("/groups")) return "group"
+  return "report"
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;")
+}
+
+function toShareHtml(text: string): string {
+  const escaped = escapeHtml(text)
+  return escaped
+    .split(/\n{2,}/)
+    .map((paragraph) => `<p>${paragraph.replaceAll("\n", "<br />")}</p>`)
+    .join("")
+}
 
 export function ShareMailDialog({
   shareName,
@@ -51,6 +78,7 @@ export function ShareMailDialog({
   const [pending, startTransition] = useTransition()
   const [preview, setPreview] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const entityLabel = useMemo(() => entityLabelFromShareUrl(shareUrl), [shareUrl])
 
   const fetcher = useCallback((q: string) => searchRecipientsAction(q, true), [])
 
@@ -88,12 +116,12 @@ export function ShareMailDialog({
     if (!open) return
     setSubject(`[Share] ${shareName}`)
     setMessage(
-      `Hi!\n\nI would like to share this report with you.\n\n[${shareName}](${shareUrl})\n\nCheck it out sometime!\nRegards!`,
+      `Hi!\n\nI would like to share this ${entityLabel} with you.\n\n[${shareName}](${shareUrl})\n\nCheck it out sometime!\nRegards!`,
     )
     setError(null)
     setStatus(null)
     setPreview(false)
-  }, [open, shareName, shareUrl])
+  }, [open, shareName, shareUrl, entityLabel])
 
   useEffect(() => {
     const trimmed = query.trim()
@@ -261,11 +289,12 @@ export function ShareMailDialog({
               </div>
 
               {preview ? (
-                <div
-                  className="min-h-[9rem] whitespace-pre-wrap px-3 py-2 text-sm"
-                  // Simple preview: render newlines, keep markdown as plain text
-                >
-                  {message || <span className="text-muted-foreground">Nothing to preview.</span>}
+                <div className="min-h-[9rem] px-3 py-2 text-sm">
+                  {message.trim() ? (
+                    <MarkdownContent content={message} />
+                  ) : (
+                    <span className="text-muted-foreground">Nothing to preview.</span>
+                  )}
                 </div>
               ) : (
                 <textarea
@@ -297,7 +326,9 @@ export function ShareMailDialog({
                     const result = await sendShareMailAction({
                       to: selected.map(({ userId, type }) => ({ userId, type })),
                       subject: subject.trim() || `[Share] ${shareName}`,
-                      message: text ? `<p>${text}</p>` : `<p>Shared via Atlas Library</p>`,
+                      message: text
+                        ? toShareHtml(text)
+                        : "<p>Shared via Atlas Library</p>",
                       text: text || "Shared via Atlas Library",
                       share: true,
                       shareName,

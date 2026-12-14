@@ -21,8 +21,10 @@ describe("ReportQuerySection", () => {
     expect(screen.getByRole("heading", { name: /Query #1 \| Daily census/i })).toBeInTheDocument()
     await user.click(screen.getByRole("button", { name: "Copy Query" }))
     expect(writeText).toHaveBeenCalledWith("SELECT 1")
-    expect(screen.getByRole("list", { name: "Query lines" })).toBeInTheDocument()
-    expect(screen.getByText("1")).toBeInTheDocument()
+    expect(await screen.findByRole("button", { name: "Copied" })).toBeInTheDocument()
+    const lineNumbers = screen.getByRole("list", { name: "Query lines" })
+    expect(lineNumbers).toBeInTheDocument()
+    expect(lineNumbers).toHaveTextContent("SELECT")
   })
 
   it("numbers each line of a multiline query", () => {
@@ -34,9 +36,11 @@ describe("ReportQuerySection", () => {
 
     render(<ReportQuerySection report={report} />)
 
-    expect(screen.getByText("1")).toBeInTheDocument()
-    expect(screen.getByText("2")).toBeInTheDocument()
-    expect(screen.getByText("FROM census")).toBeInTheDocument()
+    const lineNumbers = screen.getByRole("list", { name: "Query lines" })
+    expect(lineNumbers).toHaveTextContent("1")
+    expect(lineNumbers).toHaveTextContent("2")
+    expect(lineNumbers).toHaveTextContent("FROM")
+    expect(lineNumbers).toHaveTextContent("census")
   })
 
   it("renders component queries with report links and descriptions", () => {

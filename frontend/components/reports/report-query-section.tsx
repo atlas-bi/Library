@@ -1,15 +1,46 @@
 "use client"
 
 import Link from "next/link"
+import { useState } from "react"
 import type { ReportDetail, ReportQueryItem } from "@/lib/reports/types"
+
+const SQL_KEYWORDS =
+  /\b(SELECT|FROM|WHERE|AND|OR|JOIN|LEFT|RIGHT|INNER|OUTER|ON|GROUP|BY|ORDER|HAVING|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|AS|DISTINCT|CASE|WHEN|THEN|ELSE|END|NULL|NOT|IN|EXISTS|BETWEEN|LIKE|UNION|ALL|LIMIT|OFFSET|WITH|ASC|DESC|COUNT|SUM|AVG|MIN|MAX)\b/gi
 
 function queryText(query: ReportQueryItem): string {
   return query.query?.trim() || query.source?.trim() || ""
 }
 
-async function copyQueryText(text: string) {
-  if (!text) return
-  await navigator.clipboard.writeText(text)
+function highlightSql(line: string) {
+  const parts: Array<{ text: string; keyword: boolean }> = []
+  let lastIndex = 0
+  SQL_KEYWORDS.lastIndex = 0
+  let match = SQL_KEYWORDS.exec(line)
+  while (match) {
+    if (match.index > lastIndex) {
+      parts.push({ text: line.slice(lastIndex, match.index), keyword: false })
+    }
+    parts.push({ text: match[0], keyword: true })
+    lastIndex = match.index + match[0].length
+    match = SQL_KEYWORDS.exec(line)
+  }
+  if (lastIndex < line.length) {
+    parts.push({ text: line.slice(lastIndex), keyword: false })
+  }
+  if (parts.length === 0) {
+    parts.push({ text: line.length > 0 ? line : " ", keyword: false })
+  }
+  return parts
+}
+
+async function copyQueryText(text: string): Promise<"ok" | "empty" | "error"> {
+  if (!text) return "empty"
+  try {
+    await navigator.clipboard.writeText(text)
+    return "ok"
+  } catch {
+    return "error"
+  }
 }
 
 function QueryCode({ text }: { text: string }) {
@@ -26,11 +57,48 @@ function QueryCode({ text }: { text: string }) {
             >
               {index + 1}
             </span>
-            <code className="px-3 font-mono whitespace-pre">{line.length > 0 ? line : " "}</code>
+            <code className="px-3 font-mono whitespace-pre">
+              {highlightSql(line).map((part, partIndex) =>
+                part.keyword ? (
+                  <span key={`${partIndex}-${part.text}`} className="font-semibold text-[#3273dc]">
+                    {part.text}
+                  </span>
+                ) : (
+                  <span key={`${partIndex}-${part.text}`}>{part.text}</span>
+                ),
+              )}
+            </code>
           </li>
         ))}
       </ol>
     </div>
+  )
+}
+
+function CopyQueryButton({ text }: { text: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "error">("idle")
+
+  return (
+    <button
+      type="button"
+      className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted/40"
+      onClick={() => {
+        void (async () => {
+          const result = await copyQueryText(text)
+          if (result === "ok") {
+            setStatus("copied")
+            window.setTimeout(() => setStatus("idle"), 1600)
+            return
+          }
+          if (result === "error") {
+            setStatus("error")
+            window.setTimeout(() => setStatus("idle"), 2000)
+          }
+        })()
+      }}
+    >
+      {status === "copied" ? "Copied" : status === "error" ? "Copy failed" : "Copy Query"}
+    </button>
   )
 }
 
@@ -49,15 +117,7 @@ function PrimaryQueryBlock({
         <h3 className="text-lg font-semibold">
           Query #{index + 1} | {query.name ?? `Query ${query.id}`}
         </h3>
-        {text ? (
-          <button
-            type="button"
-            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted/40"
-            onClick={() => void copyQueryText(text)}
-          >
-            Copy Query
-          </button>
-        ) : null}
+        {text ? <CopyQueryButton text={text} /> : null}
       </div>
       {query.language ? <div className="text-sm text-muted-foreground">Language: {query.language}</div> : null}
       {query.sourceServer ? <div className="text-sm text-muted-foreground">Server: {query.sourceServer}</div> : null}
@@ -83,15 +143,7 @@ function ComponentQueryBlock({ query }: { query: ReportQueryItem }) {
             {titleSuffix}
           </Link>
         </h3>
-        {text ? (
-          <button
-            type="button"
-            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-muted/40"
-            onClick={() => void copyQueryText(text)}
-          >
-            Copy Query
-          </button>
-        ) : null}
+        {text ? <CopyQueryButton text={text} /> : null}
       </div>
       {query.description?.trim() ? <p className="text-sm text-muted-foreground">{query.description}</p> : null}
       {text ? <QueryCode text={text} /> : null}

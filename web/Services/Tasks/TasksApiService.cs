@@ -1,7 +1,9 @@
 using Atlas_Web.Contracts.Api.Tasks;
 using Atlas_Web.Helpers;
 using Atlas_Web.Models;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Atlas_Web.Services;
 
@@ -48,10 +50,18 @@ public sealed class TasksApiService : ITasksApiService
     }
 
     private readonly Atlas_WebContext _context;
+    private readonly IHttpContextAccessor _httpContextAccessor;
+    private readonly IConfiguration _configuration;
 
-    public TasksApiService(Atlas_WebContext context)
+    public TasksApiService(
+        Atlas_WebContext context,
+        IHttpContextAccessor httpContextAccessor,
+        IConfiguration configuration
+    )
     {
         _context = context;
+        _httpContextAccessor = httpContextAccessor;
+        _configuration = configuration;
     }
 
     public async Task<TasksResponseDto> GetTasksAsync(CancellationToken cancellationToken)
@@ -314,20 +324,38 @@ public sealed class TasksApiService : ITasksApiService
             }
         ).ToListAsync(cancellationToken);
 
-        return rows.Select(x => new TaskAnalyticsReportDto
+        var httpContext = _httpContextAccessor.HttpContext;
+        var reportIds = rows.Select(x => x.ReportObjectId).Distinct().ToList();
+        var reports = await _context
+            .ReportObjects.AsNoTracking()
+            .Include(r => r.ReportObjectType)
+            .Where(r => reportIds.Contains(r.ReportObjectId))
+            .ToDictionaryAsync(r => r.ReportObjectId, cancellationToken);
+
+        return rows.Select(x =>
             {
-                ReportUrl = "/reports?id=" + x.ReportObjectId,
-                LastModified = ModelHelpers.RelativeDate(x.LastModifiedDate),
-                Author = x.Author,
-                ModifiedBy = x.ModifiedBy,
-                Name = x.Name,
-                ReportType = x.ReportType,
-                Epic = x.EpicMasterFile + " " + x.EpicRecordId,
-                EditReportUrl = null,
-                RecordViewerUrl = null,
-                Runs = x.Runs,
-                EpicRecordId = x.EpicRecordId.ToString(),
-                EpicMasterFile = x.EpicMasterFile,
+                reports.TryGetValue(x.ReportObjectId, out var report);
+                return new TaskAnalyticsReportDto
+                {
+                    ReportUrl = "/reports?id=" + x.ReportObjectId,
+                    LastModified = ModelHelpers.RelativeDate(x.LastModifiedDate),
+                    Author = x.Author,
+                    ModifiedBy = x.ModifiedBy,
+                    Name = x.Name,
+                    ReportType = x.ReportType,
+                    Epic = x.EpicMasterFile + " " + x.EpicRecordId,
+                    EditReportUrl =
+                        report != null && httpContext != null
+                            ? report.EditReportUrl(httpContext, _configuration)
+                            : null,
+                    RecordViewerUrl =
+                        report != null && httpContext != null
+                            ? report.RecordViewerUrl(httpContext)
+                            : null,
+                    Runs = x.Runs,
+                    EpicRecordId = x.EpicRecordId.ToString(),
+                    EpicMasterFile = x.EpicMasterFile,
+                };
             })
             .ToList();
     }

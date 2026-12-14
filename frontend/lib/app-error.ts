@@ -56,3 +56,22 @@ export function getUserFriendlyErrorMessage(code: AppErrorCode): string {
             return 'Something went wrong. Please try again.';
     }
 }
+
+export function mapErrorCodeToHttpStatus(code: AppErrorCode | string): number {
+    switch (code) {
+        case 'auth_required':
+            return 401;
+        case 'forbidden':
+            return 403;
+        case 'not_found':
+            return 404;
+        case 'bad_request':
+            return 400;
+        case 'service_unavailable':
+            return 503;
+        case 'server_error':
+            return 500;
+        default:
+            return 400;
+    }
+}

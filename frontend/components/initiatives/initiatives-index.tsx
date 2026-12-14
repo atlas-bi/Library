@@ -37,10 +37,12 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
 
   const [shareModalOpen, setShareModalOpen] = useState(false)
   const [shareInitiative, setShareInitiative] = useState<{ id: number; name: string } | null>(null)
+  const [starError, setStarError] = useState<string | null>(null)
 
   const toggleStar = (id: number) => {
     const prevStarred = starredMap[id]
     const prevCount = countMap[id]
+    setStarError(null)
 
     setStarredMap((prev) => ({ ...prev, [id]: !prevStarred }))
     setCountMap((prev) => ({ ...prev, [id]: prevStarred ? Math.max(0, prevCount - 1) : prevCount + 1 }))
@@ -51,7 +53,7 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
         if (result.error) {
           setStarredMap((prev) => ({ ...prev, [id]: prevStarred }))
           setCountMap((prev) => ({ ...prev, [id]: prevCount }))
-          alert(`Error updating star: ${result.error}`)
+          setStarError(`Error updating star: ${result.error}`)
         } else if (result.data) {
           const d = result.data
           setStarredMap((prev) => ({ ...prev, [id]: d.isStarred }))
@@ -73,6 +75,12 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
       <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
         Initiatives
       </h1>
+
+      {starError ? (
+        <p className="mb-4 rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
+          {starError}
+        </p>
+      ) : null}
 
       {canCreateInitiative && (
         <div className="mb-6">

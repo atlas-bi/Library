@@ -47,8 +47,9 @@ export default async function InitiativesPage({
     const initiative = detailResult.data
 
     if (!initiative) {
-      const message = getUserFriendlyErrorMessage("unknown")
-      const denied = false
+      const code = detailResult.error ?? "unknown"
+      const denied = code === "forbidden"
+      const message = getUserFriendlyErrorMessage(code)
 
       return (
         <LibraryShell
@@ -102,8 +103,9 @@ export default async function InitiativesPage({
   const listData = listResult.data
 
   if (!listData) {
-    const message = getUserFriendlyErrorMessage("unknown")
-    const denied = false
+    const code = listResult.error ?? "unknown"
+    const denied = code === "forbidden"
+    const message = getUserFriendlyErrorMessage(code)
 
     return (
       <LibraryShell

@@ -37,14 +37,7 @@ export default async function NewInitiativePage() {
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
       <div className="mx-auto max-w-5xl px-4 py-8">
-        <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
-          Create Initiative
-        </h1>
-        
-        <InitiativeForm 
-          mode="create" 
-          cancelHref="/initiatives" 
-        />
+        <InitiativeForm mode="create" cancelHref="/initiatives" />
       </div>
     </LibraryShell>
   )

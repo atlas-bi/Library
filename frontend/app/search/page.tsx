@@ -559,18 +559,12 @@ export default async function SearchPage({
                     </CardTitle>
                     <div className="flex items-center gap-2">
                       <Badge variant="outline">{item.type}</Badge>
-                      {item.type === "users" || item.type === "groups" ? (
-                        typeof item.isStarred === "boolean" ? (
-                          <SearchResultStarButton
-                            resultType={item.type}
-                            atlasId={item.atlasId}
-                            initialStarred={item.isStarred}
-                          />
-                        ) : null
-                      ) : typeof item.isStarred === "boolean" ? (
-                        <Badge variant={item.isStarred ? "default" : "secondary"}>
-                          {item.isStarred ? "Starred" : "Not starred"}
-                        </Badge>
+                      {typeof item.isStarred === "boolean" ? (
+                        <SearchResultStarButton
+                          resultType={item.type}
+                          atlasId={item.atlasId}
+                          initialStarred={item.isStarred}
+                        />
                       ) : null}
                     </div>
                   </div>
@@ -592,12 +586,24 @@ export default async function SearchPage({
 
         {data.total > data.pageSize ? (
           <div className="flex items-center justify-end gap-2">
-            <Button asChild variant="outline" disabled={data.page <= 1}>
-              <Link href={toHrefFromParams(prevParams)}>Previous</Link>
-            </Button>
-            <Button asChild variant="outline" disabled={data.page >= totalPages}>
-              <Link href={toHrefFromParams(nextParams)}>Next</Link>
-            </Button>
+            {data.page <= 1 ? (
+              <Button type="button" variant="outline" disabled>
+                Previous
+              </Button>
+            ) : (
+              <Button asChild variant="outline">
+                <Link href={toHrefFromParams(prevParams)}>Previous</Link>
+              </Button>
+            )}
+            {data.page >= totalPages ? (
+              <Button type="button" variant="outline" disabled>
+                Next
+              </Button>
+            ) : (
+              <Button asChild variant="outline">
+                <Link href={toHrefFromParams(nextParams)}>Next</Link>
+              </Button>
+            )}
           </div>
         ) : null}
       </main>
