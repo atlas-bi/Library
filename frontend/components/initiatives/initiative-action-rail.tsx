@@ -75,7 +75,7 @@ export function InitiativeActionRail({
           profilePanel={profilePanel}
           isStarred={data.isStarred}
           starCount={data.starCount}
-          features={data.features}
+          features={data.features ?? undefined}
         />
       </ActionRailGroup>
 

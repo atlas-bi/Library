@@ -71,8 +71,15 @@ const stubPage: UserPage = {
     fullName: "Jane Doe",
     firstName: "Jane",
   },
-  viewer: { isCurrentUser: true },
-  permissions: { canViewGroups: true, canViewAnalytics: false },
+  viewer: { id: 42, isCurrentUser: true, isAdministrator: false },
+  permissions: {
+    canViewOtherUsers: false,
+    canViewGroups: true,
+    canViewAnalytics: false,
+    canEditOtherUsers: false,
+    canToggleAdminMode: false,
+    canEditWorkspace: false,
+  },
   tabs: {
     starsVisible: true,
     subscriptionsVisible: true,

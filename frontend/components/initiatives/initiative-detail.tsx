@@ -1,8 +1,8 @@
 "use client"
 
-import { BarChart2, Share, Star } from "lucide-react"
-import Link from "next/link"
+import { EntityCardFooter } from "@/components/interactions/entity-card-footer"
 import { ProfileAnalyticsPanelClient } from "@/components/profile/profile-analytics-panel-client"
+import { SnippetMediaCard } from "@/components/snippets/snippet-media-card"
 import type { InitiativeDetailDto } from "@/lib/initiatives/types"
 import { InitiativeActionRail } from "./initiative-action-rail"
 
@@ -170,85 +170,38 @@ export function InitiativeDetail({
             </h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {collections.map((c) => (
-                <div
+                <SnippetMediaCard
                   key={c.id}
-                  className="atlas-home-card flex flex-col overflow-hidden rounded-[8px] border border-[#dbdbdb] bg-white shadow-sm"
-                >
-                  {/* Card Header */}
-                  <div className="flex items-center justify-between px-4 py-3 border-b border-[#dbdbdb]">
-                    <Link
+                  title={c.name}
+                  href={`/collections?id=${c.id}`}
+                  tags={["collection"]}
+                  imageSrc="/img/report_placeholder_128x128.png"
+                  imageAlt={`${c.name} thumbnail`}
+                  excerpt={
+                    c.description ? (
+                      <>
+                        <span className="line-clamp-3 inline">{c.description}</span>{" "}
+                        <span className="text-[var(--atlas-home-link)]">read more</span>
+                      </>
+                    ) : (
+                      <span className="text-[var(--atlas-home-link)]">Open to view details.</span>
+                    )
+                  }
+                  footer={
+                    <EntityCardFooter
+                      entityType="collection"
+                      id={c.id}
+                      title={c.name}
                       href={`/collections?id=${c.id}`}
-                      className="text-[1rem] font-bold text-[#363636] hover:text-[#3273dc] truncate pr-2"
-                    >
-                      {c.name}
-                    </Link>
-                    <div className="flex items-center">
-                      <span className="bg-[#f5f5f5] text-[#4a4a4a] px-3 py-[0.15rem] text-[0.7rem] font-semibold tracking-wide uppercase leading-tight rounded">
-                        Collection
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-4 flex-1">
-                    <div className="flex flex-row items-stretch gap-4">
-                      <div className="shrink-0 flex items-start">
-                        <picture>
-                          <source srcSet="/img/report_placeholder_128x128.webp" type="image/webp" />
-                          <img
-                            src="/img/report_placeholder_128x128.png"
-                            alt={`${c.name} thumbnail`}
-                            className="h-28 w-28 rounded-lg border border-[#dbdbdb] object-cover"
-                            loading="lazy"
-                          />
-                        </picture>
-                      </div>
-                      <div className="flex flex-col flex-1 min-w-0">
-                        <Link
-                          href={`/collections?id=${c.id}`}
-                          className="text-sm font-medium leading-6 text-[#4a4a4a] hover:text-[#4a4a4a]"
-                        >
-                          <p>
-                            {c.description ? (
-                              <>
-                                <span className="line-clamp-3 inline">{c.description}</span>{" "}
-                                <span className="text-[#3273dc] hover:underline whitespace-nowrap">
-                                  read more
-                                </span>
-                              </>
-                            ) : (
-                              <span className="text-[#3273dc] hover:underline">
-                                Open to view details.
-                              </span>
-                            )}
-                          </p>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Footer */}
-                  <footer className="flex items-center border-t border-[#dbdbdb] bg-[#fafafa]">
-                    <div className="flex items-center justify-center border-r border-[#dbdbdb] px-4 py-2 hover:bg-[#f5f5f5] cursor-pointer text-[#4a4a4a] transition-colors">
-                      <button className="flex items-center gap-1.5 text-sm font-medium">
-                        <Star
-                          className={`h-[1.1rem] w-[1.1rem] ${c.isStarred ? "fill-[#dba71a] text-[#dba71a]" : "text-gray-400"}`}
-                        />
-                        <span>Star {c.starCount}</span>
-                      </button>
-                    </div>
-                    <div className="flex items-center justify-center gap-4 px-4 py-2 text-[#b5b5b5]">
-                      <button className="hover:text-[#4a4a4a] transition-colors">
-                        <BarChart2 className="h-4 w-4" />
-                      </button>
-                      {features?.sharingEnabled !== false && (
-                        <button className="hover:text-[#4a4a4a] transition-colors">
-                          <Share className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
-                  </footer>
-                </div>
+                      isStarred={c.isStarred}
+                      starCount={c.starCount}
+                      features={{ sharingEnabled: features?.sharingEnabled }}
+                      profilePanel={
+                        <ProfileAnalyticsPanelClient id={c.id} type="collection" />
+                      }
+                    />
+                  }
+                />
               ))}
             </div>
           </div>
