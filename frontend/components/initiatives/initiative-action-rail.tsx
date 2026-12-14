@@ -56,7 +56,8 @@ export function InitiativeActionRail({
 }: {
   data: InitiativeDetailDto
   canCreateInitiative: boolean
-  profilePanel: ReactNode
+  /** Initiatives have no ProfileApiService scope; omit to match Razor (no analytics sheet). */
+  profilePanel?: ReactNode
 }) {
   const router = useRouter()
   const shareUrl = `/initiatives?id=${data.id}`

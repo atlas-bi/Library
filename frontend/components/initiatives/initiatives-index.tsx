@@ -1,14 +1,14 @@
 "use client"
 
-import { BadgeCheck, BarChart3, MessageSquare, Share, Star, TrendingUp } from "lucide-react"
+import { BadgeCheck, MessageSquare, Share, Star } from "lucide-react"
 import Link from "next/link"
 import { useState, useTransition } from "react"
-import { Badge } from "@/components/ui/badge"
+import { EntityFeedbackDialog } from "@/components/interactions/entity-feedback-dialog"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { toggleStarAction } from "@/lib/initiatives/actions"
 import type { InitiativesListResponseDto } from "@/lib/initiatives/types"
-import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ShareModal } from "./share-modal"
 
 interface InitiativesIndexProps {
@@ -165,13 +165,24 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
                     </button>
                   )}
                   {data.features?.feedbackEnabled && (
-                    <button
-                      type="button"
-                      className="flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5]"
-                      title="Provide Feedback"
-                    >
-                      <MessageSquare className="h-4 w-4" />
-                    </button>
+                    <div className="flex flex-1 items-stretch">
+                      <EntityFeedbackDialog
+                        entityName={item.name}
+                        entityUrl={`/initiatives?id=${item.id}`}
+                        variant="footer"
+                        showTooltip={false}
+                        trigger={
+                          <button
+                            type="button"
+                            className="flex h-full w-full flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5]"
+                            title="Provide Feedback"
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                            <span className="sr-only">Provide Feedback</span>
+                          </button>
+                        }
+                      />
+                    </div>
                   )}
                 </div>
               </div>

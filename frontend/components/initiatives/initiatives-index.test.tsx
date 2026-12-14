@@ -1,12 +1,20 @@
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi, beforeEach } from "vitest"
-import { InitiativesIndex } from "./initiatives-index"
+import type { ReactElement } from "react"
+import { beforeEach, describe, expect, it, vi } from "vitest"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { toggleStarAction } from "@/lib/initiatives/actions"
+import { InitiativesIndex } from "./initiatives-index"
 
 vi.mock("@/lib/initiatives/actions", () => ({
   toggleStarAction: vi.fn(),
 }))
+
+vi.mock("@/app/interactions/actions", () => ({
+  submitFeedbackAction: vi.fn(),
+}))
+
+const renderIndex = (ui: ReactElement) => render(<TooltipProvider>{ui}</TooltipProvider>)
 
 describe("InitiativesIndex", () => {
   const emptyData = {
@@ -17,15 +25,35 @@ describe("InitiativesIndex", () => {
   }
 
   it("renders the Create Initiative button when canCreateInitiative is true", () => {
-    render(<InitiativesIndex data={emptyData} canCreateInitiative={true} />)
+    renderIndex(<InitiativesIndex data={emptyData} canCreateInitiative={true} />)
 
     expect(screen.getByRole("link", { name: /Create an Initiative/i })).toBeDefined()
   })
 
   it("hides the Create Initiative button when canCreateInitiative is false", () => {
-    render(<InitiativesIndex data={emptyData} canCreateInitiative={false} />)
+    renderIndex(<InitiativesIndex data={emptyData} canCreateInitiative={false} />)
 
     expect(screen.queryByRole("link", { name: /Create an Initiative/i })).toBeNull()
+  })
+})
+
+describe("InitiativesIndex - Feedback", () => {
+  const mockData = {
+    items: [{ id: 7, name: "Care Coordination", description: "Improve handoffs", isStarred: false, starCount: 0 }],
+    total: 1,
+    page: 1,
+    pageSize: 20,
+    features: { feedbackEnabled: true, sharingEnabled: false },
+  }
+
+  it("opens EntityFeedbackDialog when Feedback is clicked", async () => {
+    const user = userEvent.setup()
+    renderIndex(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
+
+    await user.click(screen.getByRole("button", { name: /provide feedback/i }))
+
+    expect(await screen.findByRole("heading", { name: /share feedback/i })).toBeDefined()
+    expect(screen.getByRole("dialog")).toBeDefined()
   })
 })
 
@@ -50,7 +78,7 @@ describe("InitiativesIndex - Star Toggle", () => {
       error: null,
     })
 
-    render(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
+    renderIndex(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
 
     const starButton = screen.getByRole("button", { name: /star/i })
     await user.click(starButton)
@@ -66,7 +94,7 @@ describe("InitiativesIndex - Star Toggle", () => {
       error: "service_unavailable",
     })
 
-    render(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
+    renderIndex(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
 
     expect(screen.getByText("3")).toBeDefined()
 

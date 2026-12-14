@@ -15,10 +15,6 @@ vi.mock("@/lib/initiatives/actions", () => ({
   deleteInitiativeAction: vi.fn(),
 }))
 
-vi.mock("@/components/profile/profile-analytics-panel-client", () => ({
-  ProfileAnalyticsPanelClient: () => null,
-}))
-
 // Mock the next/navigation router
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -95,6 +91,12 @@ describe("InitiativeDetail", () => {
     expect(screen.getByText("Improve discharge coordination.")).toBeDefined()
     expect(screen.getByText("2 days ago")).toBeDefined()
     expect(screen.getByRole("link", { name: "Patient Flow Command Center" })).toBeDefined()
+  })
+
+  it("does not render a profile analytics sheet trigger (unsupported type)", () => {
+    renderDetail(<InitiativeDetail data={mockData} />)
+
+    expect(screen.queryByRole("button", { name: /open initiative profile/i })).toBeNull()
   })
 })
 
