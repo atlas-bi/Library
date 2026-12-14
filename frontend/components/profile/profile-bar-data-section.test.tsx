@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { ProfileBarDataSection } from "./profile-bar-data-section"
+import { ProfileBarDataGrid, ProfileBarDataSection } from "./profile-bar-data-section"
 import type { ProfileBarItemDto } from "@/lib/profile/types"
 
 describe("ProfileBarDataSection", () => {
@@ -36,5 +36,41 @@ describe("ProfileBarDataSection", () => {
 
     expect(screen.getByText("33%")).toBeDefined()
     expect(screen.queryByText("0.3333333333333333%")).toBeNull()
+  })
+
+  it("uses a fixed table layout so metric columns do not overlap", () => {
+    const items: ProfileBarItemDto[] = [
+      {
+        key: "A very long report name that should truncate instead of overlapping",
+        count: 1204,
+        percent: 0.4,
+        titleOne: "Top Reports",
+        titleTwo: "Runs",
+        dateTitle: "Last Run",
+        date: "11/01/2026",
+      },
+    ]
+
+    const { container } = render(<ProfileBarDataSection title="Top Reports" items={items} />)
+
+    const table = container.querySelector("table")
+    expect(table?.className).toContain("table-fixed")
+  })
+})
+
+describe("ProfileBarDataGrid", () => {
+  it("wraps each panel in a min-width zero container for grid overflow", () => {
+    const item: ProfileBarItemDto = {
+      key: "Report",
+      count: 1,
+      titleOne: "Top Reports",
+      titleTwo: "Runs",
+    }
+
+    const { container } = render(
+      <ProfileBarDataGrid type="term" id={1} users={[item]} reports={[item]} fails={[item]} />,
+    )
+
+    expect(container.querySelectorAll(".min-w-0").length).toBeGreaterThanOrEqual(3)
   })
 })
