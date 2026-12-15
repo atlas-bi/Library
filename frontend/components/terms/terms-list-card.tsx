@@ -1,6 +1,6 @@
 import { BarChart2, Share } from "lucide-react"
 import Link from "next/link"
-import { SnippetCardTitle } from "@/components/snippets/snippet-media-card"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import { EntityProfileSheet } from "@/components/interactions/entity-profile-sheet"
 import { ShareMailDialog } from "@/components/interactions/share-mail-dialog"
 import { StarToggleButton } from "@/components/interactions/star-toggle-button"
@@ -23,7 +23,7 @@ export function TermsListCard({
   const sharingEnabled = isInteractionFeatureEnabled(features?.sharingEnabled)
 
   return (
-    <article className="atlas-home-card atlas-snippet-card flex flex-col overflow-hidden border border-transparent transition-colors hover:border-sky-400">
+    <article className={snippetCardClassName}>
       <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
         <SnippetCardTitle
           title={term.name}

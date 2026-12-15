@@ -3,9 +3,10 @@ import { redirect } from "next/navigation"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { Button } from "@/components/ui/button"
 import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
-import { getInitiative } from "@/lib/initiatives/api"
-import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { InitiativeForm } from "@/components/initiatives/initiative-form"
+import { getUserFriendlyErrorMessage } from "@/lib/errors"
+import { getInitiativeLookupOptionsAction } from "@/lib/initiatives/actions"
+import { getInitiative } from "@/lib/initiatives/api"
 
 type EditInitiativeSearchParams = {
   id?: string
@@ -96,12 +97,16 @@ export default async function EditInitiativePage({
     )
   }
 
+  const lookups = await getInitiativeLookupOptionsAction()
+
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
-      <InitiativeForm 
-        mode="edit" 
+      <InitiativeForm
+        mode="edit"
         initial={initiative}
-        cancelHref={`/initiatives?id=${id}`} 
+        cancelHref={`/initiatives?id=${id}`}
+        financialImpacts={lookups.financialImpacts}
+        strategicImportances={lookups.strategicImportances}
       />
     </LibraryShell>
   )
