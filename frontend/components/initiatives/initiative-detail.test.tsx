@@ -116,7 +116,7 @@ describe("InitiativeDetail - Star Toggle", () => {
     const user = userEvent.setup()
     vi.mocked(toggleStarAction).mockResolvedValue({
       data: { type: "Initiative", id: 1, isStarred: true, count: 6 },
-      error: null,
+      error: undefined,
     })
 
     renderDetail(<InitiativeDetail data={mockData} />)
@@ -131,7 +131,7 @@ describe("InitiativeDetail - Star Toggle", () => {
   it("keeps the star count on failed toggle", async () => {
     const user = userEvent.setup()
     vi.mocked(toggleStarAction).mockResolvedValue({
-      data: null,
+      data: undefined,
       error: "service_unavailable",
     })
 

@@ -67,12 +67,13 @@ export interface InitiativeDetailDto {
 export interface InitiativeWriteBody {
     name: string;
     description?: string | null;
-    purpose?: string | null;
     collectionIds: number[];
     operationOwnerId?: number | null;
     executiveOwnerId?: number | null;
-    financialImpactId?: number | null;
-    strategicImportanceId?: number | null;
+    /** Maps to API `financialImpact` (lookup id). */
+    financialImpact?: number | null;
+    /** Maps to API `strategicImportance` (lookup id). */
+    strategicImportance?: number | null;
     hidden?: string | null;
 }
 

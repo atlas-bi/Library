@@ -78,7 +78,10 @@ describe("InitiativesIndex - Star Toggle", () => {
       error: null,
     })
 
-    renderIndex(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
+    const { container } = renderIndex(
+      <InitiativesIndex data={mockData as any} canCreateInitiative={false} />,
+    )
+    expect(container.querySelector(".atlas-snippet-card")).toBeTruthy()
 
     const starButton = screen.getByRole("button", { name: /star/i })
     await user.click(starButton)
