@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { HomeSubscriptionsPanel } from "@/lib/home/types"
 
 export function HomeSubscriptionsPanelView({ panel }: { panel: HomeSubscriptionsPanel }) {
@@ -25,7 +26,16 @@ export function HomeSubscriptionsPanelView({ panel }: { panel: HomeSubscriptions
           {panel.rows.map((row) => (
             <tr key={row.id} className="align-top">
               <td className="px-4 py-3">
-                <div className="font-semibold text-foreground">{row.name}</div>
+                {row.href ? (
+                  <Link
+                    href={row.href}
+                    className="font-semibold text-[#3273dc] hover:underline"
+                  >
+                    {row.name}
+                  </Link>
+                ) : (
+                  <div className="font-semibold text-foreground">{row.name}</div>
+                )}
               </td>
               <td className="px-4 py-3">{row.description || "-"}</td>
               <td className="px-4 py-3">{row.lastRun || "Never"}</td>

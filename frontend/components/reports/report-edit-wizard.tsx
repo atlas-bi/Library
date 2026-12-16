@@ -121,38 +121,43 @@ export function ReportEditWizard({
         </ul>
       </nav>
 
-      {step === "description" ? (
-        <section id="description" className="scroll-mt-24">
-          <ReportEditForm
-            reportId={report.id}
-            initial={report}
-            cancelHref={cancelHref}
-            lookupOptions={lookupOptions}
-            mode="description"
-            onContinue={() => {
-              goToStep("meta")
-            }}
-          />
-        </section>
-      ) : null}
+      {/* Keep description/meta forms mounted so unsaved edits survive step switches. */}
+      <section
+        id="description"
+        className={`scroll-mt-24 ${step === "description" ? "" : "hidden"}`}
+        aria-hidden={step !== "description"}
+      >
+        <ReportEditForm
+          reportId={report.id}
+          initial={report}
+          cancelHref={cancelHref}
+          lookupOptions={lookupOptions}
+          mode="description"
+          onContinue={() => {
+            goToStep("meta")
+          }}
+        />
+      </section>
 
-      {step === "meta" ? (
-        <section id="meta" className="scroll-mt-24">
-          <ReportEditForm
-            reportId={report.id}
-            initial={report}
-            cancelHref={cancelHref}
-            lookupOptions={lookupOptions}
-            mode="meta"
-            onBack={() => {
-              goToStep("description")
-            }}
-            onContinue={() => {
-              goToStep("images")
-            }}
-          />
-        </section>
-      ) : null}
+      <section
+        id="meta"
+        className={`scroll-mt-24 ${step === "meta" ? "" : "hidden"}`}
+        aria-hidden={step !== "meta"}
+      >
+        <ReportEditForm
+          reportId={report.id}
+          initial={report}
+          cancelHref={cancelHref}
+          lookupOptions={lookupOptions}
+          mode="meta"
+          onBack={() => {
+            goToStep("description")
+          }}
+          onContinue={() => {
+            goToStep("images")
+          }}
+        />
+      </section>
 
       {step === "images" ? (
         <section id="images" className="scroll-mt-24">

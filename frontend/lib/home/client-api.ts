@@ -56,6 +56,10 @@ function normalizeSubscriptionsPanel(
         rows: payload.map((item, index) => ({
             id: String(item.reportId ?? index),
             name: item.name,
+            href:
+                item.reportId != null && item.reportId > 0
+                    ? `/reports?id=${item.reportId}`
+                    : undefined,
             description: item.description || undefined,
             lastStatus: item.lastStatus || undefined,
             lastRun: item.lastRun || undefined,

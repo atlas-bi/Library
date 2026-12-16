@@ -70,7 +70,7 @@ export default async function EditInitiativePage({
   const initiative = detailResult.data
   
   if (!initiative) {
-    const message = getUserFriendlyErrorMessage("unknown")
+    const message = getUserFriendlyErrorMessage(detailResult.error ?? "unknown")
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Error</h1>

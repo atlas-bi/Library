@@ -63,7 +63,10 @@ describe("ReportEditWizard", () => {
 
     expect(window.location.hash).toBe("#meta")
     expect(screen.getByLabelText("GitLab project URL")).toBeInTheDocument()
-    expect(screen.queryByLabelText("Developer description")).not.toBeInTheDocument()
+    // Description form stays mounted (hidden) so unsaved edits survive step switches.
+    const descriptionField = screen.getByLabelText("Developer description")
+    expect(descriptionField).toBeInTheDocument()
+    expect(descriptionField.closest("section")).toHaveClass("hidden")
   })
 
   it("lists existing images on the images step via the reports thumbnail API when source is null", async () => {

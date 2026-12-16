@@ -38,6 +38,7 @@ export default async function HomePage() {
   const userId = Number(user.userId)
   const page = Number.isFinite(userId) && userId > 0 ? await getHomeUserPageSummary(userId) : null
   const displayName = user.fullname || page?.data?.displayName || user.username || "Guest"
+  const visibleTabs = page?.data?.visibility ?? allTabsVisible
 
   return (
     <HomeShell
@@ -45,7 +46,7 @@ export default async function HomePage() {
       isSignedIn
       isAdministrator={user.roles.includes("Administrator")}
       adminEnabled={user.adminEnabled}
-      visibleTabs={allTabsVisible}
+      visibleTabs={visibleTabs}
     />
   )
 }

@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useState, useTransition } from "react"
 import {
   searchReportCollectionsAction,
@@ -88,6 +89,7 @@ export function ReportEditForm({
   onBack?: () => void
   onContinue?: () => void
 }) {
+  const router = useRouter()
   const doc = initial.document ?? {}
 
   const [gitLabProjectUrl, setGitLabProjectUrl] = useState(String(doc.gitLabProjectUrl ?? ""))
@@ -222,6 +224,7 @@ export function ReportEditForm({
           return
         }
         setSuccessMessage("Changes saved.")
+        router.refresh()
         if (continueAfterSave) {
           onContinue?.()
         }

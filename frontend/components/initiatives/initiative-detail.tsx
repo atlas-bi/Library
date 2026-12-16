@@ -1,5 +1,6 @@
 "use client"
 
+import { MarkdownContent } from "@/components/content/markdown-content"
 import { EntityCardFooter } from "@/components/interactions/entity-card-footer"
 import { ProfileAnalyticsPanelClient } from "@/components/profile/profile-analytics-panel-client"
 import { SnippetMediaCard } from "@/components/snippets/snippet-media-card"
@@ -73,9 +74,10 @@ export function InitiativeDetail({
             <h2 className="mb-4 font-serif text-[2.5rem] font-semibold text-[#363636]">
               Description
             </h2>
-            <div className="text-[1rem] leading-relaxed text-[#4a4a4a] whitespace-pre-wrap">
-              {description}
-            </div>
+            <MarkdownContent
+              content={description}
+              className="text-[1rem] leading-relaxed text-[#4a4a4a]"
+            />
           </div>
         )}
 

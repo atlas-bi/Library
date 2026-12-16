@@ -15,6 +15,7 @@ import {
   Users,
   Waypoints,
 } from "lucide-react"
+import { useRouter } from "next/navigation"
 import { useMemo, useState, useTransition } from "react"
 import {
   createUserFolderAction,
@@ -59,6 +60,7 @@ function filterIcon(type: string) {
 }
 
 export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
+  const router = useRouter()
   const [folders, setFolders] = useState(() =>
     [...stars.folders].sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)),
   )
@@ -71,6 +73,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
   const [newFolderName, setNewFolderName] = useState("")
   const [renameFolderId, setRenameFolderId] = useState<number | null>(null)
   const [renameFolderName, setRenameFolderName] = useState("")
+  const [actionError, setActionError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
   const quickFilters = useMemo(() => {
@@ -117,21 +120,32 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
   }, [folderFilter, items, textFilter, typeFilter])
 
   const refreshPage = () => {
-    window.location.reload()
+    router.refresh()
   }
 
-  const persistFolderOrder = (nextFolders: typeof folders) => {
+  const failAction = (message: string, revert?: () => void) => {
+    revert?.()
+    setActionError(message)
+  }
+
+  const persistFolderOrder = (nextFolders: typeof folders, previousFolders: typeof folders) => {
+    setActionError(null)
     startTransition(async () => {
       const payload = nextFolders.map((folder, index) => ({
         folderId: String(folder.id),
         folderRank: index + 1,
       }))
       const result = await reorderUserFoldersAction(stars.userId, stars.isCurrentUser, payload)
-      if (result.ok) refreshPage()
+      if (result.ok) {
+        refreshPage()
+        return
+      }
+      failAction(result.message ?? "Unable to reorder folders.", () => setFolders(previousFolders))
     })
   }
 
-  const persistFavoriteOrder = (nextItems: typeof items) => {
+  const persistFavoriteOrder = (nextItems: typeof items, previousItems: typeof items) => {
+    setActionError(null)
     startTransition(async () => {
       const payload = nextItems.map((item, index) => ({
         favoriteId: String(item.starId),
@@ -139,7 +153,11 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
         favoriteRank: index + 1,
       }))
       const result = await reorderUserFavoritesAction(stars.userId, stars.isCurrentUser, payload)
-      if (result.ok) refreshPage()
+      if (result.ok) {
+        refreshPage()
+        return
+      }
+      failAction(result.message ?? "Unable to reorder favorites.", () => setItems(previousItems))
     })
   }
 
@@ -147,11 +165,12 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
     const index = folders.findIndex((folder) => folder.id === folderId)
     const targetIndex = index + direction
     if (index < 0 || targetIndex < 0 || targetIndex >= folders.length) return
+    const previousFolders = folders
     const nextFolders = [...folders]
     const [folder] = nextFolders.splice(index, 1)
     nextFolders.splice(targetIndex, 0, folder)
     setFolders(nextFolders)
-    persistFolderOrder(nextFolders)
+    persistFolderOrder(nextFolders, previousFolders)
   }
 
   const moveFavorite = (favoriteId: number, direction: -1 | 1) => {
@@ -166,14 +185,16 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
     const destinationIndex = items.findIndex((item) => item.starId === target.starId)
     if (sourceIndex < 0 || destinationIndex < 0) return
 
+    const previousItems = items
     const nextItems = [...items]
     const [moved] = nextItems.splice(sourceIndex, 1)
     nextItems.splice(destinationIndex, 0, moved)
     setItems(nextItems)
-    persistFavoriteOrder(nextItems)
+    persistFavoriteOrder(nextItems, previousItems)
   }
 
   const assignFavoriteFolder = (favoriteId: number, favoriteType: string, folderId: string) => {
+    setActionError(null)
     startTransition(async () => {
       const result = await updateUserFavoriteFolderAssignmentAction(
         stars.userId,
@@ -184,16 +205,26 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
           folderId: folderId === "unsorted" ? null : Number(folderId),
         },
       )
-      if (result.ok) refreshPage()
+      if (result.ok) {
+        refreshPage()
+        return
+      }
+      failAction(result.message ?? "Unable to move favorite.")
     })
   }
 
   const handleCreateFolder = () => {
     const name = newFolderName.trim()
     if (!name) return
+    setActionError(null)
     startTransition(async () => {
       const result = await createUserFolderAction(stars.userId, stars.isCurrentUser, { name })
-      if (result.ok) refreshPage()
+      if (result.ok) {
+        setNewFolderName("")
+        refreshPage()
+        return
+      }
+      failAction(result.message ?? "Unable to create folder.")
     })
   }
 
@@ -201,6 +232,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
     if (renameFolderId == null) return
     const name = renameFolderName.trim()
     if (!name) return
+    setActionError(null)
     startTransition(async () => {
       const result = await updateUserFolderAction(
         stars.userId,
@@ -210,14 +242,24 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
           name,
         },
       )
-      if (result.ok) refreshPage()
+      if (result.ok) {
+        setRenameFolderId(null)
+        refreshPage()
+        return
+      }
+      failAction(result.message ?? "Unable to rename folder.")
     })
   }
 
   const handleDeleteFolder = (folderId: number) => {
+    setActionError(null)
     startTransition(async () => {
       const result = await deleteUserFolderAction(stars.userId, stars.isCurrentUser, folderId)
-      if (result.ok) refreshPage()
+      if (result.ok) {
+        refreshPage()
+        return
+      }
+      failAction(result.message ?? "Unable to delete folder.")
     })
   }
 
@@ -271,6 +313,11 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
 
   return (
     <div className={cn("space-y-5", isPending && "opacity-70")}>
+      {actionError ? (
+        <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-sm text-destructive">
+          {actionError}
+        </p>
+      ) : null}
       {quickFilters.length > 0 ? (
         <div className="my-4 flex flex-wrap items-center gap-4">
           <div className="inline-flex items-center gap-2 text-sm font-semibold text-foreground">

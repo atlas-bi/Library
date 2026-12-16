@@ -127,9 +127,7 @@ export function AnalyticsDashboard({
       </div>
 
       <div className="mb-8 grid gap-8 md:grid-cols-3">
-        {!filters.userId && !filters.groupId ? (
-          <AnalyticsBarDataTable items={data?.users ?? []} />
-        ) : null}
+        {!filters.userId ? <AnalyticsBarDataTable items={data?.users ?? []} /> : null}
         <AnalyticsBarDataTable items={data?.loadTimes ?? []} />
       </div>
 
