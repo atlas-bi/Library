@@ -18,7 +18,6 @@ export function InitiativeDetail({
   canCreateInitiative = false,
 }: InitiativeDetailProps) {
   const {
-    id,
     name,
     description,
     operationOwner,
@@ -37,11 +36,7 @@ export function InitiativeDetail({
 
   return (
     <div className="grid min-w-0 items-start gap-4 py-8 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-10">
-      <InitiativeActionRail
-        data={data}
-        canCreateInitiative={canCreateInitiative}
-        profilePanel={<ProfileAnalyticsPanelClient id={id} type="initiative" />}
-      />
+      <InitiativeActionRail data={data} canCreateInitiative={canCreateInitiative} />
 
       <div className="min-w-0 max-w-5xl">
         <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
