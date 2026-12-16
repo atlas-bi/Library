@@ -15,10 +15,8 @@ const heartbeatMs = 30_000
 
 function readLoadTime(): number {
   const navigation = performance.getEntriesByType("navigation")[0]
-  if (navigation && "domContentLoadedEventEnd" in navigation) {
-    return Math.max(0, Math.round(navigation.domContentLoadedEventEnd))
-  }
-  return 0
+  if (!(navigation instanceof PerformanceNavigationTiming)) return 0
+  return Math.max(0, Math.round(navigation.domContentLoadedEventEnd))
 }
 
 function postJson(url: string, body: unknown) {

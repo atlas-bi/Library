@@ -50,6 +50,9 @@ describe("InitiativeForm", () => {
     )
 
     const description = screen.getByLabelText(/^description$/i)
+    if (!(description instanceof HTMLTextAreaElement)) {
+      throw new Error("Expected the description field to be a textarea")
+    }
     await user.click(description)
     await user.type(description, "hello")
     description.setSelectionRange(0, 5)

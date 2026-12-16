@@ -63,6 +63,7 @@ describe("ProfileBarDataGrid", () => {
     const item: ProfileBarItemDto = {
       key: "Report",
       count: 1,
+      percent: 1,
       titleOne: "Top Reports",
       titleTwo: "Runs",
     }
