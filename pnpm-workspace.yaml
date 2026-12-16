@@ -3,6 +3,11 @@ packages:
 
 nodeLinker: hoisted
 
+# The git dependency's prepare script is `husky install`. The package is
+# consumed as Sass source, so that script must not run.
+allowBuilds:
+  bulma-steps-component: false
+
 overrides:
   react: 19.3.1
   react-dom: 19.3.1
