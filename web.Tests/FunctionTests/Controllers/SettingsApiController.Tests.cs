@@ -58,7 +58,7 @@ public class SettingsApiControllerTests
             new RolePermission { RolePermissionsId = 2, Name = "Create Parameters" },
             new RolePermission { RolePermissionsId = 1, Name = "Approve Terms" });
         await context.SaveChangesAsync();
-        var controller = BuildController(context);
+        var controller = BuildController(context, "Edit Role Permissions");
 
         var result = Assert.IsType<OkObjectResult>((await controller.GetPermissions()).Result);
         var permissions = Assert.IsAssignableFrom<IReadOnlyList<PermissionDto>>(result.Value);
@@ -78,6 +78,34 @@ public class SettingsApiControllerTests
         var result = await controller.AddSiteMessage(new SiteMessageRequestDto { Value = "1" });
 
         Assert.IsType<ForbidResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task SettingsGets_RequireTheMatchingWritePermission()
+    {
+        await using var context = new Atlas_WebContext(new DbContextOptionsBuilder<Atlas_WebContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString()).Options);
+        var denied = BuildController(context);
+        Assert.IsType<ForbidResult>((await denied.GetSiteMessages()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetEtl()).Result);
+        Assert.IsType<ForbidResult>(await denied.GetDefaultEtl());
+        Assert.IsType<ForbidResult>((await denied.GetTheme()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetSearch()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetPermissions()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetRoles()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetUserRoles()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetGroupRoles()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetTags("tags")).Result);
+
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Manage Global Site Settings").GetSiteMessages()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Manage Global Site Settings").GetEtl()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Manage Global Site Settings").GetTheme()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Manage Global Site Settings").GetSearch()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Edit Role Permissions").GetPermissions()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Edit Role Permissions").GetRoles()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Edit User Permissions").GetUserRoles()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Edit Group Permissions").GetGroupRoles()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Create Parameters").GetTags("tags")).Result);
     }
 
     private static SettingsApiController BuildController(Atlas_WebContext context, params string[] permissions)
