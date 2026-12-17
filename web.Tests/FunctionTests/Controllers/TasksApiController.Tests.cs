@@ -1,4 +1,5 @@
 using System;
+using System.Security.Claims;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
@@ -9,6 +10,7 @@ using Atlas_Web.Helpers;
 using Atlas_Web.Models;
 using Atlas_Web.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
@@ -42,7 +44,7 @@ public class TasksApiControllerTests
     public async Task GetTasks_ReturnsEmptyBucketsForEmptyDatabase()
     {
         await using var context = CreateContext("tasks-empty");
-        var result = await new TasksApiService(context).GetTasksAsync(CancellationToken.None);
+        var result = await new TasksApiService(context).GetTasksAsync(TestUser(), CancellationToken.None);
 
         Assert.Empty(result.CanMakeReports);
         Assert.Empty(result.RecommendRetire);
@@ -139,7 +141,13 @@ public class TasksApiControllerTests
         );
         await context.SaveChangesAsync();
 
-        var controller = new TasksApiController(new TasksApiService(context));
+        var controller = new TasksApiController(new TasksApiService(context))
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext { User = TestUser() },
+            },
+        };
         var result = await controller.GetTasks();
 
         var ok = Assert.IsType<OkObjectResult>(result.Result);
@@ -192,12 +200,14 @@ public class TasksApiControllerTests
             """
         );
 
-        var result = await new TasksApiService(context).GetTasksAsync(CancellationToken.None);
+        var result = await new TasksApiService(context).GetTasksAsync(TestUser(), CancellationToken.None);
 
         var unused = Assert.Single(result.Unused);
         Assert.Equal("Unused Census", unused.Name);
         Assert.False(string.IsNullOrWhiteSpace(unused.LastModified));
     }
+
+    private static ClaimsPrincipal TestUser() => new(new ClaimsIdentity("Test"));
 
     private static Atlas_WebContext CreateContext(string name)
     {

@@ -1,3 +1,5 @@
+using System.Security.Claims;
+using Atlas_Web.Authorization;
 using Atlas_Web.Contracts.Api.Tasks;
 using Atlas_Web.Helpers;
 using Atlas_Web.Models;
@@ -7,7 +9,7 @@ namespace Atlas_Web.Services;
 
 public interface ITasksApiService
 {
-    Task<TasksResponseDto> GetTasksAsync(CancellationToken cancellationToken);
+    Task<TasksResponseDto> GetTasksAsync(ClaimsPrincipal user, CancellationToken cancellationToken);
 }
 
 public sealed class TasksApiService : ITasksApiService
@@ -54,11 +56,15 @@ public sealed class TasksApiService : ITasksApiService
         _context = context;
     }
 
-    public async Task<TasksResponseDto> GetTasksAsync(CancellationToken cancellationToken)
+    public async Task<TasksResponseDto> GetTasksAsync(
+        ClaimsPrincipal user,
+        CancellationToken cancellationToken
+    )
     {
+        ArgumentNullException.ThrowIfNull(user);
         return new TasksResponseDto
         {
-            CanMakeReports = await GetCanMakeReportsAsync(cancellationToken),
+            CanMakeReports = await GetCanMakeReportsAsync(user, cancellationToken),
             RecommendRetire = await GetRecommendRetireAsync(cancellationToken),
             Unused = await GetUnusedAsync(cancellationToken),
             MaintenanceRequired = await GetMaintenanceAsync(
@@ -74,9 +80,11 @@ public sealed class TasksApiService : ITasksApiService
     }
 
     private async Task<List<TaskCanMakeReportDto>> GetCanMakeReportsAsync(
+        ClaimsPrincipal user,
         CancellationToken cancellationToken
     )
     {
+        var canViewGroups = user.HasPermission("View Groups");
         return await _context
             .UserGroupsMemberships.AsNoTracking()
             .Where(x => CanMakeReportGroupEpicIds.Contains(x.Group.EpicId))
@@ -85,7 +93,7 @@ public sealed class TasksApiService : ITasksApiService
                 Name = x.User.FullnameCalc,
                 UserId = x.UserId,
                 Role = x.Group.GroupName,
-                RoleId = x.GroupId,
+                RoleId = canViewGroups ? x.GroupId : null,
             })
             .ToListAsync(cancellationToken);
     }
