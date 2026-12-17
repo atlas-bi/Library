@@ -16,6 +16,8 @@ const { getTokenMock, getCurrentUserMock, loadProfileAnalyticsActionMock, redire
 vi.mock("@/lib/auth", () => ({
   getToken: getTokenMock,
   getCurrentUser: getCurrentUserMock,
+  hasPermission: (user: AuthUser, permission: AuthUser["permissions"][number]) =>
+    user.adminEnabled || user.permissions.includes(permission),
 }))
 
 vi.mock("@/app/profile/actions", () => ({
@@ -90,6 +92,41 @@ describe("ProfilePage", () => {
       expect(screen.getByTestId("profile-full-view")).toHaveTextContent(`Profile view (${profileType})`)
     },
   )
+
+  it("shows a permission message and skips the API for another user", async () => {
+    getCurrentUserMock.mockResolvedValueOnce({
+      ...stubUser,
+      adminEnabled: false,
+      permissions: [],
+    })
+
+    render(
+      await ProfilePage({
+        searchParams: Promise.resolve({ id: "9", type: "user" }),
+      }),
+    )
+
+    expect(loadProfileAnalyticsActionMock).not.toHaveBeenCalled()
+    expect(screen.getByRole("heading", { name: "Access denied" })).toBeInTheDocument()
+    expect(screen.getByText("You do not have permission to view this content.")).toBeInTheDocument()
+  })
+
+  it("shows a permission message and skips the API for a group without View Groups", async () => {
+    getCurrentUserMock.mockResolvedValueOnce({
+      ...stubUser,
+      adminEnabled: false,
+      permissions: [],
+    })
+
+    render(
+      await ProfilePage({
+        searchParams: Promise.resolve({ id: "3", type: "group" }),
+      }),
+    )
+
+    expect(loadProfileAnalyticsActionMock).not.toHaveBeenCalled()
+    expect(screen.getByRole("heading", { name: "Access denied" })).toBeInTheDocument()
+  })
 
   it("shows the page error state when analytics cannot be loaded for report profiles", async () => {
     loadProfileAnalyticsActionMock.mockResolvedValueOnce({

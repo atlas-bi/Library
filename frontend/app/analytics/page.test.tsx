@@ -16,6 +16,8 @@ const { getTokenMock, getCurrentUserMock, loadAnalyticsDashboardActionMock, redi
 vi.mock("@/lib/auth", () => ({
   getToken: getTokenMock,
   getCurrentUser: getCurrentUserMock,
+  hasPermission: (user: AuthUser, permission: AuthUser["permissions"][number]) =>
+    user.adminEnabled || user.permissions.includes(permission),
 }))
 
 vi.mock("@/app/analytics/actions", () => ({
@@ -84,5 +86,19 @@ describe("AnalyticsPage", () => {
     expect(screen.getByText("Views")).toBeInTheDocument()
     expect(screen.getByText("Visitors")).toBeInTheDocument()
     expect(screen.getByText("Load Time")).toBeInTheDocument()
+    expect(loadAnalyticsDashboardActionMock).toHaveBeenCalled()
+  })
+
+  it("skips the analytics API when View Site Analytics is missing", async () => {
+    getCurrentUserMock.mockResolvedValueOnce({
+      ...stubUser,
+      adminEnabled: false,
+      permissions: [],
+    })
+
+    render(await AnalyticsPage({ searchParams: Promise.resolve({}) }))
+
+    expect(loadAnalyticsDashboardActionMock).not.toHaveBeenCalled()
+    expect(screen.getByText("You do not have permission to view this content.")).toBeInTheDocument()
   })
 })

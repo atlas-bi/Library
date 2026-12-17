@@ -31,8 +31,6 @@ export default async function SettingsPage() {
     return null
   }
 
-  const needsRoles = access.canEditRoles || access.canEditUsers || access.canEditGroups
-
   const [
     rolesResult,
     permissionsResult,
@@ -45,7 +43,7 @@ export default async function SettingsPage() {
     searchResult,
     ...tagResults
   ] = await Promise.all([
-    needsRoles ? getRoles() : null,
+    access.canEditRoles ? getRoles() : null,
     access.canEditRoles ? getPermissions() : null,
     access.canEditUsers ? getUserRoles() : null,
     access.canEditGroups ? getGroupRoles() : null,
@@ -105,10 +103,10 @@ export default async function SettingsPage() {
 
       {access.canEditUsers && (
         <div id="user-roles" className="panel-tab-data hidden">
-          {rolesResult?.ok && userRolesResult?.ok ? (
+          {userRolesResult?.ok ? (
             <UserRolesPanel
               initialAssignments={userRolesResult.data}
-              availableRoles={rolesResult.data}
+              availableRoles={rolesResult?.ok ? rolesResult.data : []}
             />
           ) : (
             <p className="text-red-500">
@@ -120,10 +118,10 @@ export default async function SettingsPage() {
 
       {access.canEditGroups && (
         <div id="user-groups" className="panel-tab-data hidden">
-          {rolesResult?.ok && groupRolesResult?.ok ? (
+          {groupRolesResult?.ok ? (
             <GroupRolesPanel
               initialAssignments={groupRolesResult.data}
-              availableRoles={rolesResult.data}
+              availableRoles={rolesResult?.ok ? rolesResult.data : []}
             />
           ) : (
             <p className="text-red-500">

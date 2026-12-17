@@ -31,9 +31,8 @@ describe("HomeNavbarClient", () => {
     expect(userButton.classList.contains("cursor-pointer")).toBe(true)
 
     fireEvent.click(userButton)
-    expect(screen.getByRole("link", { name: "Site settings" }).getAttribute("href")).toBe(
-      "/settings",
-    )
+    expect(screen.queryByRole("link", { name: "Site settings" })).toBeNull()
+    expect(screen.queryByRole("link", { name: "Analytics", exact: true })).toBeNull()
     expect(screen.getByRole("link", { name: "Settings" }).getAttribute("href")).toBe(
       "/users/settings",
     )
@@ -41,6 +40,9 @@ describe("HomeNavbarClient", () => {
       "/about_analytics",
     )
     expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
+    expect(screen.getByRole("link", { name: "Report Activity" }).getAttribute("href")).toBe(
+      "/profile",
+    )
     expect(screen.getByRole("link", { name: "Sign out" }).getAttribute("href")).toBe(
       "/auth/logout",
     )
@@ -48,6 +50,42 @@ describe("HomeNavbarClient", () => {
 
     fireEvent.click(userButton)
     expect(screen.queryByRole("link", { name: "Sign out" })).toBeNull()
+  })
+
+  it("shows site settings and analytics only when those flags are set", () => {
+    render(
+      <HomeNavbarClient
+        displayName="Chris"
+        isSignedIn
+        isAdministrator={false}
+        adminEnabled={false}
+        showSiteSettings
+        showAnalytics
+      />,
+    )
+
+    fireEvent.click(screen.getByRole("button", { name: /user menu/i }))
+    expect(screen.getByRole("link", { name: "Site settings" }).getAttribute("href")).toBe(
+      "/settings",
+    )
+    expect(screen.getByRole("link", { name: "Analytics", exact: true }).getAttribute("href")).toBe(
+      "/analytics",
+    )
+  })
+
+  it("hides tasks when the user is signed out", () => {
+    render(
+      <HomeNavbarClient
+        displayName="Guest"
+        isSignedIn={false}
+        isAdministrator={false}
+        adminEnabled={false}
+        showTasks={false}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole("button", { name: /user menu/i }))
+    expect(screen.queryByRole("link", { name: "Tasks" })).toBeNull()
   })
 
   it("opens the consolidated site menu on small viewports", () => {
