@@ -22,6 +22,6 @@ public sealed class TasksApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _tasksApiService.GetTasksAsync(cancellationToken));
+        return Ok(await _tasksApiService.GetTasksAsync(User, cancellationToken));
     }
 }
