@@ -27,6 +27,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("site-messages")]
     public async Task<ActionResult<IReadOnlyList<SiteMessageDto>>> GetSiteMessages(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Manage Global Site Settings")) return Forbid();
         return Ok(await _context.GlobalSiteSettings.Where(x => x.Name == "msg")
             .Select(x => new SiteMessageDto { Id = x.Id, Value = x.Value, Description = x.Description })
             .ToListAsync(cancellationToken));
@@ -55,8 +56,11 @@ public sealed class SettingsApiController : ControllerBase
     }
 
     [HttpGet("etl")]
-    public async Task<ActionResult<SettingValueDto>> GetEtl(CancellationToken cancellationToken = default) =>
-        Ok(new SettingValueDto { Value = await GetSettingValue("report_tag_etl", cancellationToken) });
+    public async Task<ActionResult<SettingValueDto>> GetEtl(CancellationToken cancellationToken = default)
+    {
+        if (!User.HasPermission("Manage Global Site Settings")) return Forbid();
+        return Ok(new SettingValueDto { Value = await GetSettingValue("report_tag_etl", cancellationToken) });
+    }
 
     [HttpPut("etl")]
     public async Task<IActionResult> UpdateEtl(SettingValueDto request, CancellationToken cancellationToken = default)
@@ -69,13 +73,17 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("etl/default")]
     public async Task<IActionResult> GetDefaultEtl(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Manage Global Site Settings")) return Forbid();
         var path = Path.Combine(_environment.WebRootPath, "defaults", "report_tags_etl.sql");
         return Content(await System.IO.File.ReadAllTextAsync(path, cancellationToken));
     }
 
     [HttpGet("theme")]
-    public async Task<ActionResult<SettingValueDto>> GetTheme(CancellationToken cancellationToken = default) =>
-        Ok(new SettingValueDto { Value = await GetSettingValue("global_css", cancellationToken) });
+    public async Task<ActionResult<SettingValueDto>> GetTheme(CancellationToken cancellationToken = default)
+    {
+        if (!User.HasPermission("Manage Global Site Settings")) return Forbid();
+        return Ok(new SettingValueDto { Value = await GetSettingValue("global_css", cancellationToken) });
+    }
 
     [HttpPut("theme")]
     public async Task<IActionResult> UpdateTheme(SettingValueDto request, CancellationToken cancellationToken = default)
@@ -89,6 +97,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("search")]
     public async Task<ActionResult<SearchSettingsDto>> GetSearch(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Manage Global Site Settings")) return Forbid();
         var values = await _context.GlobalSiteSettings.Where(x => x.Name.EndsWith("_search_visibility"))
             .ToDictionaryAsync(x => x.Name[..^18], x => x.Value, cancellationToken);
         var reportTypes = await _context.ReportObjectTypes.OrderBy(x => x.Name)
@@ -132,6 +141,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("permissions")]
     public async Task<ActionResult<IReadOnlyList<PermissionDto>>> GetPermissions(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Edit Role Permissions")) return Forbid();
         return Ok(await _context.RolePermissions.OrderBy(x => x.Name)
             .Select(x => new PermissionDto { Id = x.RolePermissionsId, Name = x.Name })
             .ToListAsync(cancellationToken));
@@ -140,6 +150,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("roles")]
     public async Task<ActionResult<IReadOnlyList<RoleDto>>> GetRoles(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Edit Role Permissions")) return Forbid();
         return Ok(await _context.UserRoles.Include(x => x.RolePermissionLinks).ThenInclude(x => x.RolePermissions)
             .Select(x => new RoleDto { Id = x.UserRolesId, Name = x.Name, Permissions = x.RolePermissionLinks.OrderBy(y => y.RolePermissions.Name).Select(y => new PermissionDto { Id = y.RolePermissionsId, Name = y.RolePermissions.Name }).ToList() })
             .ToListAsync(cancellationToken));
@@ -184,6 +195,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("user-roles")]
     public async Task<ActionResult<IReadOnlyList<UserRoleAssignmentDto>>> GetUserRoles(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Edit User Permissions")) return Forbid();
         return Ok(await _context.Users.Where(x => x.UserRoleLinks.Any(y => y.UserRoles.Name.ToLower() != "user"))
             .OrderBy(x => x.Username).Select(x => new UserRoleAssignmentDto { UserId = x.UserId, Name = x.FullnameCalc, Roles = x.UserRoleLinks.Select(y => new PermissionDto { Id = y.UserRolesId, Name = y.UserRoles.Name }).ToList() }).ToListAsync(cancellationToken));
     }
@@ -213,6 +225,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("group-roles")]
     public async Task<ActionResult<IReadOnlyList<GroupRoleAssignmentDto>>> GetGroupRoles(CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Edit Group Permissions")) return Forbid();
         return Ok(await _context.UserGroups.Where(x => x.GroupRoleLinks.Any(y => y.UserRoles.Name.ToLower() != "user"))
             .OrderBy(x => x.GroupName).Select(x => new GroupRoleAssignmentDto { GroupId = x.GroupId, Name = x.GroupName, Roles = x.GroupRoleLinks.Select(y => new PermissionDto { Id = y.UserRolesId, Name = y.UserRoles.Name }).ToList() }).ToListAsync(cancellationToken));
     }
@@ -242,6 +255,7 @@ public sealed class SettingsApiController : ControllerBase
     [HttpGet("tags/{type}")]
     public async Task<ActionResult<IReadOnlyList<ParameterDto>>> GetTags(string type, CancellationToken cancellationToken = default)
     {
+        if (!User.HasPermission("Create Parameters")) return Forbid();
         return Ok(await ParameterQuery(type).ToListAsync(cancellationToken));
     }
 
