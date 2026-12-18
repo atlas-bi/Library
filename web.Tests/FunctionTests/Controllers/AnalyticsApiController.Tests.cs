@@ -60,16 +60,17 @@ public class AnalyticsApiControllerTests
             .Options;
         await using var context = new Atlas_WebContext(options);
         var service = new AnalyticsApiService(context, new ConfigurationBuilder().Build());
+        var user = new ClaimsPrincipal(new ClaimsIdentity("Test"));
 
-        var visits = await service.GetVisitsAsync(new AnalyticsQueryRequest(), CancellationToken.None);
-        var browsers = await service.GetBrowsersAsync(new AnalyticsQueryRequest(), CancellationToken.None);
-        var os = await service.GetOsAsync(new AnalyticsQueryRequest(), CancellationToken.None);
-        var resolutions = await service.GetResolutionAsync(new AnalyticsQueryRequest(), CancellationToken.None);
-        var users = await service.GetUsersAsync(new AnalyticsQueryRequest(), CancellationToken.None);
-        var loadTimes = await service.GetLoadTimesAsync(new AnalyticsQueryRequest(), CancellationToken.None);
-        var liveUsers = await service.GetLiveUsersAsync(CancellationToken.None);
-        var traces = await service.GetTracesAsync(new AnalyticsLogQueryRequest(), CancellationToken.None);
-        var errors = await service.GetErrorsAsync(new AnalyticsLogQueryRequest(), CancellationToken.None);
+        var visits = await service.GetVisitsAsync(user, new AnalyticsQueryRequest(), CancellationToken.None);
+        var browsers = await service.GetBrowsersAsync(user, new AnalyticsQueryRequest(), CancellationToken.None);
+        var os = await service.GetOsAsync(user, new AnalyticsQueryRequest(), CancellationToken.None);
+        var resolutions = await service.GetResolutionAsync(user, new AnalyticsQueryRequest(), CancellationToken.None);
+        var users = await service.GetUsersAsync(user, new AnalyticsQueryRequest(), CancellationToken.None);
+        var loadTimes = await service.GetLoadTimesAsync(user, new AnalyticsQueryRequest(), CancellationToken.None);
+        var liveUsers = await service.GetLiveUsersAsync(user, CancellationToken.None);
+        var traces = await service.GetTracesAsync(user, new AnalyticsLogQueryRequest(), CancellationToken.None);
+        var errors = await service.GetErrorsAsync(user, new AnalyticsLogQueryRequest(), CancellationToken.None);
 
         Assert.Empty(visits.AccessHistory);
         Assert.Empty(browsers);
@@ -128,6 +129,7 @@ public class AnalyticsApiControllerTests
             .Options;
         await using var context = new Atlas_WebContext(options);
         var service = new AnalyticsApiService(context, new ConfigurationBuilder().Build());
+        var user = new ClaimsPrincipal(new ClaimsIdentity("Test"));
 
         await service.RecordTracesAsync(
             7,
@@ -144,10 +146,10 @@ public class AnalyticsApiControllerTests
         );
 
         var trace = Assert.Single(context.AnalyticsTraces);
-        await service.ResolveTraceAsync(trace.Id, 1, CancellationToken.None);
+        await service.ResolveTraceAsync(user, trace.Id, 1, CancellationToken.None);
         Assert.Equal(1, (await context.AnalyticsTraces.SingleAsync()).Handled);
 
-        await service.ResolveTraceAsync(trace.Id, 0, CancellationToken.None);
+        await service.ResolveTraceAsync(user, trace.Id, 0, CancellationToken.None);
         Assert.Null((await context.AnalyticsTraces.SingleAsync()).Handled);
     }
 
@@ -173,6 +175,7 @@ public class AnalyticsApiControllerTests
         var service = new AnalyticsApiService(context, new ConfigurationBuilder().Build());
 
         var result = await service.GetErrorsAsync(
+            new ClaimsPrincipal(new ClaimsIdentity("Test")),
             new AnalyticsLogQueryRequest { StartAt = -86400, EndAt = 0, Page = 0 },
             CancellationToken.None
         );

@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Linq.Expressions;
+using System.Security.Claims;
 using Atlas_Web.Contracts.Api.Analytics;
 using Atlas_Web.Helpers;
 using Atlas_Web.Models;
@@ -11,30 +12,39 @@ namespace Atlas_Web.Services;
 public interface IAnalyticsApiService
 {
     Task<AnalyticsVisitsResponseDto> GetVisitsAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<AnalyticsBarItemDto>> GetBrowsersAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<AnalyticsBarItemDto>> GetOsAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<AnalyticsBarItemDto>> GetResolutionAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<AnalyticsBarItemDto>> GetUsersAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<AnalyticsBarItemDto>> GetLoadTimesAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     );
-    Task<AnalyticsLiveUsersResponseDto> GetLiveUsersAsync(CancellationToken cancellationToken);
+    Task<AnalyticsLiveUsersResponseDto> GetLiveUsersAsync(
+        ClaimsPrincipal user,
+        CancellationToken cancellationToken
+    );
     Task RecordBeaconAsync(
         int userId,
         bool isHyperspace,
@@ -42,6 +52,7 @@ public interface IAnalyticsApiService
         CancellationToken cancellationToken
     );
     Task<AnalyticsTraceListResponseDto> GetTracesAsync(
+        ClaimsPrincipal user,
         AnalyticsLogQueryRequest request,
         CancellationToken cancellationToken
     );
@@ -52,12 +63,23 @@ public interface IAnalyticsApiService
         AnalyticsTraceIngestRequest request,
         CancellationToken cancellationToken
     );
-    Task ResolveTraceAsync(int id, int type, CancellationToken cancellationToken);
+    Task ResolveTraceAsync(
+        ClaimsPrincipal user,
+        int id,
+        int type,
+        CancellationToken cancellationToken
+    );
     Task<AnalyticsErrorListResponseDto> GetErrorsAsync(
+        ClaimsPrincipal user,
         AnalyticsLogQueryRequest request,
         CancellationToken cancellationToken
     );
-    Task ResolveErrorAsync(int id, int type, CancellationToken cancellationToken);
+    Task ResolveErrorAsync(
+        ClaimsPrincipal user,
+        int id,
+        int type,
+        CancellationToken cancellationToken
+    );
 }
 
 public sealed class AnalyticsApiService : IAnalyticsApiService
@@ -73,10 +95,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<AnalyticsVisitsResponseDto> GetVisitsAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetAnalyticsQueryAsync(request, cancellationToken);
         var views = await query.CountAsync(cancellationToken);
         if (views == 0)
@@ -101,10 +125,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<IReadOnlyList<AnalyticsBarItemDto>> GetBrowsersAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetAnalyticsQueryAsync(request, cancellationToken);
         var total = await query.CountAsync(cancellationToken);
         if (total == 0) return Array.Empty<AnalyticsBarItemDto>();
@@ -129,10 +155,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<IReadOnlyList<AnalyticsBarItemDto>> GetOsAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetAnalyticsQueryAsync(request, cancellationToken);
         var total = await query.CountAsync(cancellationToken);
         if (total == 0) return Array.Empty<AnalyticsBarItemDto>();
@@ -157,10 +185,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<IReadOnlyList<AnalyticsBarItemDto>> GetResolutionAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetAnalyticsQueryAsync(request, cancellationToken);
         var total = await query.CountAsync(cancellationToken);
         if (total == 0) return Array.Empty<AnalyticsBarItemDto>();
@@ -183,10 +213,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<IReadOnlyList<AnalyticsBarItemDto>> GetUsersAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetAnalyticsQueryAsync(request, cancellationToken);
         var total = await query.CountAsync(cancellationToken);
         if (total == 0) return Array.Empty<AnalyticsBarItemDto>();
@@ -213,10 +245,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<IReadOnlyList<AnalyticsBarItemDto>> GetLoadTimesAsync(
+        ClaimsPrincipal user,
         AnalyticsQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetAnalyticsQueryAsync(request, cancellationToken);
         return await (
             from analytic in query
@@ -238,9 +272,11 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<AnalyticsLiveUsersResponseDto> GetLiveUsersAsync(
+        ClaimsPrincipal principal,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(principal);
         var activeSince = DateTime.Now.AddSeconds(-60);
         var latest =
             from analytic in _context.Analytics
@@ -342,10 +378,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<AnalyticsTraceListResponseDto> GetTracesAsync(
+        ClaimsPrincipal user,
         AnalyticsLogQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetTraceQueryAsync(request, cancellationToken);
         var totalCount = await query.CountAsync(cancellationToken);
         var page = Math.Max(request.Page, 0);
@@ -407,8 +445,14 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
         await _context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task ResolveTraceAsync(int id, int type, CancellationToken cancellationToken)
+    public async Task ResolveTraceAsync(
+        ClaimsPrincipal user,
+        int id,
+        int type,
+        CancellationToken cancellationToken
+    )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var trace = await _context.AnalyticsTraces.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (trace == null) return;
 
@@ -417,10 +461,12 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
     }
 
     public async Task<AnalyticsErrorListResponseDto> GetErrorsAsync(
+        ClaimsPrincipal user,
         AnalyticsLogQueryRequest request,
         CancellationToken cancellationToken
     )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var query = await GetErrorQueryAsync(request, cancellationToken);
         var totalCount = await query.CountAsync(cancellationToken);
         var page = Math.Max(request.Page, 0);
@@ -457,8 +503,14 @@ public sealed class AnalyticsApiService : IAnalyticsApiService
         };
     }
 
-    public async Task ResolveErrorAsync(int id, int type, CancellationToken cancellationToken)
+    public async Task ResolveErrorAsync(
+        ClaimsPrincipal user,
+        int id,
+        int type,
+        CancellationToken cancellationToken
+    )
     {
+        ArgumentNullException.ThrowIfNull(user);
         var error = await _context.AnalyticsErrors.SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
         if (error == null) return;
 

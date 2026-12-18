@@ -12,6 +12,7 @@ namespace Atlas_Web.Controllers.Api;
 [Authorize(AuthenticationSchemes = "Bearer")]
 public sealed class AnalyticsApiController : ControllerBase
 {
+    private const string ViewSiteAnalytics = "View Site Analytics";
     private readonly IAnalyticsApiService _analyticsApiService;
 
     public AnalyticsApiController(IAnalyticsApiService analyticsApiService)
@@ -24,7 +25,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetLiveUsersAsync(cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetLiveUsersAsync(User, cancellationToken));
     }
 
     [HttpPost("beacon")]
@@ -48,7 +50,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetVisitsAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetVisitsAsync(User, request, cancellationToken));
     }
 
     [HttpGet("visits/browsers")]
@@ -57,7 +60,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetBrowsersAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetBrowsersAsync(User, request, cancellationToken));
     }
 
     [HttpGet("visits/os")]
@@ -66,7 +70,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetOsAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetOsAsync(User, request, cancellationToken));
     }
 
     [HttpGet("visits/resolution")]
@@ -75,7 +80,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetResolutionAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetResolutionAsync(User, request, cancellationToken));
     }
 
     [HttpGet("visits/users")]
@@ -84,7 +90,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetUsersAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetUsersAsync(User, request, cancellationToken));
     }
 
     [HttpGet("visits/load-times")]
@@ -93,7 +100,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetLoadTimesAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetLoadTimesAsync(User, request, cancellationToken));
     }
 
     [HttpGet("traces")]
@@ -102,7 +110,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetTracesAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetTracesAsync(User, request, cancellationToken));
     }
 
     [HttpPost("traces")]
@@ -130,7 +139,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        await _analyticsApiService.ResolveTraceAsync(id, type, cancellationToken);
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        await _analyticsApiService.ResolveTraceAsync(User, id, type, cancellationToken);
         return Ok(new { status = "ok" });
     }
 
@@ -140,7 +150,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _analyticsApiService.GetErrorsAsync(request, cancellationToken));
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        return Ok(await _analyticsApiService.GetErrorsAsync(User, request, cancellationToken));
     }
 
     [HttpPost("errors/{id:int}/resolve")]
@@ -150,7 +161,8 @@ public sealed class AnalyticsApiController : ControllerBase
         CancellationToken cancellationToken = default
     )
     {
-        await _analyticsApiService.ResolveErrorAsync(id, type, cancellationToken);
+        if (!User.HasPermission(ViewSiteAnalytics)) return Forbid();
+        await _analyticsApiService.ResolveErrorAsync(User, id, type, cancellationToken);
         return Ok(new { status = "ok" });
     }
 }
