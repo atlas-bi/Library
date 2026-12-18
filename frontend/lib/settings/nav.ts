@@ -117,10 +117,7 @@ export function getSettingsAccess(user: AuthUser | null): SettingsAccess {
         canEditRoles: !!user && hasPermission(user, 'Edit Role Permissions'),
         canEditUsers: !!user && hasPermission(user, 'Edit User Permissions'),
         canEditGroups: !!user && hasPermission(user, 'Edit Group Permissions'),
-        canManageMetaFields:
-            !!user &&
-            (hasPermission(user, 'Create Parameters') ||
-                hasPermission(user, 'Delete Parameters')),
+        canManageMetaFields: !!user && hasPermission(user, 'Create Parameters'),
         canManageSiteSettings:
             !!user && hasPermission(user, 'Manage Global Site Settings'),
     };

@@ -18,6 +18,7 @@ export const PERMISSIONS = [
     'Create Initiative',
     'View Groups',
     'View Other User',
+    'View Site Analytics',
     'Manage Global Site Settings',
     'Create Parameters',
     'Delete Parameters',

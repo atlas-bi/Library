@@ -1,4 +1,6 @@
+using System.Security.Claims;
 using System.Text.RegularExpressions;
+using Atlas_Web.Authorization;
 using Atlas_Web.Contracts.Api.Profile;
 using Atlas_Web.Models;
 using Microsoft.EntityFrameworkCore;
@@ -8,38 +10,46 @@ namespace Atlas_Web.Services;
 public interface IProfileApiService
 {
     Task<ProfileChartResponseDto> GetChartAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<ProfileBarItemDto>> GetUsersAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<ProfileBarItemDto>> GetReportsAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<ProfileBarItemDto>> GetFailsAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<ProfileRunListItemDto>> GetRunListAsync(
+        ClaimsPrincipal user,
         int id,
         string type,
         List<int> reportType,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<ProfileStarUserDto>> GetStarsAsync(
+        ClaimsPrincipal user,
         int id,
         string type,
         CancellationToken cancellationToken
     );
     Task<IReadOnlyList<ProfileSubscriptionDto>> GetSubscriptionsAsync(
+        ClaimsPrincipal user,
         int id,
         string type,
         CancellationToken cancellationToken
     );
     Task<ProfileFiltersResponseDto> GetFiltersAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     );
@@ -111,10 +121,12 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<ProfileChartResponseDto> GetChartAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, request.Id, request.Type);
         var query = ToQueryOptions(request);
         var subqueryResult = await BuildSubqueriesAsync(query, cancellationToken);
         var subquery = subqueryResult.Filtered;
@@ -151,10 +163,12 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<IReadOnlyList<ProfileBarItemDto>> GetUsersAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, request.Id, request.Type);
         var subquery = (await BuildSubqueriesAsync(ToQueryOptions(request), cancellationToken)).Filtered;
 
         var total = await subquery.SumAsync(x => x.Runs, cancellationToken);
@@ -180,10 +194,12 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<IReadOnlyList<ProfileBarItemDto>> GetReportsAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, request.Id, request.Type);
         var subquery = (await BuildSubqueriesAsync(ToQueryOptions(request), cancellationToken)).Filtered;
 
         var total = await subquery.SumAsync(x => x.Runs, cancellationToken);
@@ -213,10 +229,12 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<IReadOnlyList<ProfileBarItemDto>> GetFailsAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, request.Id, request.Type);
         var subquery = (await BuildSubqueriesAsync(ToQueryOptions(request), cancellationToken)).Filtered;
 
         var total = await subquery.SumAsync(x => x.Runs, cancellationToken);
@@ -251,10 +269,12 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<ProfileFiltersResponseDto> GetFiltersAsync(
+        ClaimsPrincipal user,
         ProfileQueryRequestDto request,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, request.Id, request.Type);
         var subquery = (await BuildSubqueriesAsync(ToQueryOptions(request), cancellationToken)).Filtered;
 
         return new ProfileFiltersResponseDto
@@ -352,12 +372,14 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<IReadOnlyList<ProfileRunListItemDto>> GetRunListAsync(
+        ClaimsPrincipal user,
         int id,
         string type,
         List<int> reportType,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, id, type);
         reportType ??= new List<int>();
         var runData = _context.ReportObjectRunDatas.AsQueryable();
 
@@ -425,11 +447,13 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<IReadOnlyList<ProfileStarUserDto>> GetStarsAsync(
+        ClaimsPrincipal user,
         int id,
         string type,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, id, type);
         var starsQuery = await BuildStarsQueryAsync(id, type, cancellationToken);
         return await starsQuery.Select(x => new ProfileStarUserDto
         {
@@ -442,11 +466,13 @@ public sealed class ProfileApiService : IProfileApiService
     }
 
     public async Task<IReadOnlyList<ProfileSubscriptionDto>> GetSubscriptionsAsync(
+        ClaimsPrincipal user,
         int id,
         string type,
         CancellationToken cancellationToken
     )
     {
+        EnsureCanView(user, id, type);
         if (
             !string.Equals(type, ReportType, StringComparison.OrdinalIgnoreCase)
             || !await _context.ReportObjects.AnyAsync(x => x.ReportObjectId == id, cancellationToken)
@@ -627,6 +653,29 @@ public sealed class ProfileApiService : IProfileApiService
                 bool.TrueString,
                 StringComparison.OrdinalIgnoreCase
             );
+    }
+
+    private static void EnsureCanView(ClaimsPrincipal user, int id, string type)
+    {
+        ArgumentNullException.ThrowIfNull(user);
+        if (string.Equals(type, "group", StringComparison.OrdinalIgnoreCase))
+        {
+            if (!user.HasPermission("View Groups"))
+            {
+                throw new UnauthorizedAccessException();
+            }
+
+            return;
+        }
+
+        if (
+            string.Equals(type, "user", StringComparison.OrdinalIgnoreCase)
+            && !user.IsCurrentUser(id)
+            && !user.HasPermission("View Other User")
+        )
+        {
+            throw new UnauthorizedAccessException();
+        }
     }
 
     private static InvalidOperationException InvalidType(string type, int id)

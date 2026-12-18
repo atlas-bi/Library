@@ -4,8 +4,9 @@ import { Suspense } from "react"
 import { HomeFooter } from "@/components/home/home-footer"
 import { HomeNavbarClient } from "@/components/home/home-navbar-client"
 import { HomeSearchClient } from "@/components/home/home-search-client"
-import { getCurrentUser } from "@/lib/auth"
+import { getCurrentUser, hasPermission } from "@/lib/auth"
 import { siteSectionLinks } from "@/lib/site-nav"
+import { getSettingsAccess, hasAnySettingsAccess } from "@/lib/settings/nav"
 
 type LibraryShellProps = {
   displayName: string
@@ -23,11 +24,18 @@ type NavbarProps = Pick<
 >
 
 async function LibraryNavbarWithSession(props: NavbarProps) {
-  const navbarUserId =
-    props.currentUserId ??
-    (props.isSignedIn ? (await getCurrentUser())?.userId ?? null : null)
+  const user = props.isSignedIn ? await getCurrentUser() : null
+  const navbarUserId = props.currentUserId ?? user?.userId ?? null
 
-  return <HomeNavbarClient {...props} currentUserId={navbarUserId} />
+  return (
+    <HomeNavbarClient
+      {...props}
+      currentUserId={navbarUserId}
+      showSiteSettings={hasAnySettingsAccess(getSettingsAccess(user))}
+      showAnalytics={!!user && hasPermission(user, "View Site Analytics")}
+      showTasks={props.isSignedIn}
+    />
+  )
 }
 
 export function LibraryShell({

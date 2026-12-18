@@ -18,50 +18,50 @@ public class ProfileApiController : ControllerBase
     }
 
     [HttpGet("chart")]
-    public async Task<ActionResult<ProfileChartResponseDto>> GetChart(
+    public Task<ActionResult<ProfileChartResponseDto>> GetChart(
         [FromQuery] ProfileQueryRequestDto request,
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _profileApiService.GetChartAsync(request, cancellationToken));
+        return Read(() => _profileApiService.GetChartAsync(User, request, cancellationToken));
     }
 
     [HttpGet("users")]
-    public async Task<ActionResult<IReadOnlyList<ProfileBarItemDto>>> GetUsers(
+    public Task<ActionResult<IReadOnlyList<ProfileBarItemDto>>> GetUsers(
         [FromQuery] ProfileQueryRequestDto request,
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _profileApiService.GetUsersAsync(request, cancellationToken));
+        return Read(() => _profileApiService.GetUsersAsync(User, request, cancellationToken));
     }
 
     [HttpGet("reports")]
-    public async Task<ActionResult<IReadOnlyList<ProfileBarItemDto>>> GetReports(
+    public Task<ActionResult<IReadOnlyList<ProfileBarItemDto>>> GetReports(
         [FromQuery] ProfileQueryRequestDto request,
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _profileApiService.GetReportsAsync(request, cancellationToken));
+        return Read(() => _profileApiService.GetReportsAsync(User, request, cancellationToken));
     }
 
     [HttpGet("fails")]
-    public async Task<ActionResult<IReadOnlyList<ProfileBarItemDto>>> GetFails(
+    public Task<ActionResult<IReadOnlyList<ProfileBarItemDto>>> GetFails(
         [FromQuery] ProfileQueryRequestDto request,
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _profileApiService.GetFailsAsync(request, cancellationToken));
+        return Read(() => _profileApiService.GetFailsAsync(User, request, cancellationToken));
     }
 
     [HttpGet("run-list")]
-    public async Task<ActionResult<IReadOnlyList<ProfileRunListItemDto>>> GetRunList(
+    public Task<ActionResult<IReadOnlyList<ProfileRunListItemDto>>> GetRunList(
         [FromQuery] int id = -1,
         [FromQuery] string type = "user",
         [FromQuery] List<int> reportType = null,
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _profileApiService.GetRunListAsync(id, type, reportType, cancellationToken));
+        return Read(() => _profileApiService.GetRunListAsync(User, id, type, reportType, cancellationToken));
     }
 
     [HttpGet("stars")]
@@ -73,7 +73,11 @@ public class ProfileApiController : ControllerBase
     {
         try
         {
-            return Ok(await _profileApiService.GetStarsAsync(id, type, cancellationToken));
+            return Ok(await _profileApiService.GetStarsAsync(User, id, type, cancellationToken));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Forbid();
         }
         catch (InvalidOperationException ex)
         {
@@ -82,12 +86,12 @@ public class ProfileApiController : ControllerBase
     }
 
     [HttpGet("filters")]
-    public async Task<ActionResult<ProfileFiltersResponseDto>> GetFilters(
+    public Task<ActionResult<ProfileFiltersResponseDto>> GetFilters(
         [FromQuery] ProfileQueryRequestDto request,
         CancellationToken cancellationToken = default
     )
     {
-        return Ok(await _profileApiService.GetFiltersAsync(request, cancellationToken));
+        return Read(() => _profileApiService.GetFiltersAsync(User, request, cancellationToken));
     }
 
     [HttpGet("subscriptions")]
@@ -99,11 +103,27 @@ public class ProfileApiController : ControllerBase
     {
         try
         {
-            return Ok(await _profileApiService.GetSubscriptionsAsync(id, type, cancellationToken));
+            return Ok(await _profileApiService.GetSubscriptionsAsync(User, id, type, cancellationToken));
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Forbid();
         }
         catch (InvalidOperationException ex)
         {
             return BadRequest(new { error = ex.Message });
+        }
+    }
+
+    private async Task<ActionResult<T>> Read<T>(Func<Task<T>> read)
+    {
+        try
+        {
+            return Ok(await read());
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return Forbid();
         }
     }
 }

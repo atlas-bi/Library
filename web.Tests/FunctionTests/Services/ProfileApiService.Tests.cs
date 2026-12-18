@@ -1,4 +1,5 @@
 using System;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Atlas_Web.Contracts.Api.Profile;
 using Atlas_Web.Models;
@@ -92,11 +93,14 @@ public class ProfileApiServiceTests
             StartAt = -86400,
         };
 
-        var chart = await service.GetChartAsync(request, default);
-        var users = await service.GetUsersAsync(request, default);
-        var reports = await service.GetReportsAsync(request, default);
-        var fails = await service.GetFailsAsync(request, default);
-        var filters = await service.GetFiltersAsync(request, default);
+        var caller = new ClaimsPrincipal(
+            new ClaimsIdentity(new[] { new Claim("UserId", user.UserId.ToString()) }, "Test")
+        );
+        var chart = await service.GetChartAsync(caller, request, default);
+        var users = await service.GetUsersAsync(caller, request, default);
+        var reports = await service.GetReportsAsync(caller, request, default);
+        var fails = await service.GetFailsAsync(caller, request, default);
+        var filters = await service.GetFiltersAsync(caller, request, default);
 
         Assert.Equal(3, chart.Runs);
         Assert.Equal(1, chart.Users);
