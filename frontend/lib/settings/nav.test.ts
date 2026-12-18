@@ -39,12 +39,15 @@ describe('settings nav', () => {
         ]);
     });
 
-    it('shows meta fields when the user can create or delete parameters', () => {
+    it('shows meta fields only with Create Parameters', () => {
         const access = getSettingsAccess(user(['Create Parameters']));
 
         expect(getSettingsNavItems(access).map((item) => item.id)).toEqual([
             'meta-fields',
         ]);
+        expect(
+            getSettingsNavItems(getSettingsAccess(user(['Delete Parameters']))),
+        ).toEqual([]);
     });
 
     it('returns no nav items and no default tab when the user lacks settings permissions', () => {

@@ -5,7 +5,8 @@ import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileFullView } from "@/components/profile/profile-full-view"
 import { Button } from "@/components/ui/button"
 import { loadProfileAnalyticsAction } from "@/app/profile/actions"
-import { getCurrentUser, getToken } from "@/lib/auth"
+import { type AuthUser, getCurrentUser, getToken, hasPermission } from "@/lib/auth"
+import { getUserFriendlyErrorMessage } from "@/lib/errors"
 
 type ProfileSearchParams = {
   id?: string
@@ -16,6 +17,15 @@ function getSingleValue(value: string | string[] | undefined): string | undefine
   if (typeof value === "string") return value
   if (Array.isArray(value)) return value[0]
   return undefined
+}
+
+function canViewProfile(user: AuthUser | null, id: number, type: string): boolean {
+  const kind = type.toLowerCase()
+  if (kind === "group") return !!user && hasPermission(user, "View Groups")
+  if (kind === "user") {
+    return !!user && (user.userId === String(id) || hasPermission(user, "View Other User"))
+  }
+  return true
 }
 
 function getShellDisplayName(
@@ -54,18 +64,29 @@ export default async function ProfilePage({
   const resolvedType = typeRaw ?? "report"
   const resolvedId = idRaw !== undefined ? Number(idRaw) : -1
 
-  // Fetch initial data server-side for fast first paint
-  const analyticsResult = await loadProfileAnalyticsAction(resolvedId, resolvedType)
-
-  if (analyticsResult.error === "auth_required") {
-    redirect("/auth/login")
-  }
-
   const shellProps = {
     displayName: getShellDisplayName(currentUser),
     isSignedIn: Boolean(currentUser),
     isAdministrator: currentUser?.roles.includes("Administrator") ?? false,
     adminEnabled: currentUser?.adminEnabled ?? false,
+  }
+
+  if (!canViewProfile(currentUser, resolvedId, resolvedType)) {
+    return (
+      <LibraryShell {...shellProps}>
+        <h1 className="text-2xl font-bold tracking-tight">Access denied</h1>
+        <p className="text-sm text-muted-foreground">
+          {getUserFriendlyErrorMessage("forbidden")}
+        </p>
+      </LibraryShell>
+    )
+  }
+
+  // Fetch initial data server-side for fast first paint
+  const analyticsResult = await loadProfileAnalyticsAction(resolvedId, resolvedType)
+
+  if (analyticsResult.error === "auth_required") {
+    redirect("/auth/login")
   }
 
   if (!analyticsResult.data) {
