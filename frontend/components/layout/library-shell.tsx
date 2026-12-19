@@ -4,7 +4,10 @@ import { Suspense } from "react"
 import { HomeFooter } from "@/components/home/home-footer"
 import { HomeNavbarClient } from "@/components/home/home-navbar-client"
 import { HomeSearchClient } from "@/components/home/home-search-client"
+import { BrandLogo } from "@/components/layout/brand-logo"
+import { SiteMessageBanner } from "@/components/layout/site-message-banner"
 import { getCurrentUser, hasPermission } from "@/lib/auth"
+import { getBranding } from "@/lib/branding/api"
 import { siteSectionLinks } from "@/lib/site-nav"
 import { getSettingsAccess, hasAnySettingsAccess } from "@/lib/settings/nav"
 
@@ -38,7 +41,7 @@ async function LibraryNavbarWithSession(props: NavbarProps) {
   )
 }
 
-export function LibraryShell({
+export async function LibraryShell({
   displayName,
   isSignedIn,
   isAdministrator,
@@ -47,6 +50,7 @@ export function LibraryShell({
   searchPlaceholder = "type to search..",
   children,
 }: LibraryShellProps) {
+  const branding = await getBranding()
   const navbarProps: NavbarProps = {
     displayName,
     isSignedIn,
@@ -56,17 +60,16 @@ export function LibraryShell({
   }
   return (
     <div className="atlas-home-surface flex min-h-screen flex-col overflow-x-clip bg-white font-sans">
+      <Suspense fallback={null}>
+        <SiteMessageBanner messages={branding.messages} bannerText={branding.bannerText} />
+      </Suspense>
       <header className="sticky top-0 z-20 h-16 border-b border-border bg-white/60 backdrop-blur-md">
         <div className="container mx-auto flex h-16 items-center gap-3 px-4">
           <Link href="/" className="group flex shrink-0 items-center">
-            <img src="/logo.svg" alt="Atlas logo" className="h-9 w-9 shrink-0" />
-            <span
-              className="atlas-brand-lockup m-0 scroll-m-20 text-2xl font-medium text-slate-700 transition-colors hover:text-slate-900 max-lg:hidden"
-              aria-hidden="true"
-            >
-              <span className="mx-2 text-slate-500 group-hover:text-sky-700">/</span>
-              library
-            </span>
+            <BrandLogo
+              src={branding.logo}
+              showWordmarkClassName="atlas-brand-lockup m-0 scroll-m-20 text-2xl font-medium text-slate-700 transition-colors hover:text-slate-900 max-lg:hidden"
+            />
           </Link>
 
           <nav
@@ -99,7 +102,7 @@ export function LibraryShell({
 
       <main className="container mx-auto w-full min-w-0 flex-1 py-4">{children}</main>
 
-      <HomeFooter />
+      <HomeFooter logoSrc={branding.logo} />
     </div>
   )
 }
