@@ -10,6 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { normalizeRunListUrl } from "@/lib/profile/run-list-url"
 import type { ProfileRunListItemDto } from "@/lib/profile/types"
 
 type SortKey = "name" | "type" | "runs" | "lastRun"
@@ -118,11 +119,13 @@ export function ProfileRunListTable({ rows }: { rows: ProfileRunListItemDto[] })
         </TableRow>
       </TableHeader>
       <TableBody>
-        {displayRows.map((row) => (
+        {displayRows.map((row) => {
+          const href = normalizeRunListUrl(row.url)
+          return (
           <TableRow key={`${row.name}-${row.url ?? ""}-${row.lastRun ?? ""}`}>
             <TableCell className="font-medium">
-              {row.url ? (
-                <Link href={row.url} className="text-link hover:underline">
+              {href ? (
+                <Link href={href} className="text-link hover:underline">
                   {row.name}
                 </Link>
               ) : (
@@ -133,7 +136,8 @@ export function ProfileRunListTable({ rows }: { rows: ProfileRunListItemDto[] })
             <TableCell>{typeof row.runs === "number" ? row.runs : "—"}</TableCell>
             <TableCell>{row.lastRun?.trim() || "—"}</TableCell>
           </TableRow>
-        ))}
+          )
+        })}
       </TableBody>
     </Table>
   )

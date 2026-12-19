@@ -394,7 +394,9 @@ public sealed class ProfileApiService : IProfileApiService
                 select new ProfileRunListItemDto
                 {
                     Name = grp.Key.FullnameCalc,
-                    Url = IsUserProfileEnabled() ? "\\users?id=" + grp.Key.RunUserId : null,
+                    Url = IsUserProfileEnabled()
+                        ? ProfileRunListUrls.ForUser(grp.Key.RunUserId ?? 0)
+                        : null,
                     Runs = grp.Sum(x => x.d.Runs),
                     LastRun = grp.Max(x => x.b.RunStartTime).ToShortDateString(),
                 }
@@ -437,7 +439,7 @@ public sealed class ProfileApiService : IProfileApiService
                 Type = string.IsNullOrEmpty(grp.Key.ShortName)
                     ? grp.Key.ReportTypeName
                     : grp.Key.ShortName,
-                Url = "\\reports?id=" + grp.Key.ReportObjectId,
+                Url = ProfileRunListUrls.ForReport(grp.Key.ReportObjectId),
                 Runs = grp.Sum(x => x.b.Runs),
                 LastRun = grp.Max(x => x.d.RunStartTime).ToShortDateString(),
             }

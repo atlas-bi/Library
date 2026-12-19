@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { HomeRunListPanel } from "@/lib/home/types"
+import { normalizeRunListUrl } from "@/lib/profile/run-list-url"
 
 export function HomeRunListPanelView({ panel }: { panel: HomeRunListPanel }) {
   if (panel.rows.length === 0) {
@@ -22,11 +23,13 @@ export function HomeRunListPanelView({ panel }: { panel: HomeRunListPanel }) {
           </tr>
         </thead>
         <tbody>
-          {panel.rows.map((row) => (
+          {panel.rows.map((row) => {
+            const href = normalizeRunListUrl(row.href)
+            return (
             <tr key={row.id} className="align-top">
               <td className="px-4 py-3 font-semibold text-foreground">
-                {row.href ? (
-                  <Link href={row.href} className="hover:underline">
+                {href ? (
+                  <Link href={href} className="hover:underline">
                     {row.name}
                   </Link>
                 ) : (
@@ -37,7 +40,8 @@ export function HomeRunListPanelView({ panel }: { panel: HomeRunListPanel }) {
               <td className="px-4 py-3">{typeof row.runs === "number" ? row.runs : "-"}</td>
               <td className="px-4 py-3">{row.lastRun || "-"}</td>
             </tr>
-          ))}
+            )
+          })}
         </tbody>
       </table>
     </div>
