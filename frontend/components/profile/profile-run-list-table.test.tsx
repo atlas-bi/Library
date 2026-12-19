@@ -50,4 +50,24 @@ describe('ProfileRunListTable', () => {
 
         expect(bodyRows()[0]).toContain('Alpha Report');
     });
+
+    it('normalizes backslash run-list urls for report and user links', () => {
+        render(
+            <ProfileRunListTable
+                rows={[
+                    { name: 'Daily Census', url: '\\reports?id=16', runs: 2 },
+                    { name: 'Admin, Local', url: '\\users?id=1', runs: 1 },
+                ]}
+            />,
+        );
+
+        expect(screen.getByRole('link', { name: 'Daily Census' })).toHaveAttribute(
+            'href',
+            '/reports?id=16',
+        );
+        expect(screen.getByRole('link', { name: 'Admin, Local' })).toHaveAttribute(
+            'href',
+            '/users?id=1',
+        );
+    });
 });

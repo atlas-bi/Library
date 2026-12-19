@@ -2,6 +2,7 @@ import { getServerApiBase } from '@/lib/api-base';
 import { getToken } from '@/lib/auth';
 import type { AppErrorCode } from '@/lib/errors';
 import { apiFetchJson } from '@/lib/http';
+import { normalizeRunListUrl } from '@/lib/profile/run-list-url';
 import type {
     ProfileBarItemDto,
     ProfileChartResponseDto,
@@ -81,8 +82,17 @@ export function getProfileFails(filters: ProfileFilters) {
     return fetchProfile<ProfileBarItemDto[]>('fails', filters);
 }
 
-export function getProfileRunList(filters: ProfileFilters) {
-    return fetchProfile<ProfileRunListItemDto[]>('run-list', filters);
+export async function getProfileRunList(filters: ProfileFilters) {
+    const result = await fetchProfile<ProfileRunListItemDto[]>('run-list', filters);
+    if (!result.data) return result;
+
+    return {
+        ...result,
+        data: result.data.map((item) => ({
+            ...item,
+            url: normalizeRunListUrl(item.url) ?? null,
+        })),
+    };
 }
 
 export function getProfileStars(filters: ProfileFilters) {

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { getProfileRunList } from "@/lib/profile/api"
+import { normalizeRunListUrl } from "@/lib/profile/run-list-url"
 import type { ProfileFilters } from "@/lib/profile/types"
 
 export async function GroupRunListPanel({
@@ -42,14 +43,16 @@ export async function GroupRunListPanel({
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {rows.map((row) => {
+            const href = normalizeRunListUrl(row.url)
+            return (
             <tr
               key={`${row.name}-${row.url ?? ""}-${row.lastRun ?? ""}`}
               className="border-b last:border-b-0"
             >
               <td className="px-4 py-3 font-medium">
-                {row.url ? (
-                  <Link href={row.url} className="text-link hover:underline">
+                {href ? (
+                  <Link href={href} className="text-link hover:underline">
                     {row.name}
                   </Link>
                 ) : (
@@ -60,7 +63,8 @@ export async function GroupRunListPanel({
               <td className="px-4 py-3">{typeof row.runs === "number" ? row.runs : "—"}</td>
               <td className="px-4 py-3">{row.lastRun?.trim() || "—"}</td>
             </tr>
-          ))}
+            )
+          })}
         </tbody>
       </table>
     </div>

@@ -10,6 +10,7 @@ import type {
     HomeSubscriptionsPanel,
     HomeTabId,
 } from '@/lib/home/types';
+import { normalizeRunListUrl } from '@/lib/profile/run-list-url';
 
 function isPanel<T extends { kind: string; rows: unknown[] }>(
     payload: unknown,
@@ -103,7 +104,7 @@ function normalizeRunListPanel(
             id: `${item.name}-${index}`,
             name: item.name,
             type: item.type || undefined,
-            href: item.url || undefined,
+            href: normalizeRunListUrl(item.url),
             runs: item.runs,
             lastRun: item.lastRun || undefined,
         })),

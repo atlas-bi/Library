@@ -17,6 +17,7 @@ import {
     type UserStarsPayload,
 } from '@/lib/home/stars-mapper';
 import { getProfileRunList } from '@/lib/profile/api';
+import { normalizeRunListUrl } from '@/lib/profile/run-list-url';
 import { getUserStars } from '@/lib/users/api';
 import type { UserSharedObjects } from '@/lib/users/types';
 
@@ -189,7 +190,7 @@ export async function getHomeRunListPanel(
                 id: `${item.name}-${index}`,
                 name: item.name,
                 type: item.type || undefined,
-                href: item.url || undefined,
+                href: normalizeRunListUrl(item.url),
                 runs: item.runs,
                 lastRun: item.lastRun || undefined,
             })),
