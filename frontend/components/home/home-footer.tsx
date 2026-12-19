@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getSiteInfo } from "@/lib/site-info"
 
 const footerSections = [
   {
@@ -11,8 +12,9 @@ const footerSections = [
   },
 ]
 
-export function HomeFooter() {
+export async function HomeFooter() {
   const year = new Date().getFullYear()
+  const siteInfo = await getSiteInfo()
 
   return (
     <footer className="atlas-home-footer mt-10 border-t border-border">
@@ -25,11 +27,12 @@ export function HomeFooter() {
               library
             </span>
           </Link>
-          <p className="atlas-home-footer-subtitle mt-4 mb-2">
-            Atlas was created by the Riverside Healthcare Analytics team.
-          </p>
+          {siteInfo.footerSubtitle ? (
+            <p className="atlas-home-footer-subtitle mt-4 mb-2">{siteInfo.footerSubtitle}</p>
+          ) : null}
           <p className="atlas-home-footer-copyright mt-4">
-            &copy; {year} Example Healthcare | Release 3.15.2-alpha.1
+            &copy; {year} {siteInfo.orgName}
+            {siteInfo.version ? ` | Release ${siteInfo.version}` : null}
           </p>
         </div>
 

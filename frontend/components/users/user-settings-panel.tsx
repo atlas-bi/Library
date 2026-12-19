@@ -38,7 +38,7 @@ export function UserSettingsPanel({ initialShareNotificationEnabled }: UserSetti
 
   return (
     <section className="space-y-4">
-      <h2 className="text-xl font-bold font-serif text-[#2c3e50]">Email</h2>
+      <h2 className="text-xl font-bold font-serif text-foreground">Email</h2>
 
       {error && (
         <div className="bg-red-50 text-red-600 border border-red-200 p-3 rounded-md text-sm">

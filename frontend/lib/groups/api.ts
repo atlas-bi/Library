@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { getServerApiBase } from '@/lib/api-base';
 import { getToken } from '@/lib/auth';
 import type { AppErrorCode } from '@/lib/errors';
@@ -76,9 +77,9 @@ export async function searchGroups(q: string): Promise<GroupSearchResult[]> {
     return result.data ?? [];
 }
 
-export function getGroupById(id: number): Promise<GroupDetailResult> {
+export const getGroupById = cache((id: number): Promise<GroupDetailResult> => {
     return authorizedGet<GroupDetail>(`/api/groups/${id}`);
-}
+});
 
 export function getGroupUsers(id: number): Promise<GroupUsersResult> {
     return authorizedGet<GroupUser[]>(`/api/groups/${id}/users`);

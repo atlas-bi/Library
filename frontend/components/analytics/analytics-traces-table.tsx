@@ -43,9 +43,9 @@ export function AnalyticsTracesTable({
         </p>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <strong className="text-base text-[#363636]">
+        <strong className="text-base text-foreground">
           Browser Errors -{" "}
-          <span className={traces.unresolvedCount > 0 ? "text-[#f14668]" : ""}>
+          <span className={traces.unresolvedCount > 0 ? "text-destructive" : ""}>
             {traces.unresolvedCount} unresolved
           </span>{" "}
           of {traces.totalCount} Messages

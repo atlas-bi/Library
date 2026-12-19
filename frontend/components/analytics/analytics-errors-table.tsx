@@ -42,9 +42,9 @@ export function AnalyticsErrorsTable({
         </p>
       ) : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <strong className="text-base text-[#363636]">
+        <strong className="text-base text-foreground">
           Server Errors -{" "}
-          <span className={errors.unresolvedCount > 0 ? "text-[#f14668]" : ""}>
+          <span className={errors.unresolvedCount > 0 ? "text-destructive" : ""}>
             {errors.unresolvedCount} unresolved
           </span>{" "}
           of {errors.totalCount} Messages

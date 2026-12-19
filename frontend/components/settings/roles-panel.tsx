@@ -95,7 +95,7 @@ export function RolesPanel({ initialRoles, permissions }: Props) {
 
   return (
     <div className="space-y-6">
-      <h2 className="text-[28px] font-bold font-serif text-[#2c3e50]">Role Configuration</h2>
+      <h2 className="text-[28px] font-bold font-serif text-foreground">Role Configuration</h2>
 
       {error && (
         <div className="bg-red-50 text-red-600 border border-red-200 p-4 rounded-md">{error}</div>

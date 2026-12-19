@@ -51,8 +51,8 @@ function ToolbarBtn({
       title={title}
       aria-label={title}
       onClick={onClick}
-      className={`flex h-7 w-7 items-center justify-center rounded-[4px] hover:bg-[#dbdbdb] hover:text-[#363636] ${
-        active ? "bg-[#dbdbdb] text-[#363636]" : ""
+      className={`flex h-7 w-7 items-center justify-center rounded-[4px] hover:bg-muted hover:text-foreground ${
+        active ? "bg-muted text-foreground" : ""
       }`}
     >
       {children}
@@ -212,14 +212,14 @@ export function InitiativeForm({
 
   return (
     <div className="mx-auto max-w-7xl py-8">
-      <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
+      <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-foreground">
         {mode === "create" ? "New Initiative" : "Edit Initiative"}
       </h1>
 
       <div className="mb-8 flex items-center justify-between">
         <Link
           href={cancelHref}
-          className="inline-flex flex-col items-center justify-center rounded-[4px] border border-[#dbdbdb] bg-white px-5 py-2 text-center text-[#363636] hover:border-[#b5b5b5]"
+          className="inline-flex flex-col items-center justify-center rounded-[4px] border border-border bg-white px-5 py-2 text-center text-foreground hover:border-muted-foreground"
         >
           <div className="flex items-center gap-2">
             <ArrowLeft className="h-5 w-5" />
@@ -234,7 +234,7 @@ export function InitiativeForm({
           type="button"
           onClick={submit}
           disabled={isPending}
-          className="inline-flex flex-col items-center justify-center rounded-[4px] border border-[#dbdbdb] bg-white px-5 py-2 text-center text-[#363636] hover:border-[#b5b5b5]"
+          className="inline-flex flex-col items-center justify-center rounded-[4px] border border-border bg-white px-5 py-2 text-center text-foreground hover:border-muted-foreground"
         >
           <div className="flex items-center gap-2">
             <span className="text-[1rem] text-right">
@@ -252,7 +252,7 @@ export function InitiativeForm({
       )}
 
       <div className="mb-4">
-        <label htmlFor={nameId} className="mb-2 block text-[1rem] font-bold text-[#363636]">
+        <label htmlFor={nameId} className="mb-2 block text-[1rem] font-bold text-foreground">
           Name
         </label>
         <div className="control">
@@ -262,7 +262,7 @@ export function InitiativeForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             disabled={isPending}
-            className="w-full rounded-[4px] border border-[#dbdbdb] px-3 py-2 text-[1rem] text-[#363636] shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-[#3273dc] focus:outline-none"
+            className="w-full rounded-[4px] border border-border px-3 py-2 text-[1rem] text-foreground shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-link focus:outline-none"
             placeholder="e.g Data Sorting"
           />
         </div>
@@ -271,12 +271,12 @@ export function InitiativeForm({
       <div className="mb-4">
         <label
           htmlFor={descriptionId}
-          className="mb-2 block text-[1rem] font-bold text-[#363636]"
+          className="mb-2 block text-[1rem] font-bold text-foreground"
         >
           Description
         </label>
-        <div className="overflow-hidden rounded-[4px] border border-[#dbdbdb] bg-white shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus-within:border-[#3273dc]">
-          <div className="flex items-center gap-1 border-b border-[#dbdbdb] bg-[#fafafa] p-1 text-[#7a7a7a]">
+        <div className="overflow-hidden rounded-[4px] border border-border bg-white shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus-within:border-link">
+          <div className="flex items-center gap-1 border-b border-border bg-muted p-1 text-muted-foreground">
             <ToolbarBtn title="Bold" onClick={() => wrapSelection("**")}>
               <Bold className="h-[14px] w-[14px]" />
             </ToolbarBtn>
@@ -308,8 +308,8 @@ export function InitiativeForm({
             </ToolbarBtn>
           </div>
           {preview ? (
-            <div className="min-h-[120px] whitespace-pre-wrap p-3 text-[1rem] text-[#363636]">
-              {description || <span className="text-[#7a7a7a]">Nothing to preview.</span>}
+            <div className="min-h-[120px] whitespace-pre-wrap p-3 text-[1rem] text-foreground">
+              {description || <span className="text-muted-foreground">Nothing to preview.</span>}
             </div>
           ) : (
             <textarea
@@ -318,7 +318,7 @@ export function InitiativeForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               disabled={isPending}
-              className="min-h-[120px] w-full resize-none border-0 p-3 text-[1rem] text-[#363636] focus:outline-none"
+              className="min-h-[120px] w-full resize-none border-0 p-3 text-[1rem] text-foreground focus:outline-none"
             />
           )}
         </div>
@@ -351,7 +351,7 @@ export function InitiativeForm({
       </div>
 
       <div className="mb-4">
-        <label htmlFor={financialId} className="mb-2 block text-[1rem] font-bold text-[#363636]">
+        <label htmlFor={financialId} className="mb-2 block text-[1rem] font-bold text-foreground">
           Financial Impact
         </label>
         <div className="flex">
@@ -362,7 +362,7 @@ export function InitiativeForm({
               setFinancialImpactId(e.target.value ? Number(e.target.value) : "")
             }
             disabled={isPending}
-            className="w-full rounded-l-[4px] border border-[#dbdbdb] bg-white px-3 py-2 text-[1rem] text-[#363636] shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-[#3273dc] focus:outline-none focus:relative focus:z-10"
+            className="w-full rounded-l-[4px] border border-border bg-white px-3 py-2 text-[1rem] text-foreground shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-link focus:outline-none focus:relative focus:z-10"
           >
             <option value="">click to select..</option>
             {financialImpacts.map((item) => (
@@ -375,7 +375,7 @@ export function InitiativeForm({
             type="button"
             onClick={() => setFinancialImpactId("")}
             aria-label="Clear financial impact"
-            className="flex items-center justify-center rounded-r-[4px] border border-l-0 border-[#dbdbdb] bg-white px-4 text-[#363636] hover:bg-[#f5f5f5]"
+            className="flex items-center justify-center rounded-r-[4px] border border-l-0 border-border bg-white px-4 text-foreground hover:bg-muted"
           >
             <X className="h-4 w-4" />
           </button>
@@ -383,7 +383,7 @@ export function InitiativeForm({
       </div>
 
       <div className="mb-4">
-        <label htmlFor={strategicId} className="mb-2 block text-[1rem] font-bold text-[#363636]">
+        <label htmlFor={strategicId} className="mb-2 block text-[1rem] font-bold text-foreground">
           Strategic Importance
         </label>
         <div className="flex">
@@ -394,7 +394,7 @@ export function InitiativeForm({
               setStrategicImportanceId(e.target.value ? Number(e.target.value) : "")
             }
             disabled={isPending}
-            className="w-full rounded-l-[4px] border border-[#dbdbdb] bg-white px-3 py-2 text-[1rem] text-[#363636] shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-[#3273dc] focus:outline-none focus:relative focus:z-10"
+            className="w-full rounded-l-[4px] border border-border bg-white px-3 py-2 text-[1rem] text-foreground shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-link focus:outline-none focus:relative focus:z-10"
           >
             <option value="">click to select..</option>
             {strategicImportances.map((item) => (
@@ -407,7 +407,7 @@ export function InitiativeForm({
             type="button"
             onClick={() => setStrategicImportanceId("")}
             aria-label="Clear strategic importance"
-            className="flex items-center justify-center rounded-r-[4px] border border-l-0 border-[#dbdbdb] bg-white px-4 text-[#363636] hover:bg-[#f5f5f5]"
+            className="flex items-center justify-center rounded-r-[4px] border border-l-0 border-border bg-white px-4 text-foreground hover:bg-muted"
           >
             <X className="h-4 w-4" />
           </button>
@@ -421,9 +421,9 @@ export function InitiativeForm({
           checked={hidden}
           onChange={(e) => setHidden(e.target.checked)}
           disabled={isPending}
-          className="h-4 w-4 rounded border-[#dbdbdb] text-[#3273dc] focus:ring-[#3273dc]"
+          className="h-4 w-4 rounded border-border text-link focus:ring-link"
         />
-        <label htmlFor={hiddenId} className="text-[1rem] font-bold text-[#363636]">
+        <label htmlFor={hiddenId} className="text-[1rem] font-bold text-foreground">
           Hide Initiative?
         </label>
       </div>
@@ -431,7 +431,7 @@ export function InitiativeForm({
       <div className="mb-4">
         <p
           id={collectionsLabelId}
-          className="mb-2 block text-[1rem] font-bold text-[#363636]"
+          className="mb-2 block text-[1rem] font-bold text-foreground"
         >
           Linked Collections
         </p>

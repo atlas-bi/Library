@@ -38,7 +38,7 @@ function getShellDisplayName(
 }
 
 export const metadata = {
-  title: "Report Activity | Atlas",
+  title: "Report Activity",
   description: "View profile report activity, run history, stars, and subscriptions.",
 }
 

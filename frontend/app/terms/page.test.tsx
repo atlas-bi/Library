@@ -108,4 +108,18 @@ describe("TermsPage", () => {
     expect(screen.getByText("How long patients stay.")).toBeInTheDocument()
     expect(getTermsListMock).not.toHaveBeenCalled()
   })
+
+  it("shows safe copy when the terms list cannot be loaded", async () => {
+    getTermsListMock.mockResolvedValue({
+      data: null,
+      error: "server_error",
+      status: 500,
+    })
+
+    render(await TermsPage({ searchParams: Promise.resolve({}) }))
+
+    expect(screen.getByText("Unable to load terms")).toBeInTheDocument()
+    expect(screen.queryByText(/backend logs/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/API_URL is not configured/)).not.toBeInTheDocument()
+  })
 })

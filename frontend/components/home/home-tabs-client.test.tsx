@@ -123,6 +123,7 @@ describe("HomeTabsClient", () => {
     })
 
     render(<HomeTabsClient />)
+    expect(screen.getByRole("tablist")).toBeInTheDocument()
     await userEvent.click(screen.getByRole("tab", { name: "Subscriptions" }))
     await screen.findByText("Daily Census")
     await userEvent.click(screen.getByRole("tab", { name: "Report Runs" }))

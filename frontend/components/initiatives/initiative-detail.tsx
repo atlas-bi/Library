@@ -44,22 +44,22 @@ export function InitiativeDetail({
       />
 
       <div className="min-w-0 max-w-5xl">
-        <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
+        <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-foreground">
           {name}
         </h1>
 
         <nav className="mb-8 text-[1rem] text-gray-500">
           <ul className="flex items-center gap-2">
             <li>
-              <a href="#details" className="text-[#3273dc] hover:underline">
+              <a href="#details" className="text-link hover:underline">
                 Details
               </a>
             </li>
             {collections && collections.length > 0 && (
               <>
-                <li className="mx-2 text-[#b5b5b5]">/</li>
+                <li className="mx-2 text-muted-foreground">/</li>
                 <li>
-                  <a href="#collections" className="text-[#3273dc] hover:underline">
+                  <a href="#collections" className="text-link hover:underline">
                     Linked Collections
                   </a>
                 </li>
@@ -70,30 +70,30 @@ export function InitiativeDetail({
 
         {description && (
           <div className="mb-8">
-            <h2 className="mb-4 font-serif text-[2.5rem] font-semibold text-[#363636]">
+            <h2 className="mb-4 font-serif text-[2.5rem] font-semibold text-foreground">
               Description
             </h2>
-            <div className="text-[1rem] leading-relaxed text-[#4a4a4a] whitespace-pre-wrap">
+            <div className="text-[1rem] leading-relaxed text-foreground whitespace-pre-wrap">
               {description}
             </div>
           </div>
         )}
 
         <div className="mb-8">
-          <h2 id="details" className="mb-4 font-serif text-[2.5rem] font-semibold text-[#363636]">
+          <h2 id="details" className="mb-4 font-serif text-[2.5rem] font-semibold text-foreground">
             Details
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-[1rem] text-[#363636]">
-              <tbody className="divide-y divide-[#dbdbdb]">
+            <table className="w-full text-left text-[1rem] text-foreground">
+              <tbody className="divide-y divide-border">
                 {operationOwner && (
-                  <tr className="hover:bg-[#fafafa]">
+                  <tr className="hover:bg-muted">
                     <td className="py-2 pr-8 font-medium">Operational Owner</td>
                     <td className="py-2">
                       {canViewProfiles ? (
                         <a
                           href={`/users?id=${operationOwner.id}`}
-                          className="text-[#3273dc] hover:underline"
+                          className="text-link hover:underline"
                         >
                           {operationOwner.fullName || operationOwner.username}
                         </a>
@@ -104,13 +104,13 @@ export function InitiativeDetail({
                   </tr>
                 )}
                 {executiveOwner && (
-                  <tr className="hover:bg-[#fafafa]">
+                  <tr className="hover:bg-muted">
                     <td className="py-2 pr-8 font-medium">Executive Owner</td>
                     <td className="py-2">
                       {canViewProfiles ? (
                         <a
                           href={`/users?id=${executiveOwner.id}`}
-                          className="text-[#3273dc] hover:underline"
+                          className="text-link hover:underline"
                         >
                           {executiveOwner.fullName || executiveOwner.username}
                         </a>
@@ -121,25 +121,25 @@ export function InitiativeDetail({
                   </tr>
                 )}
                 {financialImpact && (
-                  <tr className="hover:bg-[#fafafa]">
+                  <tr className="hover:bg-muted">
                     <td className="py-2 pr-8 font-medium">Financial Impact</td>
                     <td className="py-2">{financialImpact.name}</td>
                   </tr>
                 )}
                 {strategicImportance && (
-                  <tr className="hover:bg-[#fafafa]">
+                  <tr className="hover:bg-muted">
                     <td className="py-2 pr-8 font-medium">Strategic Importance</td>
                     <td className="py-2">{strategicImportance.name}</td>
                   </tr>
                 )}
                 {lastUpdatedBy && (
-                  <tr className="hover:bg-[#fafafa]">
+                  <tr className="hover:bg-muted">
                     <td className="py-2 pr-8 font-medium">Last Updated By</td>
                     <td className="py-2">
                       {canViewProfiles ? (
                         <a
                           href={`/users?id=${lastUpdatedBy.id}`}
-                          className="text-[#3273dc] hover:underline"
+                          className="text-link hover:underline"
                         >
                           {lastUpdatedBy.fullName || lastUpdatedBy.username}
                         </a>
@@ -150,7 +150,7 @@ export function InitiativeDetail({
                   </tr>
                 )}
                 {lastModifiedDisplay && (
-                  <tr className="hover:bg-[#fafafa]">
+                  <tr className="hover:bg-muted">
                     <td className="py-2 pr-8 font-medium">Last Updated</td>
                     <td className="py-2">{lastModifiedDisplay}</td>
                   </tr>
@@ -164,7 +164,7 @@ export function InitiativeDetail({
           <div>
             <h2
               id="collections"
-              className="mb-4 font-serif text-[2.5rem] font-semibold text-[#363636]"
+              className="mb-4 font-serif text-[2.5rem] font-semibold text-foreground"
             >
               Linked Collections
             </h2>

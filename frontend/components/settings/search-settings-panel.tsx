@@ -83,14 +83,14 @@ export function SearchSettingsPanel({ initialData }: Props) {
 
   return (
     <div className="space-y-10">
-      <h2 className="text-[28px] font-bold font-serif text-[#2c3e50]">Search Settings</h2>
+      <h2 className="text-[28px] font-bold font-serif text-foreground">Search Settings</h2>
 
       {error && (
         <div className="bg-red-50 text-red-600 border border-red-200 p-4 rounded-md">{error}</div>
       )}
 
       <div className="space-y-4">
-        <h3 className="text-xl font-bold font-serif text-[#2c3e50]">Visible Objects</h3>
+        <h3 className="text-xl font-bold font-serif text-foreground">Visible Objects</h3>
         <div className="w-full">
           <table className="w-full text-[13px] text-left">
             <thead>
@@ -122,7 +122,7 @@ export function SearchSettingsPanel({ initialData }: Props) {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-xl font-bold font-serif text-[#2c3e50]">Visible Report Types</h3>
+        <h3 className="text-xl font-bold font-serif text-foreground">Visible Report Types</h3>
         <div className="w-full">
           <table className="w-full text-[13px] text-left">
             <thead>

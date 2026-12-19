@@ -5,7 +5,7 @@ import type { AnalyticsBarItemDto } from "@/lib/analytics/types"
 export function AnalyticsBarDataTable({ items }: { items: AnalyticsBarItemDto[] }) {
   if (items.length === 0) {
     return (
-      <p className="py-2 text-sm text-[#7a7a7a]">No data for this range.</p>
+      <p className="py-2 text-sm text-muted-foreground">No data for this range.</p>
     )
   }
 
@@ -17,16 +17,16 @@ export function AnalyticsBarDataTable({ items }: { items: AnalyticsBarItemDto[] 
     <table className="analytics-bar-table w-full border-collapse text-sm">
       <thead>
         <tr>
-          <th className="pb-2 text-left font-bold text-[#363636]">{columnTitle}</th>
-          <th className="pb-2 text-right font-bold text-[#363636]">{valueTitle}</th>
+          <th className="pb-2 text-left font-bold text-foreground">{columnTitle}</th>
+          <th className="pb-2 text-right font-bold text-foreground">{valueTitle}</th>
         </tr>
       </thead>
       <tbody>
         {items.map((item) => (
           <tr key={`${item.key}-${item.href ?? ""}`} className="group">
-            <td className="py-2 pr-2 align-middle text-[#363636]">
+            <td className="py-2 pr-2 align-middle text-foreground">
               {item.href ? (
-                <Link href={item.href} className="text-[#3273dc] hover:underline">
+                <Link href={item.href} className="text-link hover:underline">
                   {item.key}
                 </Link>
               ) : (
@@ -43,7 +43,7 @@ export function AnalyticsBarDataTable({ items }: { items: AnalyticsBarItemDto[] 
                     className="analytics-bar-percent-fill absolute inset-y-0 left-0"
                     style={{ width: `${Math.min(100, Math.round(item.percent * 100))}%` }}
                   />
-                  <span className="relative text-xs font-bold text-[#b5b5b5]">
+                  <span className="relative text-xs font-bold text-muted-foreground">
                     {formatAnalyticsPercent(item.percent)}
                   </span>
                 </span>

@@ -11,9 +11,9 @@ export function AnalyticsActiveUsersTable({
 
   return (
     <section className="mb-6" id="active-users">
-      <h3 className="mb-3 text-xl font-bold text-[#363636]">Active Now! - {activeCount} users</h3>
+      <h3 className="mb-3 text-xl font-bold text-foreground">Active Now! - {activeCount} users</h3>
       {rows.length === 0 ? (
-        <p className="text-sm text-[#7a7a7a]">No active sessions in the last minute.</p>
+        <p className="text-sm text-muted-foreground">No active sessions in the last minute.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[960px] border-collapse text-sm">
@@ -42,9 +42,9 @@ export function AnalyticsActiveUsersTable({
                   </td>
                   <td className="p-2 whitespace-nowrap">{row.sessionTime}</td>
                   <td className="p-2 whitespace-nowrap">{row.pageTime}</td>
-                  <td className="max-w-[12rem] truncate p-2 text-[#7a7a7a]">—</td>
+                  <td className="max-w-[12rem] truncate p-2 text-muted-foreground">—</td>
                   <td className="max-w-xs truncate p-2">
-                    <Link href={row.href} className="text-[#3273dc] hover:underline">
+                    <Link href={row.href} className="text-link hover:underline">
                       {row.href}
                     </Link>
                   </td>

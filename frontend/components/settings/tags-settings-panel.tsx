@@ -167,7 +167,7 @@ export function TagsSettingsPanel({
 }: Props) {
   return (
     <div className="space-y-6">
-      <h3 className="text-[28px] font-bold font-serif text-[#2c3e50] mb-8">Meta Fields</h3>
+      <h3 className="text-[28px] font-bold font-serif text-foreground mb-8">Meta Fields</h3>
       <TagSection
         title="Organizational Value"
         tagType="organizational-values"

@@ -220,14 +220,6 @@ export default async function CollectionsPage({
 
   if (!list) {
     const message = getUserFriendlyErrorMessage(listResult.error ?? "unknown")
-    const statusHint =
-      listResult.status != null ? `The API responded with HTTP ${listResult.status}.` : null
-    const backendHint =
-      listResult.error === "server_error"
-        ? "The Collections API on the C# backend returned an error. Confirm the API is running on the feat/collections-api branch (or newer) and check backend logs for GET /api/collections."
-        : listResult.error === "service_unavailable"
-          ? "API_URL is not configured. Set API_URL in .env.local to your Library backend (e.g. http://localhost:5000)."
-          : null
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
         <Card>
@@ -236,8 +228,6 @@ export default async function CollectionsPage({
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">{message}</p>
-            {statusHint ? <p className="text-sm text-muted-foreground">{statusHint}</p> : null}
-            {backendHint ? <p className="text-sm text-muted-foreground">{backendHint}</p> : null}
             <Button asChild variant="outline">
               <Link href="/">Back to home</Link>
             </Button>
