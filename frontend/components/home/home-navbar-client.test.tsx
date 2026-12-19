@@ -43,13 +43,15 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Report Activity" }).getAttribute("href")).toBe(
       "/profile",
     )
-    expect(screen.getByRole("link", { name: "Sign out" }).getAttribute("href")).toBe(
-      "/auth/logout",
-    )
-    expect(screen.getByRole("button", { name: "Admin" })).toBeTruthy()
+    const signOut = screen.getByRole("button", { name: "Sign out" })
+    expect(signOut.closest("form")?.getAttribute("action")).toBe("/auth/logout")
+    expect(signOut.closest("form")?.getAttribute("method")).toBe("post")
+    expect(
+      screen.getByRole("button", { name: "Admin" }).closest("form")?.getAttribute("action"),
+    ).toBe("/auth/admin-mode")
 
     fireEvent.click(userButton)
-    expect(screen.queryByRole("link", { name: "Sign out" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull()
   })
 
   it("shows site settings and analytics only when those flags are set", () => {
@@ -95,8 +97,15 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
     expect(screen.getByRole("link", { name: "Terms" }).getAttribute("href")).toBe("/terms")
     expect(screen.getByRole("link", { name: "Reports" }).getAttribute("href")).toBe("/reports")
-    expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe(
-      "/users",
-    )
+    expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe("/users")
+    expect(
+      screen.getByRole("button", { name: "Sign out" }).closest("form")?.getAttribute("method"),
+    ).toBe("post")
+    expect(
+      screen
+        .getByRole("button", { name: "Admin mode: Off" })
+        .closest("form")
+        ?.getAttribute("action"),
+    ).toBe("/auth/admin-mode")
   })
 })

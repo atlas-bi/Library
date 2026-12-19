@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { GET as callbackGet } from './callback/route';
-import { GET as logoutGet } from './logout/route';
+import { POST as logoutPost } from './logout/route';
 
 describe('auth public redirect origin', () => {
     const originalEnv = process.env.AUTH_RETURN_URL_ORIGIN;
@@ -86,26 +86,30 @@ describe('auth public redirect origin', () => {
         );
     });
 
-    test('logout redirects to configured public origin', () => {
-        process.env.DEMO = 'true';
+    test('logout redirects through the backend using the configured public origin', () => {
+        process.env.NEXT_PUBLIC_API_URL = 'http://localhost:5000';
         process.env.AUTH_RETURN_URL_ORIGIN = 'https://library.atlas.bi';
 
-        const response = logoutGet(
-            new NextRequest('https://0.0.0.0:3000/auth/logout'),
+        const response = logoutPost(
+            new NextRequest('https://0.0.0.0:3000/auth/logout', {
+                method: 'POST',
+            }),
         );
 
         expect(response.headers.get('location')).toBe(
-            'https://library.atlas.bi/',
+            'http://localhost:5000/api/auth/logout?returnUrl=https%3A%2F%2Flibrary.atlas.bi%2F',
         );
+        expect(response.cookies.get('atlas_token')?.secure).toBe(true);
     });
 
-    test('logout ends the SAML session when demo mode is off', () => {
-        process.env.DEMO = 'false';
+    test('logout always ends the backend session', () => {
         process.env.NEXT_PUBLIC_API_URL = 'http://localhost:5000';
         process.env.AUTH_RETURN_URL_ORIGIN = 'http://localhost:3001';
 
-        const response = logoutGet(
-            new NextRequest('http://localhost:3001/auth/logout'),
+        const response = logoutPost(
+            new NextRequest('http://localhost:3001/auth/logout', {
+                method: 'POST',
+            }),
         );
 
         expect(response.headers.get('location')).toBe(

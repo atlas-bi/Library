@@ -4,11 +4,7 @@ import { ChevronDown, Menu, UserRound } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { siteSectionLinks, siteToolLinks } from "@/lib/site-nav"
-import {
-  userProfileHref,
-  userSettingsHref,
-  userStarsHref,
-} from "@/lib/user-menu-links"
+import { userProfileHref, userSettingsHref, userStarsHref } from "@/lib/user-menu-links"
 
 type HomeNavbarClientProps = {
   displayName: string
@@ -59,6 +55,43 @@ function DropdownLink({ href, children }: { href: string; children: React.ReactN
     <Link href={href} className="atlas-home-dropdown-item block px-4 py-2 text-sm">
       {children}
     </Link>
+  )
+}
+
+function currentReturnPath(): string {
+  if (typeof window === "undefined") return "/"
+  return `${window.location.pathname}${window.location.search}${window.location.hash}`
+}
+
+function AuthPostForm({ action, children }: { action: string; children: React.ReactNode }) {
+  return (
+    <form
+      method="post"
+      action={action}
+      onSubmit={(event) => {
+        const input = event.currentTarget.elements.namedItem("returnTo")
+        if (input instanceof HTMLInputElement) {
+          input.value = currentReturnPath()
+        }
+      }}
+    >
+      <input type="hidden" name="returnTo" defaultValue="/" />
+      {children}
+    </form>
+  )
+}
+
+function DropdownSubmit({
+  children,
+  className = "atlas-home-dropdown-item block w-full px-4 py-2 text-left text-sm",
+}: {
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <button type="submit" className={className}>
+      {children}
+    </button>
   )
 }
 
@@ -158,20 +191,8 @@ export function HomeNavbarClient({
     }, 120)
   }
 
-  const handleAdminToggle = () => {
-    const currentPath =
-      typeof window === "undefined"
-        ? "/"
-        : `${window.location.pathname}${window.location.search}${window.location.hash}`
-
-    window.location.assign(`/auth/admin-mode?returnTo=${encodeURIComponent(currentPath)}`)
-  }
-
   return (
-    <div
-      ref={containerRef}
-      className="flex shrink-0 items-center gap-1 text-sm text-foreground"
-    >
+    <div ref={containerRef} className="flex shrink-0 items-center gap-1 text-sm text-foreground">
       <div className="relative lg:hidden">
         <button
           type="button"
@@ -193,18 +214,16 @@ export function HomeNavbarClient({
             {isAdministrator ? (
               <>
                 <hr className="atlas-home-dropdown-divider my-1" />
-                <button
-                  type="button"
-                  onClick={handleAdminToggle}
-                  className="atlas-home-dropdown-item block w-full px-4 py-2 text-left text-sm"
-                >
-                  Admin mode: {adminEnabled ? "On" : "Off"}
-                </button>
+                <AuthPostForm action="/auth/admin-mode">
+                  <DropdownSubmit>Admin mode: {adminEnabled ? "On" : "Off"}</DropdownSubmit>
+                </AuthPostForm>
               </>
             ) : null}
             <hr className="atlas-home-dropdown-divider my-1" />
             {isSignedIn ? (
-              <DropdownLink href="/auth/logout">Sign out</DropdownLink>
+              <AuthPostForm action="/auth/logout">
+                <DropdownSubmit>Sign out</DropdownSubmit>
+              </AuthPostForm>
             ) : (
               <DropdownLink href="/auth/login">Sign in</DropdownLink>
             )}
@@ -229,36 +248,34 @@ export function HomeNavbarClient({
           onMouseEnter={() => openMenuOnHover("user")}
           onMouseLeave={scheduleCloseMenus}
         >
-          <div className="px-4 py-2 text-sm font-medium text-foreground">
-            {displayName}
-          </div>
+          <div className="px-4 py-2 text-sm font-medium text-foreground">{displayName}</div>
           <DropdownItems items={userItems} />
           {isAdministrator ? (
             <>
               <hr className="atlas-home-dropdown-divider my-1" />
-              <button
-                type="button"
-                onClick={handleAdminToggle}
-                className="atlas-home-dropdown-item flex w-full items-center gap-2 px-4 py-2 text-left text-sm"
-              >
-                <span
-                  className={`relative inline-flex h-5 w-9 items-center rounded-full ${
-                    adminEnabled ? "bg-primary" : "bg-muted-foreground/40"
-                  }`}
-                >
+              <AuthPostForm action="/auth/admin-mode">
+                <DropdownSubmit className="atlas-home-dropdown-item flex w-full items-center gap-2 px-4 py-2 text-left text-sm">
                   <span
-                    className={`absolute h-4 w-4 rounded-full bg-white transition-transform ${
-                      adminEnabled ? "translate-x-4" : "translate-x-0.5"
+                    className={`relative inline-flex h-5 w-9 items-center rounded-full ${
+                      adminEnabled ? "bg-primary" : "bg-muted-foreground/40"
                     }`}
-                  />
-                </span>
-                Admin
-              </button>
+                  >
+                    <span
+                      className={`absolute h-4 w-4 rounded-full bg-white transition-transform ${
+                        adminEnabled ? "translate-x-4" : "translate-x-0.5"
+                      }`}
+                    />
+                  </span>
+                  Admin
+                </DropdownSubmit>
+              </AuthPostForm>
             </>
           ) : null}
           <hr className="atlas-home-dropdown-divider my-1" />
           {isSignedIn ? (
-            <DropdownLink href="/auth/logout">Sign out</DropdownLink>
+            <AuthPostForm action="/auth/logout">
+              <DropdownSubmit>Sign out</DropdownSubmit>
+            </AuthPostForm>
           ) : (
             <DropdownLink href="/auth/login">Sign in</DropdownLink>
           )}

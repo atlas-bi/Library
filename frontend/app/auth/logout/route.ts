@@ -1,26 +1,26 @@
-import { type NextRequest, NextResponse } from 'next/server';
-import { getPublicApiBase } from '@/lib/api-base';
-import { getAuthRedirectOrigin } from '../redirect-origin';
+import { type NextRequest, NextResponse } from "next/server"
+import { getPublicApiBase } from "@/lib/api-base"
+import { getAuthRedirectOrigin } from "../redirect-origin"
+import { clearAuthCookie } from "../session-cookie"
 
-function samlLoginRequired(): boolean {
-    const demo = process.env.DEMO?.trim().toLowerCase();
-    return demo === 'false' || demo === '0' || demo === 'no';
+function methodNotAllowed() {
+  return new NextResponse("Method Not Allowed", {
+    status: 405,
+    headers: { Allow: "POST" },
+  })
 }
 
-export function GET(request: NextRequest) {
-    const redirectOrigin = getAuthRedirectOrigin(request.url);
-    const destination = samlLoginRequired()
-        ? `${getPublicApiBase(request.nextUrl.origin)}/api/auth/logout?returnUrl=${encodeURIComponent(`${redirectOrigin}/`)}`
-        : new URL('/', redirectOrigin);
-    const response = NextResponse.redirect(destination);
-    response.cookies.set({
-        name: 'atlas_token',
-        value: '',
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: request.nextUrl.protocol === 'https:',
-        path: '/',
-        expires: new Date(0),
-    });
-    return response;
+export function GET() {
+  return methodNotAllowed()
+}
+
+export function POST(request: NextRequest) {
+  const redirectOrigin = getAuthRedirectOrigin(request.url)
+  const apiBase = getPublicApiBase(request.nextUrl.origin)
+  const destination = apiBase
+    ? `${apiBase}/api/auth/logout?returnUrl=${encodeURIComponent(`${redirectOrigin}/`)}`
+    : new URL("/", redirectOrigin)
+  const response = NextResponse.redirect(destination)
+  clearAuthCookie(response, redirectOrigin)
+  return response
 }
