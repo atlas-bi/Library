@@ -10,8 +10,8 @@
     <SonarQubeExclude>true</SonarQubeExclude>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="BrowserStackLocal" Version="3.1.1" />
-    <PackageReference Include="MartinCostello.BrowserStack.Automate" Version="4.3.0" />
+    <PackageReference Include="BrowserStackLocal" Version="3.1.2" />
+    <PackageReference Include="MartinCostello.BrowserStack.Automate" Version="4.3.1" />
     <PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="9.0.23" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
 
