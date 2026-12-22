@@ -5,6 +5,8 @@ import { PageTracker } from "@/components/analytics/page-tracker"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
+import { getBranding } from "@/lib/branding/api"
+import { sanitizeGlobalCss } from "@/lib/branding/css"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -15,14 +17,20 @@ export const metadata: Metadata = {
   description: "Atlas BI Library",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const branding = await getBranding()
+  const globalCss = sanitizeGlobalCss(branding.globalCss)
+
   return (
     <html lang="en" className="light" style={{ colorScheme: "light" }} suppressHydrationWarning>
       <body className="antialiased font-sans">
+        {globalCss ? (
+          <style data-atlas-global-css="" dangerouslySetInnerHTML={{ __html: globalCss }} />
+        ) : null}
         <ThemeProvider attribute="class" forcedTheme="light" enableSystem={false}>
           <TooltipProvider>{children}</TooltipProvider>
           <Suspense fallback={null}>

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { BrandLogo } from "@/components/layout/brand-logo"
 
 const footerSections = [
   {
@@ -11,7 +12,7 @@ const footerSections = [
   },
 ]
 
-export function HomeFooter() {
+export function HomeFooter({ logoSrc }: { logoSrc?: string | null }) {
   const year = new Date().getFullYear()
 
   return (
@@ -19,11 +20,10 @@ export function HomeFooter() {
       <div className="container mx-auto grid w-full gap-5 px-4 py-7 sm:px-6 md:px-8 md:grid-cols-[1fr_minmax(84px,1fr)_170px]">
         <div className="space-y-2">
           <Link href="/" className="group flex shrink-0 items-center">
-            <img src="/logo.svg" alt="Atlas logo" className="h-9 w-9 shrink-0" />
-            <span className="atlas-brand-lockup m-0 scroll-m-20 text-2xl font-medium text-slate-700 transition-colors hover:text-slate-900">
-              <span className="mx-2 text-slate-500 group-hover:text-sky-700">/</span>
-              library
-            </span>
+            <BrandLogo
+              src={logoSrc}
+              showWordmarkClassName="atlas-brand-lockup m-0 scroll-m-20 text-2xl font-medium text-slate-700 transition-colors hover:text-slate-900"
+            />
           </Link>
           <p className="atlas-home-footer-subtitle mt-4 mb-2">
             Atlas was created by the Riverside Healthcare Analytics team.

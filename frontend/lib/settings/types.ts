@@ -6,7 +6,7 @@ export interface SettingValueDto {
 
 export interface SiteMessageDto {
     id: number;
-    value: string;
+    value: string | null;
     description: string | null;
 }
 
