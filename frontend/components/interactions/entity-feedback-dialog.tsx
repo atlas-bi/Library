@@ -1,6 +1,7 @@
 "use client"
 
 import { ThumbsUp } from "lucide-react"
+import type { ReactNode } from "react"
 import { FeedbackForm } from "@/components/interactions/feedback-form"
 import { InteractionTooltip } from "@/components/interactions/interaction-tooltip"
 import { Button } from "@/components/ui/button"
@@ -16,14 +17,20 @@ export function EntityFeedbackDialog({
   entityName,
   entityUrl,
   variant = "default",
+  trigger: customTrigger,
+  showTooltip = true,
 }: {
   entityName: string
   entityUrl: string
   variant?: "default" | "footer"
+  /** Optional custom trigger; defaults to thumbs-up rail/footer buttons. */
+  trigger?: ReactNode
+  showTooltip?: boolean
 }) {
   const tooltipPlacement = variant === "footer" ? "footer" : "rail"
   const trigger =
-    variant === "footer" ? (
+    customTrigger ??
+    (variant === "footer" ? (
       <button
         type="button"
         className="inline-flex cursor-pointer items-center text-muted-foreground hover:text-brand-800"
@@ -36,13 +43,19 @@ export function EntityFeedbackDialog({
         <ThumbsUp className="size-5" />
         <span className="sr-only">Share feedback</span>
       </Button>
-    )
+    ))
+
+  const triggerNode = <DialogTrigger asChild>{trigger}</DialogTrigger>
 
   return (
     <Dialog>
-      <InteractionTooltip label="Share feedback" placement={tooltipPlacement}>
-        <DialogTrigger asChild>{trigger}</DialogTrigger>
-      </InteractionTooltip>
+      {showTooltip ? (
+        <InteractionTooltip label="Share feedback" placement={tooltipPlacement}>
+          {triggerNode}
+        </InteractionTooltip>
+      ) : (
+        triggerNode
+      )}
       <DialogContent className="max-w-lg">
         <DialogHeader>
           <DialogTitle>Share feedback</DialogTitle>

@@ -33,7 +33,8 @@ export function EntityEngagementRailActions({
   entityName: string
   entityUrl: string
   profileLabel: string
-  profilePanel: ReactNode
+  /** When omitted, the profile analytics sheet is not rendered (unsupported types). */
+  profilePanel?: ReactNode
   isStarred?: boolean
   starCount?: number
   features?: EngagementFeatures
@@ -42,9 +43,11 @@ export function EntityEngagementRailActions({
 }) {
   return (
     <>
-      <EntityProfileSheet entityName={entityName} entityLabel={profileLabel}>
-        {profilePanel}
-      </EntityProfileSheet>
+      {profilePanel ? (
+        <EntityProfileSheet entityName={entityName} entityLabel={profileLabel}>
+          {profilePanel}
+        </EntityProfileSheet>
+      ) : null}
 
       <StarToggleButton
         type={entityType}
