@@ -2,9 +2,7 @@ import { NextResponse } from 'next/server';
 import { getServerApiBase } from '@/lib/api-base';
 import { getAuthRedirectOrigin } from '../redirect-origin';
 import { loginPath, safeReturnPath } from '../return-path';
-
-const tokenCookieName = 'atlas_token';
-const maxAgeSeconds = 8 * 60 * 60;
+import { setAuthCookie } from '../session-cookie';
 
 export async function GET(request: Request) {
     const url = new URL(request.url);
@@ -20,15 +18,7 @@ export async function GET(request: Request) {
     }
 
     const response = NextResponse.redirect(new URL(returnTo, redirectOrigin));
-    response.cookies.set({
-        name: tokenCookieName,
-        value: token,
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: redirectOrigin.startsWith('https://'),
-        path: '/',
-        maxAge: maxAgeSeconds,
-    });
+    setAuthCookie(response, token, redirectOrigin);
 
     return response;
 }
