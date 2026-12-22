@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Atlas_Web.Contracts.Api.Profile;
@@ -119,5 +120,96 @@ public class ProfileApiServiceTests
         Assert.Equal(reportType.ReportObjectTypeId.ToString(), Assert.Single(filters.ReportType).Value);
         Assert.Equal("Epic Report", Assert.Single(filters.ReportType).Label);
         Assert.Equal(3, Assert.Single(filters.Server).Count);
+    }
+
+    [Fact]
+    public async Task GetRunList_ReturnsForwardSlashReportAndUserUrls()
+    {
+        var options = new DbContextOptionsBuilder<Atlas_WebContext>()
+            .UseInMemoryDatabase("profile-run-list-urls")
+            .Options;
+        await using var context = new Atlas_WebContext(options);
+
+        var now = DateTime.Now.AddHours(-1);
+        var user = new User { Username = "runner", FullnameCalc = "Run User" };
+        var reportType = new ReportObjectType
+        {
+            Name = "Epic Report",
+            ShortName = "epic",
+            Visible = "Y",
+        };
+        context.Users.Add(user);
+        context.ReportObjectTypes.Add(reportType);
+        await context.SaveChangesAsync();
+
+        var report = new ReportObject
+        {
+            ReportObjectBizKey = "PROFILE-REPORT-URL",
+            SourceServer = "TestServer",
+            SourceDb = "TestDatabase",
+            SourceTable = "TestTable",
+            Name = "Patient Flow",
+            DisplayTitle = "Patient Flow",
+            EpicMasterFile = "EAP",
+            DefaultVisibilityYn = "Y",
+            Availability = "Public",
+            ReportObjectTypeId = reportType.ReportObjectTypeId,
+            ReportObjectType = reportType,
+        };
+        var run = new ReportObjectRunData
+        {
+            RunDataId = "PROFILE-RUN-URL",
+            RunUser = user,
+            RunUserId = user.UserId,
+            RunStartTime = now,
+            RunStartTime_Hour = new DateTime(now.Year, now.Month, now.Day, now.Hour, 0, 0),
+            RunStartTime_Day = now.Date,
+            RunStartTime_Month = new DateTime(now.Year, now.Month, 1),
+            RunStartTime_Year = new DateTime(now.Year, 1, 1),
+            RunDurationSeconds = 42,
+            RunStatus = "Success",
+            LastLoadDate = now,
+        };
+        context.ReportObjects.Add(report);
+        context.ReportObjectRunDatas.Add(run);
+        await context.SaveChangesAsync();
+        context.ReportObjectRunDataBridges.Add(
+            new ReportObjectRunDataBridge
+            {
+                ReportObject = report,
+                ReportObjectId = report.ReportObjectId,
+                RunData = run,
+                RunId = run.RunDataId,
+                Runs = 3,
+                Inherited = 0,
+            }
+        );
+        await context.SaveChangesAsync();
+
+        var service = new ProfileApiService(
+            context,
+            new ConfigurationBuilder().AddInMemoryCollection().Build()
+        );
+        var caller = new ClaimsPrincipal(
+            new ClaimsIdentity(new[] { new Claim("UserId", user.UserId.ToString()) }, "Test")
+        );
+
+        var userRuns = await service.GetRunListAsync(
+            caller,
+            user.UserId,
+            "user",
+            new List<int>(),
+            default
+        );
+        var reportRuns = await service.GetRunListAsync(
+            caller,
+            report.ReportObjectId,
+            "report",
+            new List<int>(),
+            default
+        );
+
+        Assert.Equal("/reports?id=" + report.ReportObjectId, Assert.Single(userRuns).Url);
+        Assert.Equal("/users?id=" + user.UserId, Assert.Single(reportRuns).Url);
     }
 }
