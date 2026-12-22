@@ -70,7 +70,7 @@ export function TermForm({
 
   return (
     <form className="space-y-8">
-      <h1 className="text-[2.5rem] leading-[1.125] font-bold text-[#363636]">{pageTitle}</h1>
+      <h1 className="text-[2.5rem] leading-[1.125] font-bold text-foreground">{pageTitle}</h1>
 
       <div className="flex flex-wrap items-stretch justify-between gap-4">
         <Button asChild variant="outline" size="lg" className="h-auto min-h-14 px-5 py-3">

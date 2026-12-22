@@ -31,7 +31,7 @@ const markdownComponents = {
     <code className="rounded bg-muted px-1 py-0.5 font-mono text-sm">{children}</code>
   ),
   pre: ({ children }: { children?: ReactNode }) => (
-    <pre className="mb-3 overflow-x-auto rounded-md bg-[#363636] p-3 text-sm text-[#f5f5f5] [&_code]:bg-transparent [&_code]:p-0">{children}</pre>
+    <pre className="mb-3 overflow-x-auto rounded-md bg-foreground p-3 text-sm text-background [&_code]:bg-transparent [&_code]:p-0">{children}</pre>
   ),
 }
 

@@ -17,7 +17,7 @@ export default defineConfig({
             provider: 'v8',
             reporter: ['text', 'cobertura'],
             reportsDirectory: path.resolve(__dirname, 'coverage'),
-            include: ['lib/**/*.{ts,tsx}'],
+            include: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}', 'lib/**/*.{ts,tsx}'],
             exclude: [
                 '**/*.{test,spec}.{ts,tsx}',
                 '**/*.d.ts',

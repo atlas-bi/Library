@@ -74,7 +74,7 @@ export function HomeTabsClient({
   return (
     <section>
       <nav aria-label="Homepage tabs" className="atlas-home-tab-nav">
-        <ul className="flex flex-wrap items-center text-[0.95rem]">
+        <ul className="flex flex-wrap items-center text-[0.95rem]" role="tablist">
           {tabs.map((tab, index) => (
             <li key={tab.id}>
               {index > 0 ? (

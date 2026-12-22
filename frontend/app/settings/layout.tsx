@@ -37,13 +37,13 @@ export default async function SettingsLayout({ children }: { children: ReactNode
       <div className="mx-auto w-full py-8">
         <PageBreadcrumb items={[{ label: "Settings" }]} />
 
-        <h1 className="text-[40px] font-bold font-serif text-[#363636] mb-6 tracking-tight leading-tight">
+        <h1 className="text-[40px] font-bold font-serif text-foreground mb-6 tracking-tight leading-tight">
           Settings
         </h1>
 
         {!canViewSettings ? (
           <div className="bg-white rounded-[6px] shadow-[0_0.5em_1em_-0.125em_rgba(10,10,10,0.1),0_0_0_1px_rgba(10,10,10,0.02)] p-8">
-            <p className="text-[#4a4a4a]">You do not have permission to access settings.</p>
+            <p className="text-foreground">You do not have permission to access settings.</p>
           </div>
         ) : (
           <div className="flex flex-col md:flex-row gap-[1.5rem] items-start">

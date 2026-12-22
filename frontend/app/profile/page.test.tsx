@@ -40,7 +40,7 @@ vi.mock("@/components/profile/profile-full-view", () => ({
   ),
 }))
 
-import ProfilePage from "./page"
+import ProfilePage, { metadata } from "./page"
 
 const stubUser: AuthUser = {
   username: "admin",
@@ -62,6 +62,10 @@ const emptyShell: ProfileAnalyticsData = {
 }
 
 describe("ProfilePage", () => {
+  it("uses a title without a duplicated Atlas suffix", () => {
+    expect(metadata.title).toBe("Report Activity")
+  })
+
   beforeEach(() => {
     vi.clearAllMocks()
     getTokenMock.mockResolvedValue("token")

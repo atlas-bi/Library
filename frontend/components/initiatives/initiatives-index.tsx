@@ -70,7 +70,7 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
     <div className="mx-auto px-4 py-8">
       <PageBreadcrumb items={[{ label: "Initiatives" }]} />
 
-      <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-[#363636]">
+      <h1 className="mb-6 font-serif text-[3rem] font-bold leading-tight text-foreground">
         Initiatives
       </h1>
 
@@ -122,11 +122,11 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
                     type="button"
                     disabled={isPending}
                     onClick={() => toggleStar(item.id)}
-                    className={`flex flex-1 items-center justify-center gap-2 border-r border-[#dbdbdb] px-4 py-3 text-[1rem] hover:bg-[#f5f5f5] ${isStarred ? "text-[#363636]" : "text-[#4a4a4a]"}`}
+                    className={`flex flex-1 items-center justify-center gap-2 border-r border-border px-4 py-3 text-[1rem] hover:bg-muted ${isStarred ? "text-foreground" : "text-foreground"}`}
                   >
-                    <Star className={`h-4 w-4 ${isStarred ? "fill-[#ffdd57] text-[#ffdd57]" : ""}`} />
+                    <Star className={`h-4 w-4 ${isStarred ? "fill-warning text-warning" : ""}`} />
                     <span>{isStarred ? "Starred" : "Star"}</span>
-                    <span className="inline-flex h-[2em] items-center rounded-full bg-[#f5f5f5] px-3 text-[0.75rem] leading-none text-[#4a4a4a]">
+                    <span className="inline-flex h-[2em] items-center rounded-full bg-muted px-3 text-[0.75rem] leading-none text-foreground">
                       {starCountDisplay}
                     </span>
                   </button>
@@ -134,7 +134,7 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
                     <button
                       type="button"
                       onClick={() => openShareModal(item.id, item.name)}
-                      className={`flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5] ${data.features?.feedbackEnabled ? 'border-r border-[#dbdbdb]' : ''}`}
+                      className={`flex flex-1 items-center justify-center px-4 py-3 text-muted-foreground hover:bg-muted ${data.features?.feedbackEnabled ? 'border-r border-border' : ''}`}
                     >
                       <Share className="h-4 w-4" />
                     </button>
@@ -142,7 +142,7 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
                   {data.features?.feedbackEnabled && (
                     <button
                       type="button"
-                      className="flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5]"
+                      className="flex flex-1 items-center justify-center px-4 py-3 text-muted-foreground hover:bg-muted"
                       title="Provide Feedback"
                     >
                       <MessageSquare className="h-4 w-4" />

@@ -12,11 +12,11 @@
     border: 1px solid rgb(38 128 235 / 20%);
     border-top-right-radius: 2px;
     border-bottom-right-radius: 2px;
-    border-left: 1px solid #dbdbdb;
+    border-left: 1px solid var(--border);
 }
 
 .analytics-bar-table tr:hover .analytics-bar-percent-fill {
     background-color: rgb(38 128 235 / 20%);
     border-color: rgb(38 128 235 / 30%);
-    border-left-color: #dbdbdb;
+    border-left-color: var(--border);
 }

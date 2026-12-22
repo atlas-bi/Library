@@ -127,10 +127,10 @@ export default async function TermsPage({
 
           <div className="min-w-0 space-y-12">
             <div className="space-y-4">
-              <h1 className="atlas-home-heading mb-0 flex flex-wrap items-start justify-between gap-3 text-[2.5rem] leading-[1.125] font-bold text-[#363636]">
+              <h1 className="atlas-home-heading mb-0 flex flex-wrap items-start justify-between gap-3 text-[2.5rem] leading-[1.125] font-bold text-foreground">
                 <span>{term.name}</span>
                 {term.isApproved ? (
-                  <Badge className="mt-2 rounded-[4px] border-[#48c78e] bg-[#48c78e] text-white hover:bg-[#48c78e]">
+                  <Badge className="mt-2 rounded-[4px] border-success bg-success text-white hover:bg-success">
                     Approved
                   </Badge>
                 ) : null}
@@ -193,14 +193,6 @@ export default async function TermsPage({
 
   if (!list) {
     const message = getUserFriendlyErrorMessage(listResult.error ?? "unknown")
-    const statusHint =
-      listResult.status != null ? `The API responded with HTTP ${listResult.status}.` : null
-    const backendHint =
-      listResult.error === "server_error"
-        ? "The Terms API on the C# backend returned an error. Check backend logs for GET /api/terms."
-        : listResult.error === "service_unavailable"
-          ? "API_URL is not configured. Set API_URL in .env.local to your Library backend."
-          : null
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
         <Card>
@@ -209,8 +201,6 @@ export default async function TermsPage({
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm text-muted-foreground">{message}</p>
-            {statusHint ? <p className="text-sm text-muted-foreground">{statusHint}</p> : null}
-            {backendHint ? <p className="text-sm text-muted-foreground">{backendHint}</p> : null}
             <Button asChild variant="outline">
               <Link href="/">Back to home</Link>
             </Button>

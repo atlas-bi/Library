@@ -33,7 +33,7 @@ export function TermsListCard({
         <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm">
           <span className="atlas-home-type-pill rounded-full px-3 py-1 text-xs normal-case">term</span>
           {term.isApproved ? (
-            <span className="atlas-home-type-pill rounded-full border-[#48c78e] bg-[#48c78e] px-3 py-1 text-xs font-medium normal-case text-white">
+            <span className="atlas-home-type-pill rounded-full border-success bg-success px-3 py-1 text-xs font-medium normal-case text-white">
               approved
             </span>
           ) : null}
@@ -72,7 +72,7 @@ export function TermsListCard({
         </div>
       </div>
 
-      <footer className="grid grid-cols-2 border-t border-border bg-[#fafafa]">
+      <footer className="grid grid-cols-2 border-t border-border bg-muted">
         <div className="flex items-center justify-center border-r border-border p-0">
           <StarToggleButton
             type="term"

@@ -30,7 +30,7 @@ const AnalyticsVisitsChart = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-[400px] items-center justify-center text-sm text-[#7a7a7a]">
+      <div className="flex h-[400px] items-center justify-center text-sm text-muted-foreground">
         Loading chart…
       </div>
     ),
@@ -166,13 +166,13 @@ function AnalyticsSummaryStat({
 
   return (
     <div className="flex flex-col">
-      <div className="font-serif text-[2rem] leading-none text-[#363636]">
+      <div className="font-serif text-[2rem] leading-none text-foreground">
         {display}
         {format === "loadTime" && value !== null ? (
           <span className="font-serif text-[2rem]">s</span>
         ) : null}
       </div>
-      <span className="mt-1 text-sm text-[#363636]">{label}</span>
+      <span className="mt-1 text-sm text-foreground">{label}</span>
     </div>
   )
 }

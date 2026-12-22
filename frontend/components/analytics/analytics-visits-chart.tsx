@@ -113,7 +113,7 @@ export function AnalyticsVisitsChart({ history }: { history: AnalyticsAccessHist
 
   if (history.length === 0) {
     return (
-      <div className="flex h-[400px] items-center justify-center border border-transparent text-sm text-[#7a7a7a]">
+      <div className="flex h-[400px] items-center justify-center border border-transparent text-sm text-muted-foreground">
         No visit history for this range.
       </div>
     )
