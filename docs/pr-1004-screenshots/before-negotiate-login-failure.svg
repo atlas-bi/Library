@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+  <rect width="720" height="320" fill="#1a1a2e"/>
+  <text x="36" y="48" fill="#e94560" font-family="Segoe UI, sans-serif" font-size="22" font-weight="600">Before — GET /api/auth/login (Negotiate deployment)</text>
+  <rect x="36" y="72" width="648" height="200" rx="8" fill="#16213e" stroke="#e94560" stroke-width="2"/>
+  <text x="56" y="108" fill="#eaeaea" font-family="Consolas, monospace" font-size="14">302 Location: /Auth/Login?returnUrl=...</text>
+  <text x="56" y="138" fill="#eaeaea" font-family="Consolas, monospace" font-size="14">System.InvalidOperationException:</text>
+  <text x="56" y="168" fill="#ff6b6b" font-family="Consolas, monospace" font-size="13">Unable to resolve service for type 'ITfoxtec.Identity.Saml2.Saml2Configuration'</text>
+  <text x="56" y="228" fill="#a0a0a0" font-family="Segoe UI, sans-serif" font-size="13">Anonymous users were sent to SAML MVC login though Saml2 is not registered.</text>
+</svg>

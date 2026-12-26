@@ -9,6 +9,7 @@ using Atlas_Web.Models;
 using Atlas_Web.Services;
 using ITfoxtec.Identity.Saml2.Schemas;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.DependencyInjection;
@@ -145,7 +146,7 @@ public class AuthApiControllerTests
     }
 
     [Fact]
-    public async Task Login_RedirectsToSamlLogin_WhenDemoModeIsDisabledAndUserIsAnonymous()
+    public async Task Login_ChallengesNegotiate_WhenDemoModeIsDisabledAndUserIsAnonymous()
     {
         await using var context = CreateContext();
         var controller = BuildController(
@@ -154,13 +155,51 @@ public class AuthApiControllerTests
             BuildPrincipal(isAuthenticated: false)
         );
 
-        var result = await controller.Login();
+        var result = await controller.Login("http://localhost:3000/auth/callback");
+
+        var challenge = Assert.IsType<ChallengeResult>(result);
+        Assert.Equal(NegotiateDefaults.AuthenticationScheme, challenge.AuthenticationSchemes.Single());
+        Assert.Equal(
+            "/api/auth/login?returnUrl=http%3A%2F%2Flocalhost%3A3000%2Fauth%2Fcallback",
+            challenge.Properties.RedirectUri
+        );
+    }
+
+    [Fact]
+    public async Task Login_IssuesToken_WhenNegotiateIdentityIsAuthenticated()
+    {
+        await using var context = CreateContext();
+        context.Users.Add(
+            new User
+            {
+                UserId = 15,
+                Username = @"RIVERSIDE\chris",
+                FullnameCalc = "Chris Windows",
+            }
+        );
+        await context.SaveChangesAsync();
+
+        var codes = new LoginCodeStore();
+        var controller = BuildController(
+            context,
+            BuildConfig(("Demo", "False")),
+            codes: codes,
+            principal: BuildPrincipal(
+                userId: 15,
+                username: @"RIVERSIDE\chris",
+                fullname: "Chris Windows",
+                isAuthenticated: true,
+                authenticationType: NegotiateDefaults.AuthenticationScheme
+            )
+        );
+
+        var result = await controller.Login("http://localhost:3000/auth/callback");
 
         var redirect = Assert.IsType<RedirectResult>(result);
-        Assert.Equal(
-            "/Auth/Login?returnUrl=%2Fapi%2Fauth%2Flogin%3FreturnUrl%3Dhttp%253A%252F%252Flocalhost%253A3000%252Fauth%252Fcallback",
-            redirect.Url
-        );
+        var token = ReadIssuedToken(redirect, codes);
+        var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(token);
+        Assert.Equal(@"RIVERSIDE\chris", jwtToken.Claims.Single(c => c.Type == ClaimTypes.Name).Value);
+        Assert.Equal("15", jwtToken.Claims.Single(c => c.Type == "UserId").Value);
     }
 
     [Fact]
@@ -289,7 +328,7 @@ public class AuthApiControllerTests
 
         var unauthorized = Assert.IsType<UnauthorizedObjectResult>(result);
         Assert.Equal(
-            "Authenticated SAML user could not be resolved.",
+            "Authenticated user could not be resolved.",
             ReadProperty<string>(unauthorized.Value, "error")
         );
     }
