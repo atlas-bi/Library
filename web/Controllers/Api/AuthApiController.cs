@@ -6,6 +6,7 @@ using Atlas_Web.Models;
 using Atlas_Web.Services;
 using ITfoxtec.Identity.Saml2.Schemas;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -84,13 +85,22 @@ public class AuthApiController : ControllerBase
         }
         else if (User.Identity?.IsAuthenticated != true)
         {
-            return Redirect(BuildSamlLoginUrl(safeReturnUrl));
+            var resumeLoginUrl = QueryHelpers.AddQueryString(
+                Url.Content("~/api/auth/login"),
+                "returnUrl",
+                safeReturnUrl
+            );
+
+            return Challenge(
+                new AuthenticationProperties { RedirectUri = resumeLoginUrl },
+                NegotiateDefaults.AuthenticationScheme
+            );
         }
 
         var apiUser = await ResolveAuthenticatedUserAsync(User);
         if (apiUser == null)
         {
-            return Unauthorized(new { error = "Authenticated SAML user could not be resolved." });
+            return Unauthorized(new { error = "Authenticated user could not be resolved." });
         }
 
         var token = _jwt.IssueToken(
