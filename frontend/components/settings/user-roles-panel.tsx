@@ -7,8 +7,8 @@ import {
   removeUserRoleAction,
   searchSettingsUsersAction,
 } from "@/app/settings/actions"
-import { Button } from "@/components/ui/button"
 import { SettingsTypeahead } from "@/components/settings/settings-typeahead"
+import { Button } from "@/components/ui/button"
 import type { RoleDto, UserRoleAssignmentDto } from "@/lib/settings/types"
 
 interface Props {

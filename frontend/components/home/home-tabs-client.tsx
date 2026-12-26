@@ -77,9 +77,7 @@ export function HomeTabsClient({
         <ul className="flex flex-wrap items-center text-[0.95rem]">
           {tabs.map((tab, index) => (
             <li key={tab.id}>
-              {index > 0 ? (
-                <span className="mx-1.5 text-muted-foreground">/</span>
-              ) : null}
+              {index > 0 ? <span className="mx-1.5 text-muted-foreground">/</span> : null}
               <button
                 type="button"
                 role="tab"
@@ -105,10 +103,7 @@ export function HomeTabsClient({
           <div className="atlas-home-card px-6 py-7 text-sm text-foreground">
             {activePanel.error === "http_401" ? (
               <>
-                <a
-                  href="/auth/login"
-                  className="font-medium text-primary hover:underline"
-                >
+                <a href="/auth/login" className="font-medium text-primary hover:underline">
                   Sign in
                 </a>{" "}
                 to view your {HOME_TABS.find((tab) => tab.id === activeTab)?.label?.toLowerCase()}.

@@ -15,9 +15,9 @@ import {
 import {
   getDefaultTaskTab,
   getHashTaskTab,
-  TaskTabPanel,
   TasksSectionNav,
   type TaskTabId,
+  TaskTabPanel,
 } from "@/components/tasks/tasks-section-nav"
 import type { TasksResponseDto } from "@/lib/tasks/types"
 

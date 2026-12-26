@@ -28,9 +28,7 @@ export function ReportsListTable({ reports }: { reports: ReportListItem[] }) {
                 </td>
                 <td className="px-4 py-3">{report.type ?? report.typeShortName ?? "-"}</td>
                 <td className="px-4 py-3">
-                  {report.lastModified
-                    ? new Date(report.lastModified).toLocaleDateString()
-                    : "-"}
+                  {report.lastModified ? new Date(report.lastModified).toLocaleDateString() : "-"}
                 </td>
               </tr>
             )

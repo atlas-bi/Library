@@ -45,7 +45,7 @@ describe("ReportRunDialog", () => {
 
     await waitFor(() =>
       expect(screen.getByRole("link", { name: "Output.epic" })).toHaveAttribute(
-      "href",
+        "href",
         "EpicAct:AC_RW_WEB_BROWSER,LaunchOptions:2,runparams:https://library.example/Data/File?handler=CrystalRun&id=8",
       ),
     )
@@ -116,8 +116,6 @@ describe("ReportRunDialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Run report" }))
     await userEvent.click(screen.getByRole("button", { name: "Missing Output.pdf" }))
 
-    expect(
-      await screen.findByText("That run output is no longer available."),
-    ).toBeInTheDocument()
+    expect(await screen.findByText("That run output is no longer available.")).toBeInTheDocument()
   })
 })

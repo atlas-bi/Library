@@ -70,11 +70,12 @@ export function EntityCardFooter({
   profilePanel,
 }: EntityCardFooterProps) {
   const starType = entityType
-  const profileLabel = entityType === "collection"
-    ? "collection profile"
-    : entityType === "term"
-      ? "term profile"
-      : "report profile"
+  const profileLabel =
+    entityType === "collection"
+      ? "collection profile"
+      : entityType === "term"
+        ? "term profile"
+        : "report profile"
   const sharingEnabled = isInteractionFeatureEnabled(readFeatureFlag(features, "sharingEnabled"))
   const requestAccessEnabled =
     isInteractionFeatureEnabled(readFeatureFlag(features, "requestAccessEnabled")) &&
@@ -165,9 +166,5 @@ export function EntityCardFooter({
         ? "grid-cols-3"
         : "grid-cols-2 md:grid-cols-4"
 
-  return (
-    <div className={`grid border-t border-border ${columnClass}`}>
-      {segments}
-    </div>
-  )
+  return <div className={`grid border-t border-border ${columnClass}`}>{segments}</div>
 }

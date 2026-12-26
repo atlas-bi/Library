@@ -13,9 +13,9 @@ import {
 import Link from "next/link"
 import { HomeSharedWithMeRail } from "@/components/home/home-shared-with-me-rail"
 import { HomeStarCardFooter } from "@/components/home/home-star-card-footer"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import { Button } from "@/components/ui/button"
 import type { HomeStarCard, HomeStarsPanel } from "@/lib/home/types"
-import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 
 function filterIcon(label: string) {
   switch (label) {
@@ -142,19 +142,14 @@ export function HomeStarsPanelView({
 
         <div className="space-y-4">
           {panel.isSuggestionFallback && panel.suggestionHeading ? (
-            <h3 className="text-2xl font-semibold text-foreground">
-              {panel.suggestionHeading}
-            </h3>
+            <h3 className="text-2xl font-semibold text-foreground">{panel.suggestionHeading}</h3>
           ) : null}
           {panel.cards.length > 0 ? (
             panel.cards.map((card) => {
               const reportCard = isReportCard(card)
 
               return (
-                <article
-                  key={`${card.itemType}-${card.id}`}
-                  className={snippetCardClassName}
-                >
+                <article key={`${card.itemType}-${card.id}`} className={snippetCardClassName}>
                   <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5">
                     <div className="flex min-w-0 items-center gap-3 text-foreground">
                       {reportCard ? (

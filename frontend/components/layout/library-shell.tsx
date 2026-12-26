@@ -5,8 +5,8 @@ import { HomeFooter } from "@/components/home/home-footer"
 import { HomeNavbarClient } from "@/components/home/home-navbar-client"
 import { HomeSearchClient } from "@/components/home/home-search-client"
 import { getCurrentUser, hasPermission } from "@/lib/auth"
-import { siteSectionLinks } from "@/lib/site-nav"
 import { getSettingsAccess, hasAnySettingsAccess } from "@/lib/settings/nav"
+import { siteSectionLinks } from "@/lib/site-nav"
 
 type LibraryShellProps = {
   displayName: string
@@ -87,9 +87,7 @@ export function LibraryShell({
           <div className="ml-auto flex min-w-0 items-center gap-2">
             <HomeSearchClient placeholder={searchPlaceholder} />
             <Suspense
-              fallback={
-                <HomeNavbarClient {...navbarProps} currentUserId={currentUserId ?? null} />
-              }
+              fallback={<HomeNavbarClient {...navbarProps} currentUserId={currentUserId ?? null} />}
             >
               <LibraryNavbarWithSession {...navbarProps} />
             </Suspense>

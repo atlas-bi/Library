@@ -307,9 +307,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
             onClick={() => setFolderFilter("all")}
             className={cn(
               "atlas-home-card relative w-full border border-transparent px-4 py-4 text-left transition-colors",
-              folderFilter === "all"
-                ? "font-bold"
-                : "font-medium hover:bg-muted",
+              folderFilter === "all" ? "font-bold" : "font-medium hover:bg-muted",
             )}
           >
             <span className="inline-flex items-center gap-3 text-foreground">
@@ -327,9 +325,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
               onClick={() => setFolderFilter("unsorted")}
               className={cn(
                 "atlas-home-card relative w-full border border-transparent px-4 py-4 text-left transition-colors",
-                folderFilter === "unsorted"
-                  ? "font-bold"
-                  : "font-medium hover:bg-muted",
+                folderFilter === "unsorted" ? "font-bold" : "font-medium hover:bg-muted",
               )}
             >
               <span className="inline-flex items-center gap-3 text-foreground">
@@ -349,9 +345,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
                 onClick={() => setFolderFilter(folder.id)}
                 className={cn(
                   "atlas-home-card relative w-full border border-transparent px-4 py-4 text-left transition-colors",
-                  folderFilter === folder.id
-                    ? "font-bold"
-                    : "font-medium hover:bg-muted",
+                  folderFilter === folder.id ? "font-bold" : "font-medium hover:bg-muted",
                 )}
               >
                 <span className="inline-flex items-center gap-3 text-foreground">
@@ -408,9 +402,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
 
           {stars.canEditWorkspace && stars.permissions.canCreateFolders ? (
             <div className="atlas-home-card space-y-2 p-3">
-              <div className="text-sm font-medium text-foreground">
-                New folder
-              </div>
+              <div className="text-sm font-medium text-foreground">New folder</div>
               <Input
                 value={newFolderName}
                 onChange={(event) => setNewFolderName(event.target.value)}
@@ -425,9 +417,7 @@ export function UserStarsWorkspace({ stars }: { stars: UserStars }) {
 
           {renameFolderId != null ? (
             <div className="atlas-home-card space-y-2 p-3">
-              <div className="text-sm font-medium text-foreground">
-                Rename folder
-              </div>
+              <div className="text-sm font-medium text-foreground">Rename folder</div>
               <Input
                 value={renameFolderName}
                 onChange={(event) => setRenameFolderName(event.target.value)}

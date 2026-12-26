@@ -2,17 +2,23 @@ import { render, screen } from "@testing-library/react"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { AuthUser } from "@/lib/auth"
 
-const { getTokenMock, getCurrentUserMock, getTermsListMock, getTermByIdMock, getTermReportsMock, redirectMock } =
-  vi.hoisted(() => ({
-    getTokenMock: vi.fn<() => Promise<string | null>>(),
-    getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
-    getTermsListMock: vi.fn(),
-    getTermByIdMock: vi.fn(),
-    getTermReportsMock: vi.fn(),
-    redirectMock: vi.fn((path: string) => {
-      throw new Error(`NEXT_REDIRECT:${path}`)
-    }),
-  }))
+const {
+  getTokenMock,
+  getCurrentUserMock,
+  getTermsListMock,
+  getTermByIdMock,
+  getTermReportsMock,
+  redirectMock,
+} = vi.hoisted(() => ({
+  getTokenMock: vi.fn<() => Promise<string | null>>(),
+  getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
+  getTermsListMock: vi.fn(),
+  getTermByIdMock: vi.fn(),
+  getTermReportsMock: vi.fn(),
+  redirectMock: vi.fn((path: string) => {
+    throw new Error(`NEXT_REDIRECT:${path}`)
+  }),
+}))
 
 vi.mock("@/lib/auth", () => ({
   getToken: getTokenMock,
@@ -103,7 +109,9 @@ describe("TermsPage", () => {
 
     render(await TermsPage({ searchParams: Promise.resolve({ id: "1" }) }))
 
-    expect(screen.getByRole("heading", { level: 1, name: "Average Length of Stay" })).toBeInTheDocument()
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Average Length of Stay" }),
+    ).toBeInTheDocument()
     expect(screen.getByRole("heading", { name: "Summary" })).toBeInTheDocument()
     expect(screen.getByText("How long patients stay.")).toBeInTheDocument()
     expect(getTermsListMock).not.toHaveBeenCalled()

@@ -4,11 +4,7 @@ import { ChevronDown, Menu, UserRound } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { siteSectionLinks, siteToolLinks } from "@/lib/site-nav"
-import {
-  userProfileHref,
-  userSettingsHref,
-  userStarsHref,
-} from "@/lib/user-menu-links"
+import { userProfileHref, userSettingsHref, userStarsHref } from "@/lib/user-menu-links"
 
 type HomeNavbarClientProps = {
   displayName: string
@@ -168,10 +164,7 @@ export function HomeNavbarClient({
   }
 
   return (
-    <div
-      ref={containerRef}
-      className="flex shrink-0 items-center gap-1 text-sm text-foreground"
-    >
+    <div ref={containerRef} className="flex shrink-0 items-center gap-1 text-sm text-foreground">
       <div className="relative lg:hidden">
         <button
           type="button"
@@ -229,9 +222,7 @@ export function HomeNavbarClient({
           onMouseEnter={() => openMenuOnHover("user")}
           onMouseLeave={scheduleCloseMenus}
         >
-          <div className="px-4 py-2 text-sm font-medium text-foreground">
-            {displayName}
-          </div>
+          <div className="px-4 py-2 text-sm font-medium text-foreground">{displayName}</div>
           <DropdownItems items={userItems} />
           {isAdministrator ? (
             <>

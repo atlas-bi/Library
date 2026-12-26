@@ -12,10 +12,5 @@ export function SearchReportResultCard({
 }) {
   const report = searchResultToCollectionReport(result)
 
-  return (
-    <ReportSnippetCard
-      report={report}
-      descriptionContent={descriptionContent}
-    />
-  )
+  return <ReportSnippetCard report={report} descriptionContent={descriptionContent} />
 }

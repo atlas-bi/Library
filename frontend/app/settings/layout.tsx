@@ -69,7 +69,9 @@ export default async function SettingsLayout({ children }: { children: ReactNode
 
             <div className="flex-1 min-w-0 w-full">
               <div className="bg-white rounded-[6px] shadow-[0_0.5em_1em_-0.125em_rgba(10,10,10,0.1),0_0_0_1px_rgba(10,10,10,0.02)] p-8">
-                <SettingsTabController defaultTab={defaultTab ?? ""}>{children}</SettingsTabController>
+                <SettingsTabController defaultTab={defaultTab ?? ""}>
+                  {children}
+                </SettingsTabController>
               </div>
             </div>
           </div>

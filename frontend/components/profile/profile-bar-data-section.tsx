@@ -1,5 +1,5 @@
-import Link from "next/link"
 import { ChevronsUpDown } from "lucide-react"
+import Link from "next/link"
 import { formatAnalyticsPercent } from "@/lib/analytics/format"
 import type { ProfileBarItemDto } from "@/lib/profile/types"
 
@@ -65,9 +65,10 @@ export function ProfileBarDataSection({
           {items.map((item, idx) => {
             const label = getBarTitle(item)
             const dateValue = item.date || ""
-            
+
             // Format number e.g. 1,000
-            const countFormatted = typeof item.count === "number" ? item.count.toLocaleString() : "0"
+            const countFormatted =
+              typeof item.count === "number" ? item.count.toLocaleString() : "0"
 
             return (
               <tr key={item.key || idx} className="group">
@@ -81,10 +82,7 @@ export function ProfileBarDataSection({
                       {label}
                     </Link>
                   ) : (
-                    <span
-                      title={label}
-                      className="block truncate font-medium text-primary"
-                    >
+                    <span title={label} className="block truncate font-medium text-primary">
                       {label}
                     </span>
                   )}
@@ -104,9 +102,9 @@ export function ProfileBarDataSection({
                     <strong className="shrink-0 text-foreground">{countFormatted}</strong>
                     {typeof item.percent === "number" ? (
                       <div className="relative inline-flex h-5 min-w-[2.25rem] shrink-0 items-center justify-center overflow-hidden rounded-sm bg-[rgba(38,128,235,0.1)]">
-                        <div 
-                          className="absolute left-0 top-0 bottom-0 bg-[rgba(38,128,235,0.2)]" 
-                          style={{ width: `${Math.min(100, Math.round(item.percent * 100))}%` }} 
+                        <div
+                          className="absolute left-0 top-0 bottom-0 bg-[rgba(38,128,235,0.2)]"
+                          style={{ width: `${Math.min(100, Math.round(item.percent * 100))}%` }}
                         />
                         <span className="relative z-10 text-[10px] font-bold text-muted-foreground px-1">
                           {formatAnalyticsPercent(item.percent)}
@@ -138,7 +136,12 @@ export function ProfileBarDataGrid({
   fails: ProfileBarItemDto[]
 }) {
   const showUsers = type !== "user" && users.length > 0
-  const showReports = (type === "user" || type === "term" || type === "collection" || (type === "report" && id === -1)) && reports.length > 0
+  const showReports =
+    (type === "user" ||
+      type === "term" ||
+      type === "collection" ||
+      (type === "report" && id === -1)) &&
+    reports.length > 0
   const showFails = fails.length > 0
   const showAllThreePanels = showUsers && showReports && showFails
 

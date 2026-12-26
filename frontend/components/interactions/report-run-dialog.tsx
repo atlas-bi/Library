@@ -23,11 +23,7 @@ function formatAttachmentDate(value?: string | null): string {
   return Number.isNaN(date.getTime()) ? "" : date.toLocaleString()
 }
 
-function CrystalAttachmentDownloadLink({
-  attachment,
-}: {
-  attachment: ReportAttachment
-}) {
+function CrystalAttachmentDownloadLink({ attachment }: { attachment: ReportAttachment }) {
   const label = attachment.name?.trim() || `Output ${attachment.id}`
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -141,8 +137,8 @@ export function ReportRunDialog({
           )}
           <div className="space-y-3 border-t border-border pt-4 text-muted-foreground">
             <p>
-              If you need a <strong className="text-foreground">newer</strong>{" "}
-              dataset, request a new run from the Report Library.
+              If you need a <strong className="text-foreground">newer</strong> dataset, request a
+              new run from the Report Library.
             </p>
             <ol className="list-decimal space-y-1 pl-5">
               <li>Open the Report Library</li>

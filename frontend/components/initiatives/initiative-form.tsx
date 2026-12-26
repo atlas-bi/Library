@@ -17,6 +17,10 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useCallback, useId, useRef, useState, useTransition } from "react"
 import {
+  SettingsTypeahead,
+  type SettingsTypeaheadItem,
+} from "@/components/settings/settings-typeahead"
+import {
   createInitiativeAction,
   searchInitiativeUsersAction,
   updateInitiativeAction,
@@ -26,10 +30,6 @@ import type {
   InitiativeLookupItemDto,
   InitiativeWriteBody,
 } from "@/lib/initiatives/types"
-import {
-  SettingsTypeahead,
-  type SettingsTypeaheadItem,
-} from "@/components/settings/settings-typeahead"
 import { LinkedCollectionPicker } from "./linked-collection-picker"
 
 type OwnerSelection = { id: number; name: string }
@@ -134,8 +134,7 @@ export function InitiativeForm({
     const start = el.selectionStart
     const end = el.selectionEnd
     const selected = description.slice(start, end)
-    const next =
-      description.slice(0, start) + before + selected + after + description.slice(end)
+    const next = description.slice(0, start) + before + selected + after + description.slice(end)
     setDescription(next)
     requestAnimationFrame(() => {
       el.focus()
@@ -269,10 +268,7 @@ export function InitiativeForm({
       </div>
 
       <div className="mb-4">
-        <label
-          htmlFor={descriptionId}
-          className="mb-2 block text-[1rem] font-bold text-[#363636]"
-        >
+        <label htmlFor={descriptionId} className="mb-2 block text-[1rem] font-bold text-[#363636]">
           Description
         </label>
         <div className="overflow-hidden rounded-[4px] border border-[#dbdbdb] bg-white shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus-within:border-[#3273dc]">
@@ -358,9 +354,7 @@ export function InitiativeForm({
           <select
             id={financialId}
             value={financialImpactId}
-            onChange={(e) =>
-              setFinancialImpactId(e.target.value ? Number(e.target.value) : "")
-            }
+            onChange={(e) => setFinancialImpactId(e.target.value ? Number(e.target.value) : "")}
             disabled={isPending}
             className="w-full rounded-l-[4px] border border-[#dbdbdb] bg-white px-3 py-2 text-[1rem] text-[#363636] shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-[#3273dc] focus:outline-none focus:relative focus:z-10"
           >
@@ -390,9 +384,7 @@ export function InitiativeForm({
           <select
             id={strategicId}
             value={strategicImportanceId}
-            onChange={(e) =>
-              setStrategicImportanceId(e.target.value ? Number(e.target.value) : "")
-            }
+            onChange={(e) => setStrategicImportanceId(e.target.value ? Number(e.target.value) : "")}
             disabled={isPending}
             className="w-full rounded-l-[4px] border border-[#dbdbdb] bg-white px-3 py-2 text-[1rem] text-[#363636] shadow-[inset_0_0.0625em_0.125em_rgba(10,10,10,0.05)] focus:border-[#3273dc] focus:outline-none focus:relative focus:z-10"
           >
@@ -429,13 +421,10 @@ export function InitiativeForm({
       </div>
 
       <div className="mb-4">
-        <p
-          id={collectionsLabelId}
-          className="mb-2 block text-[1rem] font-bold text-[#363636]"
-        >
+        <p id={collectionsLabelId} className="mb-2 block text-[1rem] font-bold text-[#363636]">
           Linked Collections
         </p>
-        <div className="space-y-3" aria-labelledby={collectionsLabelId}>
+        <section className="space-y-3" aria-labelledby={collectionsLabelId}>
           {selectedCollections.length > 0 && (
             <ul className="flex flex-wrap gap-2">
               {selectedCollections.map((collection) => (
@@ -466,7 +455,7 @@ export function InitiativeForm({
               )
             }}
           />
-        </div>
+        </section>
       </div>
     </div>
   )

@@ -57,7 +57,10 @@ export function ReportDetailsTable({
   const visibleInSearch =
     report.visibleInSearch === undefined ? undefined : report.visibleInSearch ? "Yes" : "No"
   const fragilityTagNames =
-    doc?.fragilityTags?.map((tag) => tag.name).filter(Boolean).join(", ") ?? null
+    doc?.fragilityTags
+      ?.map((tag) => tag.name)
+      .filter(Boolean)
+      .join(", ") ?? null
 
   return (
     <section id="details" className="space-y-4 scroll-mt-24">
@@ -75,9 +78,7 @@ export function ReportDetailsTable({
             <DetailRow
               label="ETL Load Date"
               value={
-                report.lastLoadDate
-                  ? new Date(report.lastLoadDate).toLocaleDateString()
-                  : null
+                report.lastLoadDate ? new Date(report.lastLoadDate).toLocaleDateString() : null
               }
             />
             <DetailRow
@@ -118,7 +119,12 @@ export function ReportDetailsTable({
             />
             <DetailRow
               label="Report Requester"
-              value={<PersonLink person={doc?.requester ?? report.requester} canLink={canViewUserProfiles} />}
+              value={
+                <PersonLink
+                  person={doc?.requester ?? report.requester}
+                  canLink={canViewUserProfiles}
+                />
+              }
             />
             <DetailRow
               label="Operational Owner"
@@ -156,7 +162,10 @@ export function ReportDetailsTable({
               }
             />
             <DetailRow label="Atlas Id" value={String(report.id)} />
-            <DetailRow label="Runs" value={typeof report.runs === "number" ? String(report.runs) : null} />
+            <DetailRow
+              label="Runs"
+              value={typeof report.runs === "number" ? String(report.runs) : null}
+            />
             <DetailRow label="Orphaned?" value={ynYes(report.orphanedReportObjectYn)} />
             <DetailRow label="Executive Visibility" value={ynYes(doc?.executiveVisibilityYn)} />
             <DetailRow
@@ -178,7 +187,10 @@ export function ReportDetailsTable({
               label="Report Tags"
               value={
                 report.objectTags && report.objectTags.length > 0
-                  ? report.objectTags.map((tag) => tag.name).filter(Boolean).join(", ")
+                  ? report.objectTags
+                      .map((tag) => tag.name)
+                      .filter(Boolean)
+                      .join(", ")
                   : null
               }
             />

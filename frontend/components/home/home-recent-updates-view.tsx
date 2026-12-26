@@ -26,9 +26,7 @@ function RecentUpdatesList({
 }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-        {title}
-      </p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{title}</p>
       {section.failed ? (
         <p className="text-sm text-foreground">Unable to load {title.toLowerCase()}.</p>
       ) : section.items.length === 0 ? (
@@ -68,10 +66,7 @@ export function HomeRecentUpdatesView({ status, data, error }: HomeRecentUpdates
       >
         {error === "auth_required" ? (
           <>
-            <a
-              href="/auth/login"
-              className="font-medium text-primary hover:underline"
-            >
+            <a href="/auth/login" className="font-medium text-primary hover:underline">
               Sign in
             </a>{" "}
             to view recent updates.

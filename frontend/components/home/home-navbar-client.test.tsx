@@ -32,7 +32,7 @@ describe("HomeNavbarClient", () => {
 
     fireEvent.click(userButton)
     expect(screen.queryByRole("link", { name: "Site settings" })).toBeNull()
-    expect(screen.queryByRole("link", { name: "Analytics", exact: true })).toBeNull()
+    expect(screen.queryByRole("link", { name: /^Analytics$/ })).toBeNull()
     expect(screen.getByRole("link", { name: "Settings" }).getAttribute("href")).toBe(
       "/users/settings",
     )
@@ -43,9 +43,7 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Report Activity" }).getAttribute("href")).toBe(
       "/profile",
     )
-    expect(screen.getByRole("link", { name: "Sign out" }).getAttribute("href")).toBe(
-      "/auth/logout",
-    )
+    expect(screen.getByRole("link", { name: "Sign out" }).getAttribute("href")).toBe("/auth/logout")
     expect(screen.getByRole("button", { name: "Admin" })).toBeTruthy()
 
     fireEvent.click(userButton)
@@ -68,7 +66,7 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Site settings" }).getAttribute("href")).toBe(
       "/settings",
     )
-    expect(screen.getByRole("link", { name: "Analytics", exact: true }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: /^Analytics$/ }).getAttribute("href")).toBe(
       "/analytics",
     )
   })
@@ -95,8 +93,6 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
     expect(screen.getByRole("link", { name: "Terms" }).getAttribute("href")).toBe("/terms")
     expect(screen.getByRole("link", { name: "Reports" }).getAttribute("href")).toBe("/reports")
-    expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe(
-      "/users",
-    )
+    expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe("/users")
   })
 })

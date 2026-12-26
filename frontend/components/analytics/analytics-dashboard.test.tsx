@@ -63,9 +63,7 @@ describe("AnalyticsDashboard", () => {
       />,
     )
 
-    expect(
-      screen.getByText("You do not have permission to view this content."),
-    ).toBeInTheDocument()
+    expect(screen.getByText("You do not have permission to view this content.")).toBeInTheDocument()
   })
 
   it("shows scope notice when user filter is active", () => {

@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { InitiativeDetail } from "@/components/initiatives/initiative-detail"
+import { InitiativesIndex } from "@/components/initiatives/initiatives-index"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { Button } from "@/components/ui/button"
-import { InitiativeDetail } from "@/components/initiatives/initiative-detail"
-import { InitiativesIndex } from "@/components/initiatives/initiatives-index"
 import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { getInitiative, getInitiatives } from "@/lib/initiatives/api"
@@ -83,15 +83,12 @@ export default async function InitiativesPage({
         adminEnabled={currentUser?.adminEnabled ?? false}
       >
         <PageBreadcrumb
-          items={[
-            { label: "Initiatives", href: "/initiatives" },
-            { label: initiative.name },
-          ]}
+          items={[{ label: "Initiatives", href: "/initiatives" }, { label: initiative.name }]}
         />
-        <InitiativeDetail 
-          data={initiative} 
-          canViewOtherUser={canViewOtherUser} 
-          canCreateInitiative={canCreateInitiative} 
+        <InitiativeDetail
+          data={initiative}
+          canViewOtherUser={canViewOtherUser}
+          canCreateInitiative={canCreateInitiative}
         />
       </LibraryShell>
     )

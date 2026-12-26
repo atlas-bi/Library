@@ -3,13 +3,13 @@
 import { Trash2 } from "lucide-react"
 import Link from "next/link"
 import { useCallback, useState, useTransition } from "react"
-import { Button } from "@/components/ui/button"
 import {
   addGroupRoleAction,
   removeGroupRoleAction,
   searchSettingsGroupsAction,
 } from "@/app/settings/actions"
 import { SettingsTypeahead } from "@/components/settings/settings-typeahead"
+import { Button } from "@/components/ui/button"
 import type { GroupRoleAssignmentDto, RoleDto } from "@/lib/settings/types"
 
 interface Props {

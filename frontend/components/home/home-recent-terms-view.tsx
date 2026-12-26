@@ -33,10 +33,7 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
       >
         {error === "auth_required" ? (
           <>
-            <a
-              href="/auth/login"
-              className="font-medium text-primary hover:underline"
-            >
+            <a href="/auth/login" className="font-medium text-primary hover:underline">
               Sign in
             </a>{" "}
             to view recent terms.
@@ -102,10 +99,7 @@ export function HomeRecentTermsView({ status, data, error }: HomeRecentTermsView
           <ul className="space-y-2 text-sm">
             {pending.map((term) => (
               <li key={`pending-${term.id}`}>
-                <Link
-                  href={termDetailHref(term.id)}
-                  className="text-primary hover:underline"
-                >
+                <Link href={termDetailHref(term.id)} className="text-primary hover:underline">
                   {formatRecentTermName(term.name)}
                 </Link>
               </li>

@@ -17,11 +17,7 @@ export function UserGroupsTable({
   canViewGroups: boolean
 }) {
   if (rows.length === 0) {
-    return (
-      <div className="atlas-home-card p-6 text-sm text-foreground">
-        No groups to show.
-      </div>
-    )
+    return <div className="atlas-home-card p-6 text-sm text-foreground">No groups to show.</div>
   }
 
   return (
@@ -39,10 +35,7 @@ export function UserGroupsTable({
             <TableRow key={group.id}>
               <TableCell className="font-medium">
                 {canViewGroups ? (
-                  <Link
-                    href={`/groups?id=${group.id}`}
-                    className="text-primary hover:underline"
-                  >
+                  <Link href={`/groups?id=${group.id}`} className="text-primary hover:underline">
                     {group.name?.trim() || `Group ${group.id}`}
                   </Link>
                 ) : (

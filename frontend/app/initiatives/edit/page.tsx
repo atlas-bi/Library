@@ -1,9 +1,9 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { InitiativeForm } from "@/components/initiatives/initiative-form"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { Button } from "@/components/ui/button"
 import { getCurrentUser, getToken, hasPermission } from "@/lib/auth"
-import { InitiativeForm } from "@/components/initiatives/initiative-form"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { getInitiativeLookupOptionsAction } from "@/lib/initiatives/actions"
 import { getInitiative } from "@/lib/initiatives/api"
@@ -28,7 +28,7 @@ export default async function EditInitiativePage({
 
   const currentUser = await getCurrentUser()
   const resolvedSearchParams = await searchParams
-  
+
   const shellProps = {
     displayName: currentUser?.fullname || currentUser?.username || "Guest",
     isSignedIn: !!currentUser,
@@ -41,9 +41,7 @@ export default async function EditInitiativePage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Initiative not found</h1>
-        <p className="text-sm text-muted-foreground">
-          Missing or invalid initiative id.
-        </p>
+        <p className="text-sm text-muted-foreground">Missing or invalid initiative id.</p>
         <Button asChild className="mt-6" variant="outline">
           <Link href="/initiatives">Back to initiatives</Link>
         </Button>
@@ -56,9 +54,7 @@ export default async function EditInitiativePage({
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for initiatives..">
         <h1 className="atlas-home-heading">Initiative not found</h1>
-        <p className="text-sm text-muted-foreground">
-          Invalid initiative id format.
-        </p>
+        <p className="text-sm text-muted-foreground">Invalid initiative id format.</p>
         <Button asChild className="mt-6" variant="outline">
           <Link href="/initiatives">Back to initiatives</Link>
         </Button>
@@ -68,7 +64,7 @@ export default async function EditInitiativePage({
 
   const detailResult = await getInitiative(id)
   const initiative = detailResult.data
-  
+
   if (!initiative) {
     const message = getUserFriendlyErrorMessage("unknown")
     return (

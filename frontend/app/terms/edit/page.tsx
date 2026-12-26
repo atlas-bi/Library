@@ -84,7 +84,9 @@ export default async function EditTermPage({
   if (!term.permissions?.canEditTerm) {
     return (
       <LibraryShell {...shellProps}>
-        <h1 className="atlas-home-heading text-destructive border-transparent pb-0 mb-2">Access Denied</h1>
+        <h1 className="atlas-home-heading text-destructive border-transparent pb-0 mb-2">
+          Access Denied
+        </h1>
         <p className="text-sm text-muted-foreground mb-6">
           You do not have permission to edit this term.
         </p>

@@ -1,7 +1,6 @@
 "use client"
 
-import { Bold, Code, ExternalLink, Eye, Heading2, Italic, Link, List } from "lucide-react"
-import { Share2 } from "lucide-react"
+import { Bold, Code, ExternalLink, Eye, Heading2, Italic, Link, List, Share2 } from "lucide-react"
 import { useCallback, useEffect, useRef, useState, useTransition } from "react"
 import { searchRecipientsAction, sendShareMailAction } from "@/app/interactions/actions"
 import { InteractionTooltip } from "@/components/interactions/interaction-tooltip"
@@ -61,8 +60,7 @@ export function ShareMailDialog({
     const start = el.selectionStart
     const end = el.selectionEnd
     const selected = message.slice(start, end)
-    const newMessage =
-      message.slice(0, start) + before + selected + after + message.slice(end)
+    const newMessage = message.slice(0, start) + before + selected + after + message.slice(end)
     setMessage(newMessage)
     // restore cursor
     requestAnimationFrame(() => {
@@ -185,7 +183,9 @@ export function ShareMailDialog({
               <Input
                 id="share-recipient-search"
                 value={query}
-                onChange={(e) => { setQuery(e.target.value) }}
+                onChange={(e) => {
+                  setQuery(e.target.value)
+                }}
                 placeholder="search for someone.."
                 autoComplete="off"
               />
@@ -196,7 +196,9 @@ export function ShareMailDialog({
                       <button
                         type="button"
                         className="w-full px-3 py-2 text-left hover:bg-muted"
-                        onClick={() => { addRecipient(item) }}
+                        onClick={() => {
+                          addRecipient(item)
+                        }}
                       >
                         {item.name}
                         {item.email ? (
@@ -216,7 +218,9 @@ export function ShareMailDialog({
             <Input
               id="share-subject"
               value={subject}
-              onChange={(e) => { setSubject(e.target.value) }}
+              onChange={(e) => {
+                setSubject(e.target.value)
+              }}
             />
           </div>
 
@@ -244,10 +248,7 @@ export function ShareMailDialog({
                 <ToolbarBtn title="Ordered list" onClick={() => insertAtLineStart("1. ")}>
                   <List className="size-3.5" />
                 </ToolbarBtn>
-                <ToolbarBtn
-                  title="Insert link"
-                  onClick={() => wrapSelection("[", "](url)")}
-                >
+                <ToolbarBtn title="Insert link" onClick={() => wrapSelection("[", "](url)")}>
                   <Link className="size-3.5" />
                 </ToolbarBtn>
                 <div className="mx-1 h-4 w-px bg-border" />
@@ -272,7 +273,9 @@ export function ShareMailDialog({
                   ref={textareaRef}
                   id="share-message"
                   value={message}
-                  onChange={(e) => { setMessage(e.target.value) }}
+                  onChange={(e) => {
+                    setMessage(e.target.value)
+                  }}
                   rows={7}
                   className="w-full resize-none bg-transparent px-3 py-2 text-sm outline-none"
                 />

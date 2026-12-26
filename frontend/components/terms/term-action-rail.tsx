@@ -14,13 +14,7 @@ import {
 import { EntityEngagementRailActions } from "@/components/interactions/entity-engagement-rail-actions"
 import type { TermDetailDto } from "@/lib/terms/types"
 
-function RailDeleteButton({
-  termId,
-  termName,
-}: {
-  termId: number
-  termName: string
-}) {
+function RailDeleteButton({ termId, termName }: { termId: number; termName: string }) {
   const router = useRouter()
   const [pending, startTransition] = useTransition()
 
@@ -57,8 +51,8 @@ export function TermActionRail({
   const shareUrl = `/terms?id=${term.id}`
 
   const hasAdminActions =
-    term.permissions?.canCreateTerm || 
-    term.permissions?.canEditTerm || 
+    term.permissions?.canCreateTerm ||
+    term.permissions?.canEditTerm ||
     term.permissions?.canDeleteTerm
 
   return (
@@ -70,11 +64,9 @@ export function TermActionRail({
           entityName={term.name}
           entityUrl={shareUrl}
           profileLabel="term profile"
-          
           profilePanel={profilePanel}
           isStarred={term.isStarred}
           starCount={term.starCount}
-          
           features={features}
         />
       </ActionRailGroup>

@@ -1,12 +1,12 @@
 import { render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import type { TaskMaintenanceReportDto } from "@/lib/tasks/types"
 import {
   AuditPanel,
   isOlderThanSixMonths,
   MissingSchedulePanel,
   NewUndocumentedPanel,
 } from "./tasks-bucket-panels"
-import type { TaskMaintenanceReportDto } from "@/lib/tasks/types"
 
 const maintenanceRow = (
   overrides: Partial<TaskMaintenanceReportDto> = {},
@@ -30,9 +30,7 @@ describe("AuditPanel", () => {
 
   it("uses the six-month review hint and last-maintained-on sentence", () => {
     render(
-      <AuditPanel
-        items={[maintenanceRow({ date: "06/01/2026", name: "Recent Audit Report" })]}
-      />,
+      <AuditPanel items={[maintenanceRow({ date: "06/01/2026", name: "Recent Audit Report" })]} />,
     )
 
     expect(

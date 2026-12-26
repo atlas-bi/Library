@@ -6,9 +6,7 @@ function ynFlag(value: unknown): "Y" | "N" {
 
 function defaultImageIds(report: ReportDetail): number[] {
   const images = report.images ?? []
-  return [...images]
-    .sort((a, b) => (a.ordinal ?? 0) - (b.ordinal ?? 0))
-    .map((image) => image.id)
+  return [...images].sort((a, b) => (a.ordinal ?? 0) - (b.ordinal ?? 0)).map((image) => image.id)
 }
 
 export function buildReportUpdateBodyFromDetail(

@@ -4,8 +4,8 @@ import Link from "next/link"
 import { useState, useTransition } from "react"
 import { setAnalyticsErrorResolvedAction } from "@/app/analytics/actions"
 import type { AnalyticsErrorListResponseDto } from "@/lib/analytics/types"
-import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { summarizeUserAgent } from "@/lib/analytics/user-agent"
+import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { AnalyticsLogPagination } from "./analytics-log-pagination"
 
 export function AnalyticsErrorsTable({

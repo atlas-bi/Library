@@ -196,9 +196,7 @@ export function InitiativeDetail({
                       isStarred={c.isStarred}
                       starCount={c.starCount}
                       features={{ sharingEnabled: features?.sharingEnabled }}
-                      profilePanel={
-                        <ProfileAnalyticsPanelClient id={c.id} type="collection" />
-                      }
+                      profilePanel={<ProfileAnalyticsPanelClient id={c.id} type="collection" />}
                     />
                   }
                 />
@@ -206,7 +204,6 @@ export function InitiativeDetail({
             </div>
           </div>
         )}
-
       </div>
     </div>
   )

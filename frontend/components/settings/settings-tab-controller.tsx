@@ -7,11 +7,7 @@ interface Props {
   children: ReactNode
 }
 
-function resolveTabId(
-  rawTabId: string,
-  defaultTab: string,
-  validIds: Set<string>,
-): string | null {
+function resolveTabId(rawTabId: string, defaultTab: string, validIds: Set<string>): string | null {
   if (rawTabId && validIds.has(rawTabId)) return rawTabId
   if (defaultTab && validIds.has(defaultTab)) return defaultTab
   return validIds.values().next().value ?? null

@@ -11,11 +11,7 @@ vi.mock("@/app/settings/actions", () => ({
 }))
 
 vi.mock("@/components/settings/settings-typeahead", () => ({
-  SettingsTypeahead: ({
-    onSelect,
-  }: {
-    onSelect: (item: { id: number; name: string }) => void
-  }) => (
+  SettingsTypeahead: ({ onSelect }: { onSelect: (item: { id: number; name: string }) => void }) => (
     <button type="button" onClick={() => onSelect({ id: 5, name: "Finance Team" })}>
       pick-group
     </button>

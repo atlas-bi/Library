@@ -52,6 +52,18 @@ jobs:
       - name: install node deps
         run: pnpm install --ignore-scripts --frozen-lockfile
 
+      - name: frontend typecheck
+        run: pnpm run frontend:typecheck
+
+      - name: frontend lint
+        run: pnpm run frontend:lint
+
+      - name: frontend build
+        run: pnpm run frontend:build
+        env:
+          API_URL: http://localhost:5001
+          NEXT_PUBLIC_API_URL: http://localhost:5001
+
       - name: test with coverage
         run: pnpm run frontend:test:coverage
 

@@ -6,10 +6,7 @@ describe("PageBreadcrumb", () => {
   it("renders Home, then the section, then the item", () => {
     render(
       <PageBreadcrumb
-        items={[
-          { label: "Terms", href: "/terms" },
-          { label: "Average Length of Stay" },
-        ]}
+        items={[{ label: "Terms", href: "/terms" }, { label: "Average Length of Stay" }]}
       />,
     )
 

@@ -19,13 +19,8 @@ export function TermSectionNav({
       <ul className="flex flex-wrap items-center gap-1">
         {links.map((link, index) => (
           <li key={link.href} className="flex items-center">
-            {index > 0 ? (
-              <span className="mx-2 text-muted-foreground">/</span>
-            ) : null}
-            <a
-              href={link.href}
-              className="text-primary hover:text-brand-800 hover:underline"
-            >
+            {index > 0 ? <span className="mx-2 text-muted-foreground">/</span> : null}
+            <a href={link.href} className="text-primary hover:text-brand-800 hover:underline">
               {link.label}
             </a>
           </li>

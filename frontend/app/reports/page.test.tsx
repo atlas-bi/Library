@@ -3,21 +3,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { AuthUser } from "@/lib/auth"
 import type { ReportDetail } from "@/lib/reports/types"
 
-const {
-  cookiesMock,
-  getTokenMock,
-  getCurrentUserMock,
-  getReportDetailByIdMock,
-  redirectMock,
-} = vi.hoisted(() => ({
-  cookiesMock: vi.fn(),
-  getTokenMock: vi.fn<() => Promise<string | null>>(),
-  getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
-  getReportDetailByIdMock: vi.fn(),
-  redirectMock: vi.fn((path: string) => {
-    throw new Error(`NEXT_REDIRECT:${path}`)
-  }),
-}))
+const { cookiesMock, getTokenMock, getCurrentUserMock, getReportDetailByIdMock, redirectMock } =
+  vi.hoisted(() => ({
+    cookiesMock: vi.fn(),
+    getTokenMock: vi.fn<() => Promise<string | null>>(),
+    getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
+    getReportDetailByIdMock: vi.fn(),
+    redirectMock: vi.fn((path: string) => {
+      throw new Error(`NEXT_REDIRECT:${path}`)
+    }),
+  }))
 
 vi.mock("next/headers", () => ({
   cookies: () => cookiesMock(),
@@ -57,7 +52,11 @@ vi.mock("@/components/reports/report-action-rail", () => ({
 }))
 
 vi.mock("@/components/reports/report-relationships-section", () => ({
-  ReportRelationshipsSection: () => <section id="relationships"><h2>Relationships</h2></section>,
+  ReportRelationshipsSection: () => (
+    <section id="relationships">
+      <h2>Relationships</h2>
+    </section>
+  ),
 }))
 
 vi.mock("@/components/profile/profile-analytics-panel", () => ({
@@ -130,9 +129,10 @@ describe("ReportsPage list view", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Reports" })).toBeInTheDocument()
     expect(screen.getByText("Browse documented reports in the library.")).toBeInTheDocument()
-    expect(
-      screen.getByRole("link", { name: "Daily Emergency Department Census" }),
-    ).toHaveAttribute("href", "/reports?id=16")
+    expect(screen.getByRole("link", { name: "Daily Emergency Department Census" })).toHaveAttribute(
+      "href",
+      "/reports?id=16",
+    )
     expect(getReportDetailByIdMock).not.toHaveBeenCalled()
     expect(getReportsListMock).toHaveBeenCalledWith(1, 20)
   })
@@ -154,9 +154,13 @@ describe("ReportsPage detail view", () => {
       }),
     )
 
-    expect(screen.getByRole("heading", { level: 1, name: "Daily Emergency Department Census" })).toBeInTheDocument()
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Daily Emergency Department Census" }),
+    ).toBeInTheDocument()
     expect(screen.getByText("This report is past due for maintenance!")).toBeInTheDocument()
-    expect(screen.getByRole("navigation", { name: "Report sections" })).toHaveTextContent("Description")
+    expect(screen.getByRole("navigation", { name: "Report sections" })).toHaveTextContent(
+      "Description",
+    )
     expect(screen.getByRole("heading", { name: "Description" })).toBeInTheDocument()
     expect(screen.getByText("Developer description")).toBeInTheDocument()
     expect(screen.getByText("Counts are refreshed nightly.")).toBeInTheDocument()

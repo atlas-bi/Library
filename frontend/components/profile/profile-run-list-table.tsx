@@ -43,7 +43,9 @@ export function compareProfileRunListRows(
     if (leftDate !== null && rightDate !== null) return leftDate - rightDate
     if (leftDate !== null) return -1
     if (rightDate !== null) return 1
-    return (left.lastRun ?? "").localeCompare(right.lastRun ?? "", undefined, { sensitivity: "base" })
+    return (left.lastRun ?? "").localeCompare(right.lastRun ?? "", undefined, {
+      sensitivity: "base",
+    })
   }
 
   if (key === "type") {
@@ -94,24 +96,40 @@ export function ProfileRunListTable({ rows }: { rows: ProfileRunListItemDto[] })
       <TableHeader>
         <TableRow>
           <TableHead>
-            <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("name")}>
+            <button
+              type="button"
+              className="font-medium hover:underline"
+              onClick={() => toggleSort("name")}
+            >
               {sortLabel("Name", "name")}
             </button>
           </TableHead>
           {showType ? (
             <TableHead>
-              <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("type")}>
+              <button
+                type="button"
+                className="font-medium hover:underline"
+                onClick={() => toggleSort("type")}
+              >
                 {sortLabel("Type", "type")}
               </button>
             </TableHead>
           ) : null}
           <TableHead>
-            <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("runs")}>
+            <button
+              type="button"
+              className="font-medium hover:underline"
+              onClick={() => toggleSort("runs")}
+            >
               {sortLabel("Runs", "runs")}
             </button>
           </TableHead>
           <TableHead>
-            <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("lastRun")}>
+            <button
+              type="button"
+              className="font-medium hover:underline"
+              onClick={() => toggleSort("lastRun")}
+            >
               {sortLabel("Last Run", "lastRun")}
             </button>
           </TableHead>

@@ -18,9 +18,7 @@ const STATIC_PLACEHOLDER = "/img/report_placeholder_256x256.png"
 
 function sortImageIds(report: ReportDetail): number[] {
   const images = report.images ?? []
-  return [...images]
-    .sort((a, b) => (a.ordinal ?? 0) - (b.ordinal ?? 0))
-    .map((image) => image.id)
+  return [...images].sort((a, b) => (a.ordinal ?? 0) - (b.ordinal ?? 0)).map((image) => image.id)
 }
 
 function thumbSrc(reportId: number, imageId: number) {

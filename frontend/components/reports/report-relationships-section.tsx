@@ -1,6 +1,6 @@
+import { ReportRelationshipGroupsTable } from "@/components/reports/report-relationship-groups-table"
 import { CollectionSnippetCard } from "@/components/snippets/collection-snippet-card"
 import { ReportSnippetCard } from "@/components/snippets/report-snippet-card"
-import { ReportRelationshipGroupsTable } from "@/components/reports/report-relationship-groups-table"
 import {
   toCollectionListItem,
   toCollectionReportSnippet,
@@ -56,7 +56,10 @@ export function ReportRelationshipsSection({ report }: { report: ReportDetail })
           </h3>
           <div className="grid gap-4 md:grid-cols-2">
             {collections.map((collection) => (
-              <CollectionSnippetCard key={collection.id} collection={toCollectionListItem(collection)} />
+              <CollectionSnippetCard
+                key={collection.id}
+                collection={toCollectionListItem(collection)}
+              />
             ))}
           </div>
         </div>

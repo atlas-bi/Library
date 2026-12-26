@@ -21,7 +21,12 @@ const baseReport: ReportDetail = {
     maintenanceSchedule: { id: 3, name: "Quarterly" },
     estimatedRunFrequency: { id: 4, name: "Daily" },
     fragilityTags: [{ id: 1, name: "Complex SQL" }],
-    operationalOwner: { id: 2, fullName: "Maya Patel", username: "mpatel", email: "mpatel@example.com" },
+    operationalOwner: {
+      id: 2,
+      fullName: "Maya Patel",
+      username: "mpatel",
+      email: "mpatel@example.com",
+    },
     serviceRequests: [
       {
         id: 9,

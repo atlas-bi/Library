@@ -52,9 +52,7 @@ export default async function SettingsPage() {
     access.canManageSiteSettings ? getTheme() : null,
     access.canManageSiteSettings ? getDefaultEtl() : null,
     access.canManageSiteSettings ? getSearch() : null,
-    ...(access.canManageMetaFields
-      ? META_FIELD_TAG_TYPES.map((tagType) => getTags(tagType))
-      : []),
+    ...(access.canManageMetaFields ? META_FIELD_TAG_TYPES.map((tagType) => getTags(tagType)) : []),
   ])
 
   const [

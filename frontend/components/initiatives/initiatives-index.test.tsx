@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi, beforeEach } from "vitest"
-import { InitiativesIndex } from "./initiatives-index"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import { toggleStarAction } from "@/lib/initiatives/actions"
+import { InitiativesIndex } from "./initiatives-index"
 
 vi.mock("@/lib/initiatives/actions", () => ({
   toggleStarAction: vi.fn(),
@@ -31,9 +31,7 @@ describe("InitiativesIndex", () => {
 
 describe("InitiativesIndex - Star Toggle", () => {
   const mockData = {
-    items: [
-      { id: 1, name: "Initiative A", isStarred: false, starCount: 3 },
-    ],
+    items: [{ id: 1, name: "Initiative A", isStarred: false, starCount: 3 }],
     total: 1,
     page: 1,
     pageSize: 20,
@@ -50,7 +48,9 @@ describe("InitiativesIndex - Star Toggle", () => {
       error: null,
     })
 
-    const { container } = render(<InitiativesIndex data={mockData as any} canCreateInitiative={false} />)
+    const { container } = render(
+      <InitiativesIndex data={mockData as any} canCreateInitiative={false} />,
+    )
     expect(container.querySelector(".atlas-snippet-card")).toBeTruthy()
 
     const starButton = screen.getByRole("button", { name: /star/i })
@@ -61,7 +61,7 @@ describe("InitiativesIndex - Star Toggle", () => {
 
   it("reverts UI on failed toggle", async () => {
     const user = userEvent.setup()
-    const alertMock = vi.spyOn(window, "alert").mockImplementation(() => { })
+    const alertMock = vi.spyOn(window, "alert").mockImplementation(() => {})
     vi.mocked(toggleStarAction).mockResolvedValue({
       data: null,
       error: "service_unavailable",

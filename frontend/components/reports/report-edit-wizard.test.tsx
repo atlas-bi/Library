@@ -43,7 +43,10 @@ describe("ReportEditWizard", () => {
 
     expect(screen.getByDisplayValue("Developer copy")).toBeInTheDocument()
     expect(screen.getByDisplayValue("Assumptions copy")).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: "Description" })).toHaveAttribute("aria-current", "step")
+    expect(screen.getByRole("link", { name: "Description" })).toHaveAttribute(
+      "aria-current",
+      "step",
+    )
     expect(window.location.hash).toBe("#description")
   })
 

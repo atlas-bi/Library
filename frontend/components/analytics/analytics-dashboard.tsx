@@ -1,25 +1,24 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useState, useTransition } from "react"
 import {
   loadAnalyticsDashboardAction,
   refreshAnalyticsLiveUsersAction,
 } from "@/app/analytics/actions"
-import type { AnalyticsPageFilters } from "@/lib/analytics/types"
 import type { AnalyticsRangeId } from "@/lib/analytics/date-ranges"
 import { formatAnalyticsCount, formatAnalyticsLoadTime } from "@/lib/analytics/format"
 import { buildAnalyticsUrlQuery } from "@/lib/analytics/page-filters"
-import type { AnalyticsDashboardData } from "@/lib/analytics/types"
+import type { AnalyticsDashboardData, AnalyticsPageFilters } from "@/lib/analytics/types"
 import type { AppErrorCode } from "@/lib/app-error"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { AnalyticsActiveUsersTable } from "./analytics-active-users-table"
-import { AnalyticsScopeNotice } from "./analytics-scope-notice"
 import { AnalyticsBarDataTable } from "./analytics-bar-data-table"
 import { AnalyticsErrorsTable } from "./analytics-errors-table"
 import { AnalyticsRangeSelect } from "./analytics-range-select"
+import { AnalyticsScopeNotice } from "./analytics-scope-notice"
 import { AnalyticsTracesTable } from "./analytics-traces-table"
-import dynamic from "next/dynamic"
 import "./analytics-dashboard.css"
 
 const AnalyticsVisitsChart = dynamic(
