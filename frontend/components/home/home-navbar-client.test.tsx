@@ -36,13 +36,8 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Settings" }).getAttribute("href")).toBe(
       "/users/settings",
     )
-    expect(screen.getByRole("link", { name: "About Analytics" }).getAttribute("href")).toBe(
-      "/about_analytics",
-    )
-    expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
-    expect(screen.getByRole("link", { name: "Report Activity" }).getAttribute("href")).toBe(
-      "/profile",
-    )
+    expect(screen.queryByRole("link", { name: "Tasks" })).toBeNull()
+    expect(screen.queryByRole("link", { name: "Report Activity" })).toBeNull()
     expect(screen.getByRole("link", { name: "Sign out" }).getAttribute("href")).toBe(
       "/auth/logout",
     )
@@ -52,7 +47,7 @@ describe("HomeNavbarClient", () => {
     expect(screen.queryByRole("link", { name: "Sign out" })).toBeNull()
   })
 
-  it("shows site settings and analytics only when those flags are set", () => {
+  it("shows gated site tools only when their flags are set", () => {
     render(
       <HomeNavbarClient
         displayName="Chris"
@@ -61,6 +56,8 @@ describe("HomeNavbarClient", () => {
         adminEnabled={false}
         showSiteSettings
         showAnalytics
+        showTasks
+        showReportActivity
       />,
     )
 
@@ -68,8 +65,12 @@ describe("HomeNavbarClient", () => {
     expect(screen.getByRole("link", { name: "Site settings" }).getAttribute("href")).toBe(
       "/settings",
     )
-    expect(screen.getByRole("link", { name: "Analytics", exact: true }).getAttribute("href")).toBe(
+    expect(screen.getByRole("link", { name: /^Analytics$/ }).getAttribute("href")).toBe(
       "/analytics",
+    )
+    expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
+    expect(screen.getByRole("link", { name: "Report Activity" }).getAttribute("href")).toBe(
+      "/profile",
     )
   })
 
@@ -92,7 +93,7 @@ describe("HomeNavbarClient", () => {
     render(<HomeNavbarClient displayName="Chris" isSignedIn isAdministrator adminEnabled={false} />)
 
     fireEvent.click(screen.getByRole("button", { name: /site menu/i }))
-    expect(screen.getByRole("link", { name: "Tasks" }).getAttribute("href")).toBe("/tasks")
+    expect(screen.queryByRole("link", { name: "Tasks" })).toBeNull()
     expect(screen.getByRole("link", { name: "Terms" }).getAttribute("href")).toBe("/terms")
     expect(screen.getByRole("link", { name: "Reports" }).getAttribute("href")).toBe("/reports")
     expect(screen.getByRole("link", { name: "Your profile" }).getAttribute("href")).toBe(

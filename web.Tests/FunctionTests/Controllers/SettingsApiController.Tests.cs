@@ -26,6 +26,7 @@ public class SettingsApiControllerTests
         Assert.Contains(methods, method => method.GetCustomAttribute<HttpGetAttribute>()?.Template == "search");
         Assert.Contains(methods, method => method.GetCustomAttribute<HttpGetAttribute>()?.Template == "permissions");
         Assert.Contains(methods, method => method.GetCustomAttribute<HttpGetAttribute>()?.Template == "roles");
+        Assert.Contains(methods, method => method.GetCustomAttribute<HttpGetAttribute>()?.Template == "role-options");
         Assert.Contains(methods, method => method.GetCustomAttribute<HttpGetAttribute>()?.Template == "tags/{type}");
     }
 
@@ -93,6 +94,7 @@ public class SettingsApiControllerTests
         Assert.IsType<ForbidResult>((await denied.GetSearch()).Result);
         Assert.IsType<ForbidResult>((await denied.GetPermissions()).Result);
         Assert.IsType<ForbidResult>((await denied.GetRoles()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetRoleOptions()).Result);
         Assert.IsType<ForbidResult>((await denied.GetUserRoles()).Result);
         Assert.IsType<ForbidResult>((await denied.GetGroupRoles()).Result);
         Assert.IsType<ForbidResult>((await denied.GetTags("tags")).Result);
@@ -103,6 +105,7 @@ public class SettingsApiControllerTests
         Assert.IsType<OkObjectResult>((await BuildController(context, "Manage Global Site Settings").GetSearch()).Result);
         Assert.IsType<OkObjectResult>((await BuildController(context, "Edit Role Permissions").GetPermissions()).Result);
         Assert.IsType<OkObjectResult>((await BuildController(context, "Edit Role Permissions").GetRoles()).Result);
+        Assert.IsType<OkObjectResult>((await BuildController(context, "Edit User Permissions").GetRoleOptions()).Result);
         Assert.IsType<OkObjectResult>((await BuildController(context, "Edit User Permissions").GetUserRoles()).Result);
         Assert.IsType<OkObjectResult>((await BuildController(context, "Edit Group Permissions").GetGroupRoles()).Result);
         Assert.IsType<OkObjectResult>((await BuildController(context, "Create Parameters").GetTags("tags")).Result);

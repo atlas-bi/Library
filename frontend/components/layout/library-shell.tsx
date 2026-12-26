@@ -7,6 +7,10 @@ import { HomeSearchClient } from "@/components/home/home-search-client"
 import { getCurrentUser, hasPermission } from "@/lib/auth"
 import { siteSectionLinks } from "@/lib/site-nav"
 import { getSettingsAccess, hasAnySettingsAccess } from "@/lib/settings/nav"
+import {
+  canAccessMaintenanceTasksNav,
+  canAccessReportActivityNav,
+} from "@/lib/site-tool-nav"
 
 type LibraryShellProps = {
   displayName: string
@@ -33,7 +37,8 @@ async function LibraryNavbarWithSession(props: NavbarProps) {
       currentUserId={navbarUserId}
       showSiteSettings={hasAnySettingsAccess(getSettingsAccess(user))}
       showAnalytics={!!user && hasPermission(user, "View Site Analytics")}
-      showTasks={props.isSignedIn}
+      showTasks={canAccessMaintenanceTasksNav(user)}
+      showReportActivity={canAccessReportActivityNav(user)}
     />
   )
 }

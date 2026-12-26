@@ -12,6 +12,7 @@ import {
   getEtl,
   getGroupRoles,
   getPermissions,
+  getRoleOptions,
   getRoles,
   getSearch,
   getSiteMessages,
@@ -31,11 +32,15 @@ export default async function SettingsPage() {
     return null
   }
 
+  const needsRoleOptions =
+    (access.canEditUsers || access.canEditGroups) && !access.canEditRoles
+
   const [
     rolesResult,
     permissionsResult,
     userRolesResult,
     groupRolesResult,
+    roleOptionsResult,
     messagesResult,
     etlResult,
     themeResult,
@@ -47,6 +52,7 @@ export default async function SettingsPage() {
     access.canEditRoles ? getPermissions() : null,
     access.canEditUsers ? getUserRoles() : null,
     access.canEditGroups ? getGroupRoles() : null,
+    needsRoleOptions ? getRoleOptions() : null,
     access.canManageSiteSettings ? getSiteMessages() : null,
     access.canManageSiteSettings ? getEtl() : null,
     access.canManageSiteSettings ? getTheme() : null,
@@ -68,6 +74,13 @@ export default async function SettingsPage() {
     stratImps,
     tags,
   ] = tagResults
+
+  const assignmentRoles =
+    rolesResult?.ok === true
+      ? rolesResult.data
+      : roleOptionsResult?.ok === true
+        ? roleOptionsResult.data.map((role) => ({ ...role, permissions: [] }))
+        : []
 
   const tagLoadErrors = access.canManageMetaFields
     ? [
@@ -106,7 +119,7 @@ export default async function SettingsPage() {
           {userRolesResult?.ok ? (
             <UserRolesPanel
               initialAssignments={userRolesResult.data}
-              availableRoles={rolesResult?.ok ? rolesResult.data : []}
+              availableRoles={assignmentRoles}
             />
           ) : (
             <p className="text-red-500">
@@ -121,7 +134,7 @@ export default async function SettingsPage() {
           {groupRolesResult?.ok ? (
             <GroupRolesPanel
               initialAssignments={groupRolesResult.data}
-              availableRoles={rolesResult?.ok ? rolesResult.data : []}
+              availableRoles={assignmentRoles}
             />
           ) : (
             <p className="text-red-500">
