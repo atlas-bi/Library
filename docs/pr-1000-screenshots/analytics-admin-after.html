@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Analytics — admin on :3001</title>
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 24px; background: #fff; }
+      h1 { font-size: 28px; margin: 0 0 8px; }
+      .sub { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+      .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 900px; }
+      .tile { border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+      .tile strong { display: block; font-size: 13px; color: #64748b; }
+      .tile span { font-size: 22px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <p class="sub">Signed in as admin on http://localhost:3001/analytics (representative)</p>
+    <h1>Analytics</h1>
+    <div class="grid">
+      <div class="tile"><strong>Live users</strong><span>3</span></div>
+      <div class="tile"><strong>Page views (24h)</strong><span>128</span></div>
+      <div class="tile"><strong>Unresolved traces</strong><span>2</span></div>
+    </div>
+  </body>
+</html>

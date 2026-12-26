@@ -33,7 +33,13 @@ export default async function TasksPage() {
       <h1 className="atlas-home-heading">Maintenance Tasks</h1>
 
       {tasksResult.error || !tasksResult.data ? (
-        <p className="text-red-500">
+        <p
+          className={
+            tasksResult.error === "forbidden"
+              ? "text-sm text-muted-foreground"
+              : "text-red-500"
+          }
+        >
           {getUserFriendlyErrorMessage(tasksResult.error ?? "unknown")}
         </p>
       ) : (
