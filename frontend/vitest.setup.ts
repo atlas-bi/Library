@@ -1,7 +1,5 @@
-import { expect, vi } from 'vitest';
-import * as matchers from '@testing-library/jest-dom/matchers';
-
-expect.extend(matchers);
+import '@testing-library/jest-dom/vitest';
+import { vi } from 'vitest';
 
 global.ResizeObserver = class ResizeObserver {
     observe = vi.fn();
