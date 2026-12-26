@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using Atlas_Web.Configuration;
 using Atlas_Web.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
@@ -160,20 +161,29 @@ public class CustomClaimsTransformer : IClaimsTransformation
         }
         else
         {
-            me = await _context
-                .Users.Include(x => x.UserRoleLinks)
-                    .ThenInclude(x => x.UserRoles)
-                        .ThenInclude(x => x.RolePermissionLinks)
-                            .ThenInclude(x => x.RolePermissions)
-                .Include(x => x.UserPreferences)
-                .Include(x => x.UserGroupsMemberships)
-                .Include(x => x.UserGroupsMemberships)
-                    .ThenInclude(x => x.Group)
-                        .ThenInclude(x => x.GroupRoleLinks)
-                            .ThenInclude(x => x.UserRoles)
-                                .ThenInclude(x => x.RolePermissionLinks)
-                                    .ThenInclude(x => x.RolePermissions)
-                .SingleOrDefaultAsync(x => x.Username == username);
+            me = null;
+            foreach (var candidate in IdentityUsernames.Candidates(username))
+            {
+                me = await _context
+                    .Users.Include(x => x.UserRoleLinks)
+                        .ThenInclude(x => x.UserRoles)
+                            .ThenInclude(x => x.RolePermissionLinks)
+                                .ThenInclude(x => x.RolePermissions)
+                    .Include(x => x.UserPreferences)
+                    .Include(x => x.UserGroupsMemberships)
+                    .Include(x => x.UserGroupsMemberships)
+                        .ThenInclude(x => x.Group)
+                            .ThenInclude(x => x.GroupRoleLinks)
+                                .ThenInclude(x => x.UserRoles)
+                                    .ThenInclude(x => x.RolePermissionLinks)
+                                        .ThenInclude(x => x.RolePermissions)
+                    .SingleOrDefaultAsync(x => x.Username == candidate);
+
+                if (me != null)
+                {
+                    break;
+                }
+            }
         }
 
         if (me == null)

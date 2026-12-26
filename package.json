@@ -121,7 +121,7 @@
     "saml:setup": "git submodule update --rebase --remote; cd idp/; npm install"
   },
   "lint-staged": {
-    "*.cs": "dotnet csharpier format .",
+    "*.cs": "dotnet csharpier format",
     "**/*.{ts,css,less,scss,js,json,md,yaml,html}": "prettier --config .prettierrc --write"
   },
   "config": {

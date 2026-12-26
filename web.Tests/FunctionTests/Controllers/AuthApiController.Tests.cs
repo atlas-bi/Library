@@ -9,12 +9,13 @@ using Atlas_Web.Models;
 using Atlas_Web.Services;
 using ITfoxtec.Identity.Saml2.Schemas;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Moq;
 using Xunit;
@@ -61,7 +62,10 @@ public class AuthApiControllerTests
     public async Task Login_ReturnsNotFound_WhenConfiguredDemoUserDoesNotExist()
     {
         await using var context = CreateContext();
-        var controller = BuildController(context, BuildConfig(("Demo", "True"), ("DEMO_ADMIN_USERNAME", "missing")));
+        var controller = BuildController(
+            context,
+            BuildConfig(("Demo", "True"), ("DEMO_ADMIN_USERNAME", "missing"))
+        );
 
         var result = await controller.Login("http://localhost:3000/auth/callback");
 
@@ -73,7 +77,14 @@ public class AuthApiControllerTests
     public async Task Login_UsesDefaultRedirect_WhenReturnUrlIsMissing()
     {
         await using var context = CreateContext();
-        context.Users.Add(new User { UserId = 7, Username = "Default", FullnameCalc = "Default User" });
+        context.Users.Add(
+            new User
+            {
+                UserId = 7,
+                Username = "Default",
+                FullnameCalc = "Default User",
+            }
+        );
         await context.SaveChangesAsync();
 
         var codes = new LoginCodeStore();
@@ -93,7 +104,14 @@ public class AuthApiControllerTests
     public async Task Login_UsesDefaultRedirect_WhenReturnUrlIsUnsafe(string returnUrl)
     {
         await using var context = CreateContext();
-        context.Users.Add(new User { UserId = 7, Username = "Default", FullnameCalc = "Default User" });
+        context.Users.Add(
+            new User
+            {
+                UserId = 7,
+                Username = "Default",
+                FullnameCalc = "Default User",
+            }
+        );
         await context.SaveChangesAsync();
 
         var codes = new LoginCodeStore();
@@ -145,7 +163,7 @@ public class AuthApiControllerTests
     }
 
     [Fact]
-    public async Task Login_RedirectsToSamlLogin_WhenDemoModeIsDisabledAndUserIsAnonymous()
+    public async Task Login_ChallengesNegotiate_WhenDemoModeIsDisabledAndUserIsAnonymous()
     {
         await using var context = CreateContext();
         var controller = BuildController(
@@ -156,10 +174,10 @@ public class AuthApiControllerTests
 
         var result = await controller.Login();
 
-        var redirect = Assert.IsType<RedirectResult>(result);
+        var challenge = Assert.IsType<ChallengeResult>(result);
         Assert.Equal(
-            "/Auth/Login?returnUrl=%2Fapi%2Fauth%2Flogin%3FreturnUrl%3Dhttp%253A%252F%252Flocalhost%253A3000%252Fauth%252Fcallback",
-            redirect.Url
+            new[] { NegotiateDefaults.AuthenticationScheme },
+            challenge.AuthenticationSchemes
         );
     }
 
@@ -167,7 +185,14 @@ public class AuthApiControllerTests
     public async Task Login_RedirectsToSaml_WhenDemoModeIsEnabledAndSamlIsConfigured()
     {
         await using var context = CreateContext();
-        context.Users.Add(new User { UserId = 7, Username = "Default", FullnameCalc = "Default User" });
+        context.Users.Add(
+            new User
+            {
+                UserId = 7,
+                Username = "Default",
+                FullnameCalc = "Default User",
+            }
+        );
         await context.SaveChangesAsync();
 
         var controller = BuildController(
@@ -191,7 +216,11 @@ public class AuthApiControllerTests
         var controller = BuildController(
             context,
             BuildConfig(("Demo", "False"), ("Saml2:Issuer", "atlas-library")),
-            BuildPrincipal(username: "RIVERSIDE\\chris", isAuthenticated: true, authenticationType: "Negotiate")
+            BuildPrincipal(
+                username: "RIVERSIDE\\chris",
+                isAuthenticated: true,
+                authenticationType: "Negotiate"
+            )
         );
 
         var result = await controller.Login("http://localhost:3000/auth/callback");
@@ -234,6 +263,42 @@ public class AuthApiControllerTests
         var redirect = Assert.IsType<RedirectResult>(result);
         Assert.StartsWith("http://localhost:3000/auth/callback?code=", redirect.Url);
         Assert.False(string.IsNullOrWhiteSpace(ReadIssuedToken(redirect, codes)));
+    }
+
+    [Fact]
+    public async Task Login_IssuesTokenForWindowsUser_WhenStoredWithoutDomainPrefix()
+    {
+        await using var context = CreateContext();
+        context.Users.Add(
+            new User
+            {
+                UserId = 42,
+                Username = "chris",
+                FullnameCalc = "Chris",
+            }
+        );
+        await context.SaveChangesAsync();
+
+        var codes = new LoginCodeStore();
+        var controller = BuildController(
+            context,
+            BuildConfig(("Demo", "False")),
+            codes: codes,
+            principal: BuildPrincipal(
+                username: "RIVERSIDE\\chris",
+                isAuthenticated: true,
+                authenticationType: "Negotiate"
+            )
+        );
+
+        var result = await controller.Login("http://localhost:3000/auth/callback");
+
+        var redirect = Assert.IsType<RedirectResult>(result);
+        var token = ReadIssuedToken(redirect, codes);
+        var jwtToken = new JwtSecurityTokenHandler().ReadJwtToken(token);
+
+        Assert.Equal("chris", jwtToken.Claims.Single(c => c.Type == ClaimTypes.Name).Value);
+        Assert.Equal("42", jwtToken.Claims.Single(c => c.Type == "UserId").Value);
     }
 
     [Fact]
@@ -289,7 +354,7 @@ public class AuthApiControllerTests
 
         var unauthorized = Assert.IsType<UnauthorizedObjectResult>(result);
         Assert.Equal(
-            "Authenticated SAML user could not be resolved.",
+            "Authenticated user could not be resolved.",
             ReadProperty<string>(unauthorized.Value, "error")
         );
     }
@@ -388,7 +453,9 @@ public class AuthApiControllerTests
     {
         var target = new Uri(redirect.Url!, UriKind.Absolute);
         Assert.DoesNotContain("token=", target.Query, StringComparison.OrdinalIgnoreCase);
-        var code = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(target.Query)["code"].Single();
+        var code = Microsoft
+            .AspNetCore.WebUtilities.QueryHelpers.ParseQuery(target.Query)["code"]
+            .Single();
         Assert.True(codes.TryConsume(code, out var token));
         Assert.False(codes.TryConsume(code, out _));
         return token;

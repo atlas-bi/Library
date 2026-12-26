@@ -6,10 +6,11 @@ using Atlas_Web.Models;
 using Atlas_Web.Services;
 using ITfoxtec.Identity.Saml2.Schemas;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Negotiate;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Atlas_Web.Controllers.Api;
@@ -38,7 +39,11 @@ public class AuthApiController : ControllerBase
 
     [AllowAnonymous]
     [HttpGet("login")]
-    [SuppressMessage("Security", "S5146:HTTP request redirections should not be open to forging attacks", Justification = "URL is validated against CORS allowlist in GetSafeRedirectUrl before redirect")]
+    [SuppressMessage(
+        "Security",
+        "S5146:HTTP request redirections should not be open to forging attacks",
+        Justification = "URL is validated against CORS allowlist in GetSafeRedirectUrl before redirect"
+    )]
 #pragma warning disable CS8632 // The annotation for nullable reference types should only be used in code within a '#nullable' annotations context - False positive: #nullable enable is set at file scope
     public async Task<IActionResult> Login([FromQuery] string? returnUrl = null)
 #pragma warning restore CS8632
@@ -65,8 +70,8 @@ public class AuthApiController : ControllerBase
             var selectedDemoUsername = string.IsNullOrWhiteSpace(demoUsername)
                 ? "Default"
                 : demoUsername.Trim();
-            var user = await _context.Users.FirstOrDefaultAsync(
-                x => x.Username == selectedDemoUsername
+            var user = await _context.Users.FirstOrDefaultAsync(x =>
+                x.Username == selectedDemoUsername
             );
 
             if (user == null)
@@ -84,13 +89,13 @@ public class AuthApiController : ControllerBase
         }
         else if (User.Identity?.IsAuthenticated != true)
         {
-            return Redirect(BuildSamlLoginUrl(safeReturnUrl));
+            return Challenge(NegotiateDefaults.AuthenticationScheme);
         }
 
         var apiUser = await ResolveAuthenticatedUserAsync(User);
         if (apiUser == null)
         {
-            return Unauthorized(new { error = "Authenticated SAML user could not be resolved." });
+            return Unauthorized(new { error = "Authenticated user could not be resolved." });
         }
 
         var token = _jwt.IssueToken(
@@ -122,9 +127,10 @@ public class AuthApiController : ControllerBase
 
     private IActionResult GetSafeRedirectUrl(string? returnUrl)
     {
-        var allowedOrigins = _config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
+        var allowedOrigins =
+            _config.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
         var defaultCallbackPath = _config["Auth:DefaultCallbackPath"];
-        
+
         if (string.IsNullOrWhiteSpace(defaultCallbackPath))
         {
             return BadRequest("Auth:DefaultCallbackPath is not configured.");
@@ -152,10 +158,16 @@ public class AuthApiController : ControllerBase
     {
         foreach (var origin in allowedOrigins)
         {
-            if (Uri.TryCreate(origin, UriKind.Absolute, out var parsedOrigin)
-                && string.Equals(parsedOrigin.Scheme, url.Scheme, StringComparison.OrdinalIgnoreCase)
+            if (
+                Uri.TryCreate(origin, UriKind.Absolute, out var parsedOrigin)
+                && string.Equals(
+                    parsedOrigin.Scheme,
+                    url.Scheme,
+                    StringComparison.OrdinalIgnoreCase
+                )
                 && string.Equals(parsedOrigin.Host, url.Host, StringComparison.OrdinalIgnoreCase)
-                && parsedOrigin.Port == url.Port)
+                && parsedOrigin.Port == url.Port
+            )
             {
                 return true;
             }
@@ -163,14 +175,17 @@ public class AuthApiController : ControllerBase
         return false;
     }
 
-    private IActionResult BuildDefaultRedirectUrl(string[] allowedOrigins, string defaultCallbackPath)
+    private IActionResult BuildDefaultRedirectUrl(
+        string[] allowedOrigins,
+        string defaultCallbackPath
+    )
     {
         var defaultOrigin = allowedOrigins.FirstOrDefault();
         if (string.IsNullOrWhiteSpace(defaultOrigin))
         {
             return BadRequest("No allowed origins configured.");
         }
-        
+
         var safeUrl = defaultOrigin.TrimEnd('/') + defaultCallbackPath;
         return Ok(safeUrl);
     }
@@ -202,14 +217,29 @@ public class AuthApiController : ControllerBase
         return null;
     }
 
-    private Task<User?> FindUserByIdentityAsync(string identity)
+    private async Task<User?> FindUserByIdentityAsync(string identity)
     {
-        if (identity.Contains("@"))
+        foreach (var candidate in IdentityUsernames.Candidates(identity))
         {
-            return _context.Users.FirstOrDefaultAsync(x => x.Email == identity || x.Username == identity);
+            User? user;
+            if (candidate.Contains("@"))
+            {
+                user = await _context.Users.FirstOrDefaultAsync(x =>
+                    x.Email == candidate || x.Username == candidate
+                );
+            }
+            else
+            {
+                user = await _context.Users.FirstOrDefaultAsync(x => x.Username == candidate);
+            }
+
+            if (user != null)
+            {
+                return user;
+            }
         }
 
-        return _context.Users.FirstOrDefaultAsync(x => x.Username == identity);
+        return null;
     }
 
     private string BuildSamlLoginUrl(string safeReturnUrl)
@@ -220,11 +250,7 @@ public class AuthApiController : ControllerBase
             safeReturnUrl
         );
 
-        return QueryHelpers.AddQueryString(
-            Url.Content("~/Auth/Login"),
-            "returnUrl",
-            apiLoginUrl
-        );
+        return QueryHelpers.AddQueryString(Url.Content("~/Auth/Login"), "returnUrl", apiLoginUrl);
     }
 
     private IActionResult RedirectWithLoginCode(string safeReturnUrl, string token)
@@ -249,15 +275,17 @@ public class AuthApiController : ControllerBase
     [HttpGet("me")]
     public IActionResult Me()
     {
-        return Ok(new
-        {
-            username = User.Identity?.Name,
-            fullname = User.FindFirst("Fullname")?.Value,
-            userId = User.FindFirst("UserId")?.Value,
-            roles = User.FindAll(ClaimTypes.Role).Select(c => c.Value).ToArray(),
-            permissions = User.FindAll("Permission").Select(c => c.Value).ToArray(),
-            adminEnabled = User.FindFirst("AdminEnabled")?.Value == "Y",
-        });
+        return Ok(
+            new
+            {
+                username = User.Identity?.Name,
+                fullname = User.FindFirst("Fullname")?.Value,
+                userId = User.FindFirst("UserId")?.Value,
+                roles = User.FindAll(ClaimTypes.Role).Select(c => c.Value).ToArray(),
+                permissions = User.FindAll("Permission").Select(c => c.Value).ToArray(),
+                adminEnabled = User.FindFirst("AdminEnabled")?.Value == "Y",
+            }
+        );
     }
 
     [AllowAnonymous]
