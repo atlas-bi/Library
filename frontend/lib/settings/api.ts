@@ -291,6 +291,12 @@ export async function getRoles(): Promise<SettingsResult<RoleDto[]>> {
     return get<RoleDto[]>('/api/settings/roles');
 }
 
+export async function getRoleOptions(): Promise<
+    SettingsResult<Pick<RoleDto, 'id' | 'name'>[]>
+> {
+    return get<Pick<RoleDto, 'id' | 'name'>[]>('/api/settings/role-options');
+}
+
 export async function createRole(
     body: RoleRequest,
 ): Promise<SettingsResult<RoleDto>> {

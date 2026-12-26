@@ -147,6 +147,15 @@ public sealed class SettingsApiController : ControllerBase
             .ToListAsync(cancellationToken));
     }
 
+    [HttpGet("role-options")]
+    public async Task<ActionResult<IReadOnlyList<PermissionDto>>> GetRoleOptions(CancellationToken cancellationToken = default)
+    {
+        if (!User.HasPermission("Edit User Permissions") && !User.HasPermission("Edit Group Permissions")) return Forbid();
+        return Ok(await _context.UserRoles.OrderBy(x => x.Name)
+            .Select(x => new PermissionDto { Id = x.UserRolesId, Name = x.Name })
+            .ToListAsync(cancellationToken));
+    }
+
     [HttpGet("roles")]
     public async Task<ActionResult<IReadOnlyList<RoleDto>>> GetRoles(CancellationToken cancellationToken = default)
     {

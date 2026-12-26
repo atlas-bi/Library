@@ -19,6 +19,7 @@ type HomeNavbarClientProps = {
   showSiteSettings?: boolean
   showAnalytics?: boolean
   showTasks?: boolean
+  showReportActivity?: boolean
 }
 
 type MenuId = "user" | "mobile" | null
@@ -90,7 +91,8 @@ export function HomeNavbarClient({
   currentUserId,
   showSiteSettings = false,
   showAnalytics = false,
-  showTasks = isSignedIn,
+  showTasks = false,
+  showReportActivity = false,
 }: HomeNavbarClientProps) {
   const [openMenu, setOpenMenu] = useState<MenuId>(null)
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -112,11 +114,20 @@ export function HomeNavbarClient({
           if (link.href === "/settings") return showSiteSettings
           if (link.href === "/analytics") return showAnalytics
           if (link.href === "/tasks") return showTasks
+          if (link.href === "/profile") return showReportActivity
           return true
         })
         .map((link) => ({ label: link.label, href: link.href })),
     ],
-    [accountSettingsHref, profileHref, showAnalytics, showSiteSettings, showTasks, starsHref],
+    [
+      accountSettingsHref,
+      profileHref,
+      showAnalytics,
+      showReportActivity,
+      showSiteSettings,
+      showTasks,
+      starsHref,
+    ],
   )
 
   useEffect(() => {
