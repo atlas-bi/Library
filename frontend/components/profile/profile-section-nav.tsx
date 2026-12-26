@@ -51,9 +51,7 @@ export function ProfileSectionNav({
               onClick={() => onTabChange(tab)}
               className={cn(
                 "transition-colors",
-                activeTab === tab
-                  ? "text-primary cursor-default"
-                  : "text-primary hover:underline",
+                activeTab === tab ? "text-primary cursor-default" : "text-primary hover:underline",
               )}
               aria-current={activeTab === tab ? "page" : undefined}
             >

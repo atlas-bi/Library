@@ -2,7 +2,10 @@ import { EntityCardFooter } from "@/components/interactions/entity-card-footer"
 import { ReportSnippetRunAction } from "@/components/interactions/report-snippet-run-action"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
 import type { CollectionFeatureFlagsDto, CollectionReportDto } from "@/lib/collections/types"
-import { getReportImagePlaceholderPath, getReportThumbnailPath } from "@/lib/reports/report-image-url"
+import {
+  getReportImagePlaceholderPath,
+  getReportThumbnailPath,
+} from "@/lib/reports/report-image-url"
 import { truncateText } from "@/lib/text"
 import { SnippetMediaCard } from "./snippet-media-card"
 

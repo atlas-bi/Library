@@ -10,10 +10,7 @@ import { ReportImagesSection } from "@/components/reports/report-images-section"
 import { ReportMaintenanceSection } from "@/components/reports/report-maintenance-section"
 import { ReportQuerySection } from "@/components/reports/report-query-section"
 import { ReportRelationshipsSection } from "@/components/reports/report-relationships-section"
-import {
-  buildReportSectionLinks,
-  ReportSectionNav,
-} from "@/components/reports/report-section-nav"
+import { buildReportSectionLinks, ReportSectionNav } from "@/components/reports/report-section-nav"
 import { ReportTermsSection } from "@/components/reports/report-terms-section"
 import { ReportsListTable } from "@/components/reports/reports-list-table"
 import { AppAlertDialog } from "@/components/ui/app-alert-dialog"
@@ -22,8 +19,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { type AuthUser, getCurrentUser, getToken } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import { getReportDetailById, getReportsList } from "@/lib/reports/api"
-import { getAtlasClientContext } from "@/lib/server-api-auth"
 import type { ReportDetail } from "@/lib/reports/types"
+import { getAtlasClientContext } from "@/lib/server-api-auth"
 
 type ReportsSearchParams = {
   id?: string
@@ -113,9 +110,7 @@ export default async function ReportsPage({
         <header className="mb-6 space-y-3 border-b border-border pb-6">
           <PageBreadcrumb items={[{ label: "Reports" }]} />
           <h1 className="atlas-home-heading mb-0">Reports</h1>
-          <p className="text-sm text-muted-foreground">
-            Browse documented reports in the library.
-          </p>
+          <p className="text-sm text-muted-foreground">Browse documented reports in the library.</p>
         </header>
 
         <ReportsListTable reports={list.reports} />
@@ -194,9 +189,7 @@ export default async function ReportsPage({
   return (
     <LibraryShell {...shellProps} searchPlaceholder="search for reports..">
       <div className="mb-6 space-y-4 border-b border-border pb-6">
-        <PageBreadcrumb
-          items={[{ label: "Reports", href: "/reports" }, { label: title }]}
-        />
+        <PageBreadcrumb items={[{ label: "Reports", href: "/reports" }, { label: title }]} />
         <div className="space-y-3">
           <h1 className="atlas-home-heading mb-0">{title}</h1>
           <div className="text-sm text-muted-foreground">

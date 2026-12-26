@@ -3,16 +3,21 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { AuthUser, Permission } from "@/lib/auth"
 import type { ReportDetail } from "@/lib/reports/types"
 
-const { getTokenMock, getCurrentUserMock, getReportDetailByIdMock, getReportLookupsMock, redirectMock } =
-  vi.hoisted(() => ({
-    getTokenMock: vi.fn<() => Promise<string | null>>(),
-    getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
-    getReportDetailByIdMock: vi.fn(),
-    getReportLookupsMock: vi.fn(() => Promise.resolve({ data: [] })),
-    redirectMock: vi.fn((path: string) => {
-      throw new Error(`NEXT_REDIRECT:${path}`)
-    }),
-  }))
+const {
+  getTokenMock,
+  getCurrentUserMock,
+  getReportDetailByIdMock,
+  getReportLookupsMock,
+  redirectMock,
+} = vi.hoisted(() => ({
+  getTokenMock: vi.fn<() => Promise<string | null>>(),
+  getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
+  getReportDetailByIdMock: vi.fn(),
+  getReportLookupsMock: vi.fn(() => Promise.resolve({ data: [] })),
+  redirectMock: vi.fn((path: string) => {
+    throw new Error(`NEXT_REDIRECT:${path}`)
+  }),
+}))
 
 vi.mock("@/lib/auth", () => ({
   getToken: getTokenMock,

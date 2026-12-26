@@ -34,13 +34,7 @@ function QueryCode({ text }: { text: string }) {
   )
 }
 
-function PrimaryQueryBlock({
-  query,
-  index,
-}: {
-  query: ReportQueryItem
-  index: number
-}) {
+function PrimaryQueryBlock({ query, index }: { query: ReportQueryItem; index: number }) {
   const text = queryText(query)
 
   return (
@@ -59,8 +53,12 @@ function PrimaryQueryBlock({
           </button>
         ) : null}
       </div>
-      {query.language ? <div className="text-sm text-muted-foreground">Language: {query.language}</div> : null}
-      {query.sourceServer ? <div className="text-sm text-muted-foreground">Server: {query.sourceServer}</div> : null}
+      {query.language ? (
+        <div className="text-sm text-muted-foreground">Language: {query.language}</div>
+      ) : null}
+      {query.sourceServer ? (
+        <div className="text-sm text-muted-foreground">Server: {query.sourceServer}</div>
+      ) : null}
       {text ? <QueryCode text={text} /> : null}
     </div>
   )
@@ -93,7 +91,9 @@ function ComponentQueryBlock({ query }: { query: ReportQueryItem }) {
           </button>
         ) : null}
       </div>
-      {query.description?.trim() ? <p className="text-sm text-muted-foreground">{query.description}</p> : null}
+      {query.description?.trim() ? (
+        <p className="text-sm text-muted-foreground">{query.description}</p>
+      ) : null}
       {text ? <QueryCode text={text} /> : null}
     </div>
   )
@@ -112,7 +112,10 @@ export function ReportQuerySection({ report }: { report: ReportDetail }) {
           <PrimaryQueryBlock key={query.id} query={query} index={index} />
         ))}
         {componentQueries.map((query) => (
-          <ComponentQueryBlock key={`component-${query.id}-${query.reportObjectId ?? 0}`} query={query} />
+          <ComponentQueryBlock
+            key={`component-${query.id}-${query.reportObjectId ?? 0}`}
+            query={query}
+          />
         ))}
       </div>
     </section>

@@ -57,9 +57,7 @@ export function TasksSectionNav({
       <ul className="flex flex-wrap items-center text-[0.95rem]">
         {TASK_TAB_ORDER.map((tab, index) => (
           <li key={tab}>
-            {index > 0 ? (
-              <span className="mx-1.5 text-muted-foreground">/</span>
-            ) : null}
+            {index > 0 ? <span className="mx-1.5 text-muted-foreground">/</span> : null}
             <a
               href={`#${tab}`}
               onClick={(event) => {

@@ -1,21 +1,21 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loginPath } from "@/app/auth/return-path"
+import { ScopedSiteAnalyticsCta } from "@/components/analytics/scoped-site-analytics-cta"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileFullView } from "@/components/profile/profile-full-view"
 import { Button } from "@/components/ui/button"
 import { UserGroupsTable } from "@/components/users/user-groups-table"
 import { UserHistorySectionView } from "@/components/users/user-history-section"
-import { ScopedSiteAnalyticsCta } from "@/components/analytics/scoped-site-analytics-cta"
 import { UserPageTabs } from "@/components/users/user-page-tabs"
-import { UserRunListPanel } from "@/components/users/user-run-list-panel"
 import { UserPageUrlSync } from "@/components/users/user-page-url-sync"
+import { UserRunListPanel } from "@/components/users/user-run-list-panel"
 import { UserStarsWorkspace } from "@/components/users/user-stars-workspace"
-import { userProfileHref } from "@/lib/user-menu-links"
 import { UserSubscriptionsTable } from "@/components/users/user-subscriptions-table"
-import { loginPath } from "@/app/auth/return-path"
 import { getCurrentUser, getToken } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
+import { userProfileHref } from "@/lib/user-menu-links"
 import {
   getUserGroups,
   getUserHistory,
@@ -66,7 +66,9 @@ export default async function UsersPage({
         <h1 className="atlas-home-heading">Unable to load user profile</h1>
         <p className="mb-4 text-sm text-muted-foreground">Missing or invalid user id.</p>
         <Button asChild variant="outline">
-          <Link href={userProfileHref(Boolean(currentUser), currentUser?.userId)}>Your profile</Link>
+          <Link href={userProfileHref(Boolean(currentUser), currentUser?.userId)}>
+            Your profile
+          </Link>
         </Button>
       </LibraryShell>
     )

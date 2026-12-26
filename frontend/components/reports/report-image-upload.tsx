@@ -31,10 +31,7 @@ export function ReportImageUpload({
         <p className="text-sm text-muted-foreground">PNG, JPEG, or GIF — maximum 1 MB per file.</p>
       ) : null}
       <div
-        className={cn(
-          "flex gap-3",
-          isInline ? "flex-col sm:flex-row sm:items-center" : "flex-col",
-        )}
+        className={cn("flex gap-3", isInline ? "flex-col sm:flex-row sm:items-center" : "flex-col")}
       >
         <input
           ref={inputRef}

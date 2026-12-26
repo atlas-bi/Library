@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
-import type { ReactNode } from "react"
 import { redirect } from "next/navigation"
+import type { ReactNode } from "react"
 import { loadAnalyticsDashboardAction } from "@/app/analytics/actions"
 import { AnalyticsDashboard } from "@/components/analytics/analytics-dashboard"
 import { AnalyticsPageHeader } from "@/components/analytics/analytics-page-header"
-import { buildInitialAnalyticsFilters } from "@/lib/analytics/page-filters"
 import { LibraryShell } from "@/components/layout/library-shell"
+import { buildInitialAnalyticsFilters } from "@/lib/analytics/page-filters"
 import { type AuthUser, getCurrentUser, getToken, hasPermission } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 
@@ -48,9 +48,7 @@ export default async function AnalyticsPage({ searchParams }: AnalyticsPageProps
 
   if (!user || !hasPermission(user, "View Site Analytics")) {
     return shell(
-      <p className="text-sm text-muted-foreground">
-        {getUserFriendlyErrorMessage("forbidden")}
-      </p>,
+      <p className="text-sm text-muted-foreground">{getUserFriendlyErrorMessage("forbidden")}</p>,
     )
   }
 

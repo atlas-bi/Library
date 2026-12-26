@@ -42,14 +42,13 @@ function buildClearFiltersHref(q: string, type: SearchType, field?: string): str
   return query ? `/search?${query}` : "/search"
 }
 
-function getActiveFacetFilters(
-  params: SearchPageParams,
-): { key: string; values: string[] }[] {
+function getActiveFacetFilters(params: SearchPageParams): { key: string; values: string[] }[] {
   return Object.entries(params)
     .filter(([key]) => !RESERVED_KEYS.has(key))
     .map(([key, value]) => ({
       key,
-      values: typeof value === "string" ? [value] : Array.isArray(value) ? value.filter(Boolean) : [],
+      values:
+        typeof value === "string" ? [value] : Array.isArray(value) ? value.filter(Boolean) : [],
     }))
     .filter((entry) => entry.values.length > 0)
 }
@@ -304,7 +303,11 @@ export default async function SearchPage({
           Filter Results
         </div>
         {type !== "query" ? (
-          <SearchFilterTag label="Type" value={type} removeHref={buildClearFiltersHref(q, "query", field)} />
+          <SearchFilterTag
+            label="Type"
+            value={type}
+            removeHref={buildClearFiltersHref(q, "query", field)}
+          />
         ) : null}
         {field ? (
           <SearchFilterTag
@@ -362,245 +365,250 @@ export default async function SearchPage({
       </div>
 
       <div className="grid w-full gap-6 lg:grid-cols-[minmax(220px,280px)_1fr]">
-      <aside className="space-y-4 lg:sticky lg:top-[calc(var(--atlas-layout-navbar-height)+1rem)] lg:max-h-[calc(100vh-var(--atlas-layout-navbar-height)-2rem)] lg:overflow-y-auto">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Search filters</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <form method="get" className="space-y-3">
-              <input
-                name="q"
-                defaultValue={q}
-                placeholder="Search..."
-                className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-              />
-              <select
-                name="type"
-                defaultValue={type}
-                className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-              >
-                {SEARCH_TYPES.map((searchType) => (
-                  <option key={searchType} value={searchType}>
-                    {searchType}
-                  </option>
-                ))}
-              </select>
-              <input
-                name="pageSize"
-                type="number"
-                min={1}
-                max={100}
-                defaultValue={String(data.pageSize)}
-                className="w-full rounded-md border bg-background px-3 py-2 text-sm"
-              />
-              {type === "reports" && data.filterFields.length > 0 ? (
+        <aside className="space-y-4 lg:sticky lg:top-[calc(var(--atlas-layout-navbar-height)+1rem)] lg:max-h-[calc(100vh-var(--atlas-layout-navbar-height)-2rem)] lg:overflow-y-auto">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Search filters</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form method="get" className="space-y-3">
+                <input
+                  name="q"
+                  defaultValue={q}
+                  placeholder="Search..."
+                  className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                />
                 <select
-                  name="field"
-                  defaultValue={field ?? ""}
+                  name="type"
+                  defaultValue={type}
                   className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                 >
-                  <option value="">All fields</option>
-                  {data.filterFields.map((item) => (
-                    <option key={item.key} value={item.key}>
-                      {item.label}
+                  {SEARCH_TYPES.map((searchType) => (
+                    <option key={searchType} value={searchType}>
+                      {searchType}
                     </option>
                   ))}
                 </select>
-              ) : null}
-              {canUseAdvancedSearch ? (
-                <label className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <input
-                    type="checkbox"
-                    name="advanced"
-                    value="Y"
-                    defaultChecked={advancedRequested}
-                  />
-                  Advanced search
-                </label>
-              ) : null}
-              <Button type="submit" className="w-full">
-                Search
-              </Button>
-            </form>
-          </CardContent>
-        </Card>
-
-        {data.facets.map((facet) => {
-          const selected = new Set(getFacetValues(resolvedSearchParams, facet.key))
-          return (
-            <Card key={facet.key}>
-              <CardHeader>
-                <CardTitle className="text-sm">{facet.key}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {facet.values.map((value) => {
-                  const isActive = selected.has(value.value)
-                  const params = new URLSearchParams()
-                  Object.entries(requestParams).forEach(([key, requestValue]) => {
-                    if (key === facet.key) {
-                      return
-                    }
-                    if (typeof requestValue === "string") {
-                      params.append(key, requestValue)
-                    }
-                    if (Array.isArray(requestValue)) {
-                      requestValue.forEach((v) => {
-                        params.append(key, v)
-                      })
-                    }
-                  })
-
-                  const nextValues = isActive
-                    ? Array.from(selected).filter((item) => item !== value.value)
-                    : [...Array.from(selected), value.value]
-
-                  nextValues.forEach((v) => {
-                    params.append(facet.key, v)
-                  })
-                  params.set("page", "1")
-
-                  return (
-                    <div
-                      key={value.value}
-                      className="flex items-center justify-between gap-2 text-sm"
-                    >
-                      <Link
-                        href={toHrefFromParams(params)}
-                        className={
-                          isActive ? "font-semibold text-primary underline" : "hover:underline"
-                        }
-                      >
-                        {value.value}
-                      </Link>
-                      <span className="text-xs text-muted-foreground">{value.count}</span>
-                    </div>
-                  )
-                })}
-              </CardContent>
-            </Card>
-          )
-        })}
-      </aside>
-
-      <main className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm text-muted-foreground">
-            {data.total} result{data.total === 1 ? "" : "s"} • page {data.page} of {totalPages} •
-            qTime {data.qTime}
-            ms
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {type === "query" && q.trim() ? <SearchQueryStarButton query={q} /> : null}
-            {data.isAdvancedSearch ? <Badge>Advanced mode active</Badge> : null}
-          </div>
-        </div>
-
-        {data.results.length === 0 ? (
-          <Card>
-            <CardContent className="space-y-4 py-10 text-center text-sm text-muted-foreground">
-              <h2 className="text-base font-semibold text-foreground">
-                Not finding what you are looking for?
-              </h2>
-              <p>
-                Are you searching for a private or hidden report? Try out the advanced search
-                filters!
-              </p>
-              <p>
-                Is it a new Hyperspace Report? Hyperspace reports typically are not imported until
-                the following business day.
-              </p>
-              <p>
-                Is it a new SSRS Report? SSRS reports typically take two hours to be loaded into
-                the search results.
-              </p>
+                <input
+                  name="pageSize"
+                  type="number"
+                  min={1}
+                  max={100}
+                  defaultValue={String(data.pageSize)}
+                  className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                />
+                {type === "reports" && data.filterFields.length > 0 ? (
+                  <select
+                    name="field"
+                    defaultValue={field ?? ""}
+                    className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+                  >
+                    <option value="">All fields</option>
+                    {data.filterFields.map((item) => (
+                      <option key={item.key} value={item.key}>
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                ) : null}
+                {canUseAdvancedSearch ? (
+                  <label className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      name="advanced"
+                      value="Y"
+                      defaultChecked={advancedRequested}
+                    />
+                    Advanced search
+                  </label>
+                ) : null}
+                <Button type="submit" className="w-full">
+                  Search
+                </Button>
+              </form>
             </CardContent>
           </Card>
-        ) : (
-          data.results.map((item) => {
-            const highlight = data.highlights.find((h) => h.id === item.id)
-            const descriptionSnippet = highlight?.fields.find(
-              (f) => f.field === "description",
-            )?.snippet
-            const href = buildResultHref(item)
-            const isExternal = item.type === "external"
 
-            if (item.type === "reports") {
-              const highlightedDescription = descriptionSnippet ? (
-                <p className="text-sm text-muted-foreground">
-                  {renderHighlightSnippet(descriptionSnippet)}{" "}
-                  <span className="text-link font-medium">read more</span>
-                </p>
-              ) : undefined
-
-              return (
-                <SearchReportResultCard
-                  key={item.id}
-                  result={item}
-                  descriptionContent={highlightedDescription}
-                />
-              )
-            }
-
+          {data.facets.map((facet) => {
+            const selected = new Set(getFacetValues(resolvedSearchParams, facet.key))
             return (
-              <Card key={item.id}>
-                <CardHeader className="space-y-2">
-                  <div className="flex items-center justify-between gap-3">
-                    <CardTitle className="text-lg">
-                      {isExternal ? (
-                        <a href={href} target="_blank" rel="noreferrer" className="hover:underline">
-                          {item.name}
-                        </a>
-                      ) : (
-                        <Link href={href} className="hover:underline">
-                          {item.name}
-                        </Link>
-                      )}
-                    </CardTitle>
-                    <div className="flex items-center gap-2">
-                      <Badge variant="outline">{item.type}</Badge>
-                      {item.type === "users" || item.type === "groups" ? (
-                        typeof item.isStarred === "boolean" ? (
-                          <SearchResultStarButton
-                            resultType={item.type}
-                            atlasId={item.atlasId}
-                            initialStarred={item.isStarred}
-                          />
-                        ) : null
-                      ) : typeof item.isStarred === "boolean" ? (
-                        <Badge variant={item.isStarred ? "default" : "secondary"}>
-                          {item.isStarred ? "Starred" : "Not starred"}
-                        </Badge>
-                      ) : null}
-                    </div>
-                  </div>
+              <Card key={facet.key}>
+                <CardHeader>
+                  <CardTitle className="text-sm">{facet.key}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                  {descriptionSnippet ? (
-                    <p className="text-sm text-muted-foreground">
-                      {renderHighlightSnippet(descriptionSnippet)}
-                    </p>
-                  ) : item.description ? (
-                    <p className="text-sm text-muted-foreground">{item.description}</p>
-                  ) : null}
-                  {renderResultMeta(item)}
+                  {facet.values.map((value) => {
+                    const isActive = selected.has(value.value)
+                    const params = new URLSearchParams()
+                    Object.entries(requestParams).forEach(([key, requestValue]) => {
+                      if (key === facet.key) {
+                        return
+                      }
+                      if (typeof requestValue === "string") {
+                        params.append(key, requestValue)
+                      }
+                      if (Array.isArray(requestValue)) {
+                        requestValue.forEach((v) => {
+                          params.append(key, v)
+                        })
+                      }
+                    })
+
+                    const nextValues = isActive
+                      ? Array.from(selected).filter((item) => item !== value.value)
+                      : [...Array.from(selected), value.value]
+
+                    nextValues.forEach((v) => {
+                      params.append(facet.key, v)
+                    })
+                    params.set("page", "1")
+
+                    return (
+                      <div
+                        key={value.value}
+                        className="flex items-center justify-between gap-2 text-sm"
+                      >
+                        <Link
+                          href={toHrefFromParams(params)}
+                          className={
+                            isActive ? "font-semibold text-primary underline" : "hover:underline"
+                          }
+                        >
+                          {value.value}
+                        </Link>
+                        <span className="text-xs text-muted-foreground">{value.count}</span>
+                      </div>
+                    )
+                  })}
                 </CardContent>
               </Card>
             )
-          })
-        )}
+          })}
+        </aside>
 
-        {data.total > data.pageSize ? (
-          <div className="flex items-center justify-end gap-2">
-            <Button asChild variant="outline" disabled={data.page <= 1}>
-              <Link href={toHrefFromParams(prevParams)}>Previous</Link>
-            </Button>
-            <Button asChild variant="outline" disabled={data.page >= totalPages}>
-              <Link href={toHrefFromParams(nextParams)}>Next</Link>
-            </Button>
+        <main className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="text-sm text-muted-foreground">
+              {data.total} result{data.total === 1 ? "" : "s"} • page {data.page} of {totalPages} •
+              qTime {data.qTime}
+              ms
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {type === "query" && q.trim() ? <SearchQueryStarButton query={q} /> : null}
+              {data.isAdvancedSearch ? <Badge>Advanced mode active</Badge> : null}
+            </div>
           </div>
-        ) : null}
-      </main>
+
+          {data.results.length === 0 ? (
+            <Card>
+              <CardContent className="space-y-4 py-10 text-center text-sm text-muted-foreground">
+                <h2 className="text-base font-semibold text-foreground">
+                  Not finding what you are looking for?
+                </h2>
+                <p>
+                  Are you searching for a private or hidden report? Try out the advanced search
+                  filters!
+                </p>
+                <p>
+                  Is it a new Hyperspace Report? Hyperspace reports typically are not imported until
+                  the following business day.
+                </p>
+                <p>
+                  Is it a new SSRS Report? SSRS reports typically take two hours to be loaded into
+                  the search results.
+                </p>
+              </CardContent>
+            </Card>
+          ) : (
+            data.results.map((item) => {
+              const highlight = data.highlights.find((h) => h.id === item.id)
+              const descriptionSnippet = highlight?.fields.find(
+                (f) => f.field === "description",
+              )?.snippet
+              const href = buildResultHref(item)
+              const isExternal = item.type === "external"
+
+              if (item.type === "reports") {
+                const highlightedDescription = descriptionSnippet ? (
+                  <p className="text-sm text-muted-foreground">
+                    {renderHighlightSnippet(descriptionSnippet)}{" "}
+                    <span className="text-link font-medium">read more</span>
+                  </p>
+                ) : undefined
+
+                return (
+                  <SearchReportResultCard
+                    key={item.id}
+                    result={item}
+                    descriptionContent={highlightedDescription}
+                  />
+                )
+              }
+
+              return (
+                <Card key={item.id}>
+                  <CardHeader className="space-y-2">
+                    <div className="flex items-center justify-between gap-3">
+                      <CardTitle className="text-lg">
+                        {isExternal ? (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="hover:underline"
+                          >
+                            {item.name}
+                          </a>
+                        ) : (
+                          <Link href={href} className="hover:underline">
+                            {item.name}
+                          </Link>
+                        )}
+                      </CardTitle>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="outline">{item.type}</Badge>
+                        {item.type === "users" || item.type === "groups" ? (
+                          typeof item.isStarred === "boolean" ? (
+                            <SearchResultStarButton
+                              resultType={item.type}
+                              atlasId={item.atlasId}
+                              initialStarred={item.isStarred}
+                            />
+                          ) : null
+                        ) : typeof item.isStarred === "boolean" ? (
+                          <Badge variant={item.isStarred ? "default" : "secondary"}>
+                            {item.isStarred ? "Starred" : "Not starred"}
+                          </Badge>
+                        ) : null}
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {descriptionSnippet ? (
+                      <p className="text-sm text-muted-foreground">
+                        {renderHighlightSnippet(descriptionSnippet)}
+                      </p>
+                    ) : item.description ? (
+                      <p className="text-sm text-muted-foreground">{item.description}</p>
+                    ) : null}
+                    {renderResultMeta(item)}
+                  </CardContent>
+                </Card>
+              )
+            })
+          )}
+
+          {data.total > data.pageSize ? (
+            <div className="flex items-center justify-end gap-2">
+              <Button asChild variant="outline" disabled={data.page <= 1}>
+                <Link href={toHrefFromParams(prevParams)}>Previous</Link>
+              </Button>
+              <Button asChild variant="outline" disabled={data.page >= totalPages}>
+                <Link href={toHrefFromParams(nextParams)}>Next</Link>
+              </Button>
+            </div>
+          ) : null}
+        </main>
       </div>
     </LibraryShell>
   )

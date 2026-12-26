@@ -11,11 +11,7 @@ vi.mock("@/app/settings/actions", () => ({
 }))
 
 vi.mock("@/components/settings/settings-typeahead", () => ({
-  SettingsTypeahead: ({
-    onSelect,
-  }: {
-    onSelect: (item: { id: number; name: string }) => void
-  }) => (
+  SettingsTypeahead: ({ onSelect }: { onSelect: (item: { id: number; name: string }) => void }) => (
     <button type="button" onClick={() => onSelect({ id: 42, name: "Jane Doe" })}>
       pick-user
     </button>
@@ -111,8 +107,8 @@ describe("UserRolesPanel", () => {
     })
 
     expect(screen.getAllByText("Jane Doe")).toHaveLength(1)
-    expect(screen.getAllByRole("button", { name: /remove role manager from jane doe/i })).toHaveLength(
-      1,
-    )
+    expect(
+      screen.getAllByRole("button", { name: /remove role manager from jane doe/i }),
+    ).toHaveLength(1)
   })
 })

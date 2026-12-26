@@ -3,19 +3,27 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { AuthUser } from "@/lib/auth"
 import type { UserPage } from "@/lib/users/types"
 
-const { getTokenMock, getCurrentUserMock, getUserPageMock, getUserStarsMock, getUserGroupsMock, getUserSubscriptionsMock, getUserHistoryMock, redirectMock } =
-  vi.hoisted(() => ({
-    getTokenMock: vi.fn<() => Promise<string | null>>(),
-    getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
-    getUserPageMock: vi.fn(),
-    getUserStarsMock: vi.fn(),
-    getUserGroupsMock: vi.fn(),
-    getUserSubscriptionsMock: vi.fn(),
-    getUserHistoryMock: vi.fn(),
-    redirectMock: vi.fn((path: string) => {
-      throw new Error(`NEXT_REDIRECT:${path}`)
-    }),
-  }))
+const {
+  getTokenMock,
+  getCurrentUserMock,
+  getUserPageMock,
+  getUserStarsMock,
+  getUserGroupsMock,
+  getUserSubscriptionsMock,
+  getUserHistoryMock,
+  redirectMock,
+} = vi.hoisted(() => ({
+  getTokenMock: vi.fn<() => Promise<string | null>>(),
+  getCurrentUserMock: vi.fn<() => Promise<AuthUser | null>>(),
+  getUserPageMock: vi.fn(),
+  getUserStarsMock: vi.fn(),
+  getUserGroupsMock: vi.fn(),
+  getUserSubscriptionsMock: vi.fn(),
+  getUserHistoryMock: vi.fn(),
+  redirectMock: vi.fn((path: string) => {
+    throw new Error(`NEXT_REDIRECT:${path}`)
+  }),
+}))
 
 vi.mock("@/lib/auth", () => ({
   getToken: getTokenMock,

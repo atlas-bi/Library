@@ -1,4 +1,4 @@
-import { FileText, BadgeCheck } from "lucide-react"
+import { BadgeCheck, FileText } from "lucide-react"
 import Link from "next/link"
 import { redirect } from "next/navigation"
 import { MarkdownContent } from "@/components/content/markdown-content"
@@ -70,10 +70,7 @@ export default async function TermsPage({
       )
     }
 
-    const [termResult, reportsResult] = await Promise.all([
-      getTermById(id),
-      getTermReports(id),
-    ])
+    const [termResult, reportsResult] = await Promise.all([getTermById(id), getTermReports(id)])
 
     const term = termResult.data
     const reports = reportsResult.data ?? []
@@ -105,12 +102,7 @@ export default async function TermsPage({
 
     return (
       <LibraryShell {...shellProps} searchPlaceholder="search for terms..">
-        <PageBreadcrumb
-          items={[
-            { label: "Terms", href: "/terms" },
-            { label: term.name },
-          ]}
-        />
+        <PageBreadcrumb items={[{ label: "Terms", href: "/terms" }, { label: term.name }]} />
         <div className="grid min-w-0 items-start gap-4 xl:grid-cols-[auto_minmax(0,1fr)] xl:gap-10">
           <div className="pt-2">
             <TermActionRail
@@ -138,9 +130,11 @@ export default async function TermsPage({
               <TermSectionNav hasDescription={hasDescription} hasReports={hasReports} />
             </div>
             <div className="content space-y-8">
-              {(hasSummary || hasTechnicalDefinition) ? (
+              {hasSummary || hasTechnicalDefinition ? (
                 <>
-                  <h2 id="details" className="atlas-home-heading text-3xl mb-4">Description</h2>
+                  <h2 id="details" className="atlas-home-heading text-3xl mb-4">
+                    Description
+                  </h2>
                   {hasSummary ? (
                     <div className="space-y-4">
                       <h3 className="atlas-home-heading text-2xl mb-2">Summary</h3>
@@ -162,14 +156,12 @@ export default async function TermsPage({
 
               {hasReports ? (
                 <>
-                  <h2 id="reports" className="atlas-home-heading text-3xl mb-4 mt-8">Linked Reports</h2>
+                  <h2 id="reports" className="atlas-home-heading text-3xl mb-4 mt-8">
+                    Linked Reports
+                  </h2>
                   <div className="grid gap-4 md:grid-cols-2">
                     {reports.map((report) => (
-                      <TermRelatedReportCard
-                        key={report.id}
-                        report={report}
-                        features={features}
-                      />
+                      <TermRelatedReportCard key={report.id} report={report} features={features} />
                     ))}
                   </div>
                 </>
@@ -177,7 +169,9 @@ export default async function TermsPage({
             </div>
 
             <div className="mt-8">
-              <h2 id="meta" className="atlas-home-heading text-3xl mb-4">Details</h2>
+              <h2 id="meta" className="atlas-home-heading text-3xl mb-4">
+                Details
+              </h2>
               <div>
                 <TermMetadataTable term={term} />
               </div>

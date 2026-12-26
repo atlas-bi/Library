@@ -22,10 +22,7 @@ export function ReportMaintenanceSection({
             maintainer?.fullName?.trim() || maintainer?.username?.trim() || "Unknown maintainer"
 
           return (
-            <div
-              key={log.id}
-              className="border-b border-border px-4 py-3 text-sm last:border-b-0"
-            >
+            <div key={log.id} className="border-b border-border px-4 py-3 text-sm last:border-b-0">
               <div>
                 {maintainer && canViewUserProfiles ? (
                   <Link href={`/users?id=${maintainer.id}`} className="text-link hover:underline">

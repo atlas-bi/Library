@@ -158,9 +158,7 @@ function CheckboxFilterSection({
               <span className="flex-1 text-muted-foreground group-hover:text-foreground transition-colors break-words">
                 {opt.label || "(Blank)"}
               </span>
-              <span className="text-muted-foreground/50 shrink-0 tabular-nums">
-                {opt.count}
-              </span>
+              <span className="text-muted-foreground/50 shrink-0 tabular-nums">{opt.count}</span>
             </label>
           ))}
         </div>
@@ -192,11 +190,11 @@ export function ProfileFilterSidebar({
   const uid = useId()
 
   // Helpers
-  const addString = (key: keyof Omit<ProfileSidebarFilters, "reportType">) =>
-    (value: string) => onFiltersChange({ [key]: [...filters[key], value] })
+  const addString = (key: keyof Omit<ProfileSidebarFilters, "reportType">) => (value: string) =>
+    onFiltersChange({ [key]: [...filters[key], value] })
 
-  const removeString = (key: keyof Omit<ProfileSidebarFilters, "reportType">) =>
-    (value: string) => onFiltersChange({ [key]: filters[key].filter((v) => v !== value) })
+  const removeString = (key: keyof Omit<ProfileSidebarFilters, "reportType">) => (value: string) =>
+    onFiltersChange({ [key]: filters[key].filter((v) => v !== value) })
 
   const toggleVisible = (value: string) => {
     const next = filters.visible.includes(value)
@@ -214,11 +212,14 @@ export function ProfileFilterSidebar({
   const removeReportType = (value: string) =>
     onFiltersChange({ reportType: filters.reportType.filter((n) => String(n) !== value) })
 
-  const toggleString = (key: keyof Omit<ProfileSidebarFilters, "reportType">) => (value: string) => {
-    const current = filters[key]
-    const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
-    onFiltersChange({ [key]: next })
-  }
+  const toggleString =
+    (key: keyof Omit<ProfileSidebarFilters, "reportType">) => (value: string) => {
+      const current = filters[key]
+      const next = current.includes(value)
+        ? current.filter((v) => v !== value)
+        : [...current, value]
+      onFiltersChange({ [key]: next })
+    }
 
   const toggleReportType = (value: string) => {
     const num = Number(value)
@@ -443,4 +444,3 @@ export function ProfileFilterSidebar({
     </aside>
   )
 }
-

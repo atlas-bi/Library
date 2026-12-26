@@ -24,11 +24,7 @@ describe("InitiativeActionRail", () => {
   it("renders the shared action rail chrome", () => {
     render(
       <TooltipProvider>
-        <InitiativeActionRail
-          data={base}
-          canCreateInitiative
-          profilePanel={<div>profile</div>}
-        />
+        <InitiativeActionRail data={base} canCreateInitiative profilePanel={<div>profile</div>} />
       </TooltipProvider>,
     )
 

@@ -1,12 +1,12 @@
 import { PlayCircle } from "lucide-react"
 import Link from "next/link"
-import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import { EntityCardFooter } from "@/components/interactions/entity-card-footer"
 import { InteractionStarFooter } from "@/components/interactions/interaction-star-footer"
-import { resolveInteractionStarTarget } from "@/lib/interactions/resolve-star-target"
 import { ReportSnippetRunAction } from "@/components/interactions/report-snippet-run-action"
 import { ProfileAnalyticsPanelClient } from "@/components/profile/profile-analytics-panel-client"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import { Badge } from "@/components/ui/badge"
+import { resolveInteractionStarTarget } from "@/lib/interactions/resolve-star-target"
 import { truncateText } from "@/lib/text"
 import type { UserFavoriteItem } from "@/lib/users/types"
 
@@ -32,17 +32,18 @@ export function UserFavoriteCard({ item }: { item: UserFavoriteItem }) {
   const excerpt = item.description?.trim() || item.bodyText?.trim() || item.secondaryText?.trim()
   const profileType = resolveProfileType(item.type)
   const profileId = item.profileTargetId ? Number(item.profileTargetId) : item.itemId
-  const genericStarTarget = !isReport && !isCollection
-    ? resolveInteractionStarTarget({
-        itemType: item.type,
-        typeLabel: item.typeLabel,
-        id: item.itemId ?? item.starId,
-        searchString: item.searchString,
-        name: item.name,
-        isStarred: item.isStarred,
-        starCount: item.starCount,
-      })
-    : null
+  const genericStarTarget =
+    !isReport && !isCollection
+      ? resolveInteractionStarTarget({
+          itemType: item.type,
+          typeLabel: item.typeLabel,
+          id: item.itemId ?? item.starId,
+          searchString: item.searchString,
+          name: item.name,
+          isStarred: item.isStarred,
+          starCount: item.starCount,
+        })
+      : null
 
   const card = (
     <article className={snippetCardClassName}>

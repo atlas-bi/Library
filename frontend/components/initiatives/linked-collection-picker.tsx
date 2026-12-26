@@ -47,9 +47,16 @@ export function LinkedCollectionPicker({
             <li key={item.id} className="flex items-center justify-between text-sm">
               <div>
                 <div className="font-medium">{item.name}</div>
-                {item.description && <div className="text-xs text-muted-foreground">{item.description}</div>}
+                {item.description && (
+                  <div className="text-xs text-muted-foreground">{item.description}</div>
+                )}
               </div>
-              <Button size="sm" variant="outline" onClick={() => onSelectAction(item)} type="button">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => onSelectAction(item)}
+                type="button"
+              >
                 Select
               </Button>
             </li>

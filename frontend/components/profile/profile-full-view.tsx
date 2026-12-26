@@ -78,7 +78,9 @@ export function ProfileFullView({
           database: activeFilters.database.length ? activeFilters.database : undefined,
           masterFile: activeFilters.masterFile.length ? activeFilters.masterFile : undefined,
           visible: activeFilters.visible.length ? activeFilters.visible : undefined,
-          certification: activeFilters.certification.length ? activeFilters.certification : undefined,
+          certification: activeFilters.certification.length
+            ? activeFilters.certification
+            : undefined,
           availability: activeFilters.availability.length ? activeFilters.availability : undefined,
           reportType: activeFilters.reportType.length ? activeFilters.reportType : undefined,
         }
@@ -106,7 +108,6 @@ export function ProfileFullView({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [id, type],
   )
-
 
   useEffect(() => {
     if (skipInitialFetch.current) {
@@ -158,7 +159,12 @@ export function ProfileFullView({
         <h2 className="text-2xl font-semibold tracking-tight">Report Activity</h2>
       ) : null}
 
-      <div className={cn("gap-6", variant === "page" && "grid lg:grid-cols-[minmax(220px,1fr)_minmax(0,3fr)]")}>
+      <div
+        className={cn(
+          "gap-6",
+          variant === "page" && "grid lg:grid-cols-[minmax(220px,1fr)_minmax(0,3fr)]",
+        )}
+      >
         {variant === "page" ? (
           <ProfileFilterSidebar
             dateRangeId={dateRangeId}

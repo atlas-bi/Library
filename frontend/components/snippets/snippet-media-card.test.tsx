@@ -33,6 +33,8 @@ describe("SnippetMediaCard", () => {
 
     expect(screen.getByRole("link", { name: /Finance and Productivity/ })).toBeInTheDocument()
     expect(container.querySelector(".atlas-snippet-card")).toBeTruthy()
-    expect(container.querySelector(".atlas-snippet-card")?.className).toContain("hover:border-sky-400")
+    expect(container.querySelector(".atlas-snippet-card")?.className).toContain(
+      "hover:border-sky-400",
+    )
   })
 })

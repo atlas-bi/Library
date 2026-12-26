@@ -1,9 +1,9 @@
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi, beforeEach } from "vitest"
-import { ProfileFullView } from "./profile-full-view"
-import { loadProfileAnalyticsAction } from "@/app/profile/actions"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { ProfileAnalyticsData } from "@/app/profile/actions"
+import { loadProfileAnalyticsAction } from "@/app/profile/actions"
+import { ProfileFullView } from "./profile-full-view"
 
 vi.mock("@/app/profile/actions", () => ({
   loadProfileAnalyticsAction: vi.fn(),
@@ -106,7 +106,7 @@ describe("ProfileFullView", () => {
     render(<ProfileFullView id={1} type="user" initialData={mockData} />)
 
     expect(screen.getByText("42")).toBeDefined() // runs count
-    expect(screen.getByText("5")).toBeDefined()  // users count
+    expect(screen.getByText("5")).toBeDefined() // users count
   })
 
   it("renders run list table when Report Runs tab is active", async () => {
@@ -168,13 +168,7 @@ describe("ProfileFullView", () => {
 
   it("renders empty run list message when runList is empty", async () => {
     const user = userEvent.setup()
-    render(
-      <ProfileFullView
-        id={1}
-        type="report"
-        initialData={{ ...mockData, runList: [] }}
-      />,
-    )
+    render(<ProfileFullView id={1} type="report" initialData={{ ...mockData, runList: [] }} />)
 
     const reportRunsTab = screen.getByRole("button", { name: /report runs/i })
     await user.click(reportRunsTab)
@@ -184,13 +178,7 @@ describe("ProfileFullView", () => {
 
   it("renders empty stars message when stars is empty", async () => {
     const user = userEvent.setup()
-    render(
-      <ProfileFullView
-        id={1}
-        type="report"
-        initialData={{ ...mockData, stars: [] }}
-      />,
-    )
+    render(<ProfileFullView id={1} type="report" initialData={{ ...mockData, stars: [] }} />)
 
     const starsTab = screen.getByRole("button", { name: /stars/i })
     await user.click(starsTab)
@@ -201,12 +189,7 @@ describe("ProfileFullView", () => {
   it("hides user profile links in stars when userProfilesEnabled is false", async () => {
     const user = userEvent.setup()
     render(
-      <ProfileFullView
-        id={1}
-        type="report"
-        initialData={mockData}
-        userProfilesEnabled={false}
-      />,
+      <ProfileFullView id={1} type="report" initialData={mockData} userProfilesEnabled={false} />,
     )
 
     const starsTab = screen.getByRole("button", { name: /stars/i })
@@ -261,10 +244,10 @@ describe("ProfileFullView", () => {
       users: [{ key: "Alice", count: 10, percent: 0.333333, titleOne: "Top Users" }],
     }
     render(<ProfileFullView id={1} type="report" initialData={dataWithMockLabels} />)
-    
+
     // Fallback to key should display "Alice"
     expect(screen.getByText("Alice")).toBeDefined()
-    
+
     // Formatted percentage should be rounded to 33%
     expect(screen.getByText("33%")).toBeDefined()
   })

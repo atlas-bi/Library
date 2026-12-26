@@ -1,6 +1,7 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { redirect } from "next/navigation"
-import type { Metadata } from "next"
+import { ScopedSiteAnalyticsCta } from "@/components/analytics/scoped-site-analytics-cta"
 import { GroupDetailsTable } from "@/components/groups/group-details-table"
 import { GroupPageTabs } from "@/components/groups/group-page-tabs"
 import { GroupReportsTable } from "@/components/groups/group-reports-table"
@@ -9,7 +10,6 @@ import { GroupUsersTable } from "@/components/groups/group-users-table"
 import { HomeGroupsPanelView } from "@/components/home/home-groups-panel"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
-import { ScopedSiteAnalyticsCta } from "@/components/analytics/scoped-site-analytics-cta"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -83,7 +83,7 @@ export default async function GroupsPage({
 
   const resolvedSearchParams = await searchParams
   const idRaw = getSingleValue(resolvedSearchParams.id)
-  
+
   const user = await getCurrentUser()
   const shellProps = getShellProps(user)
 
@@ -168,9 +168,7 @@ export default async function GroupsPage({
             { label: group.name?.trim() || `Group ${group.id}` },
           ]}
         />
-        <h1 className="atlas-home-heading mb-0">
-          {group.name?.trim() || `Group ${group.id}`}
-        </h1>
+        <h1 className="atlas-home-heading mb-0">{group.name?.trim() || `Group ${group.id}`}</h1>
       </div>
 
       <GroupPageTabs

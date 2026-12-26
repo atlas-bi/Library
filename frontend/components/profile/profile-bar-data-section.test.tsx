@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { ProfileBarDataGrid, ProfileBarDataSection } from "./profile-bar-data-section"
 import type { ProfileBarItemDto } from "@/lib/profile/types"
+import { ProfileBarDataGrid, ProfileBarDataSection } from "./profile-bar-data-section"
 
 describe("ProfileBarDataSection", () => {
   it("shows row labels from key instead of section title metadata", () => {

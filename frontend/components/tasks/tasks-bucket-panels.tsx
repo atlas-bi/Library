@@ -9,13 +9,7 @@ import type {
   TaskUnusedReportDto,
 } from "@/lib/tasks/types"
 
-function TasksTable({
-  ariaLabel,
-  children,
-}: {
-  ariaLabel: string
-  children: React.ReactNode
-}) {
+function TasksTable({ ariaLabel, children }: { ariaLabel: string; children: React.ReactNode }) {
   return (
     <div className="atlas-home-card overflow-x-auto">
       <table className="atlas-home-table min-w-full" aria-label={ariaLabel}>
@@ -53,13 +47,7 @@ export function isOlderThanSixMonths(date: Date, now = new Date()): boolean {
   return date < cutoff
 }
 
-function MaintenanceDueList({
-  items,
-  hint,
-}: {
-  items: TaskMaintenanceReportDto[]
-  hint: string
-}) {
+function MaintenanceDueList({ items, hint }: { items: TaskMaintenanceReportDto[]; hint: string }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-muted-foreground">{hint}</p>
@@ -114,14 +102,10 @@ function LastMaintainedOnList({
           {items.map((item) => {
             const parsed = parseTaskPanelDate(item.date)
             const pastDue =
-              showPastDueWhenOlderThanSixMonths && parsed
-                ? isOlderThanSixMonths(parsed)
-                : false
+              showPastDueWhenOlderThanSixMonths && parsed ? isOlderThanSixMonths(parsed) : false
             return (
               <li key={item.reportId} className="text-sm">
-                {pastDue ? (
-                  <span className="text-red-600">Past Due </span>
-                ) : null}
+                {pastDue ? <span className="text-red-600">Past Due </span> : null}
                 <Link
                   href={`/reports?id=${item.reportId}`}
                   className="font-medium text-primary hover:underline"

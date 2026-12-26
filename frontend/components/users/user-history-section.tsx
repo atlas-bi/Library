@@ -23,9 +23,7 @@ function HistoryLinks({ items }: { items: UserHistoryItem[] }) {
           ) : (
             item.name?.trim() || "Untitled"
           )}
-          {item.date ? (
-            <span className="text-muted-foreground"> · {item.date}</span>
-          ) : null}
+          {item.date ? <span className="text-muted-foreground"> · {item.date}</span> : null}
         </li>
       ))}
     </ul>
@@ -41,20 +39,14 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
   const hasAtlasHistory = history.atlasHistory.length > 0
 
   if (!hasEdits && !hasAtlasHistory) {
-    return (
-      <div className="atlas-home-card p-6 text-sm text-foreground">
-        No activity to show.
-      </div>
-    )
+    return <div className="atlas-home-card p-6 text-sm text-foreground">No activity to show.</div>
   }
 
   return (
     <div className="space-y-8">
       {hasEdits ? (
         <section className="atlas-home-card space-y-4 p-6">
-          <h3 className="text-lg font-semibold text-foreground">
-            Recent Edits - Last 30 Days
-          </h3>
+          <h3 className="text-lg font-semibold text-foreground">Recent Edits - Last 30 Days</h3>
           {history.reportEdits.length > 0 ? (
             <div className="space-y-2">
               <h4 className="text-sm font-medium text-foreground">Reports</h4>
@@ -63,17 +55,13 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
           ) : null}
           {history.initiativeEdits.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-foreground">
-                Initiatives
-              </h4>
+              <h4 className="text-sm font-medium text-foreground">Initiatives</h4>
               <HistoryLinks items={history.initiativeEdits} />
             </div>
           ) : null}
           {history.collectionEdits.length > 0 ? (
             <div className="space-y-2">
-              <h4 className="text-sm font-medium text-foreground">
-                Collections
-              </h4>
+              <h4 className="text-sm font-medium text-foreground">Collections</h4>
               <HistoryLinks items={history.collectionEdits} />
             </div>
           ) : null}
@@ -106,10 +94,7 @@ export function UserHistorySectionView({ history }: { history: UserHistorySectio
                     <TableCell>{item.type?.trim() || "—"}</TableCell>
                     <TableCell>
                       {item.url ? (
-                        <Link
-                          href={item.url}
-                          className="text-primary hover:underline"
-                        >
+                        <Link href={item.url} className="text-primary hover:underline">
                           {item.url}
                         </Link>
                       ) : (

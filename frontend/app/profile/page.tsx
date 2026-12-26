@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
+import { loadProfileAnalyticsAction } from "@/app/profile/actions"
 import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ProfileFullView } from "@/components/profile/profile-full-view"
 import { Button } from "@/components/ui/button"
-import { loadProfileAnalyticsAction } from "@/app/profile/actions"
 import { type AuthUser, getCurrentUser, getToken, hasPermission } from "@/lib/auth"
 import { getUserFriendlyErrorMessage } from "@/lib/errors"
 
@@ -75,9 +75,7 @@ export default async function ProfilePage({
     return (
       <LibraryShell {...shellProps}>
         <h1 className="text-2xl font-bold tracking-tight">Access denied</h1>
-        <p className="text-sm text-muted-foreground">
-          {getUserFriendlyErrorMessage("forbidden")}
-        </p>
+        <p className="text-sm text-muted-foreground">{getUserFriendlyErrorMessage("forbidden")}</p>
       </LibraryShell>
     )
   }

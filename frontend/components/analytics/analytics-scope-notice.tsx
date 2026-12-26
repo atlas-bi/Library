@@ -6,9 +6,7 @@ export function AnalyticsScopeNotice({ filters }: { filters: AnalyticsPageFilter
     return null
   }
 
-  const scopeLabel = filters.userId
-    ? `user ID ${filters.userId}`
-    : `group ID ${filters.groupId}`
+  const scopeLabel = filters.userId ? `user ID ${filters.userId}` : `group ID ${filters.groupId}`
 
   return (
     <div className="mb-4 rounded-md border border-[#3298dc]/30 bg-[#eff5fb] px-3 py-2 text-sm text-[#363636]">

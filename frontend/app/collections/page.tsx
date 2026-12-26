@@ -86,9 +86,7 @@ export default async function CollectionsPage({
       return (
         <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
           <h1 className="atlas-home-heading">Collection not found</h1>
-          <p className="text-sm text-muted-foreground">
-            Missing or invalid collection id.
-          </p>
+          <p className="text-sm text-muted-foreground">Missing or invalid collection id.</p>
           <Button asChild className="mt-6" variant="outline">
             <Link href="/collections">Back to collections</Link>
           </Button>
@@ -129,10 +127,7 @@ export default async function CollectionsPage({
       <LibraryShell {...shellProps} searchPlaceholder="search for collections..">
         <div className="mb-6 space-y-4 border-b border-border pb-6">
           <PageBreadcrumb
-            items={[
-              { label: "Collections", href: "/collections" },
-              { label: collection.name },
-            ]}
+            items={[{ label: "Collections", href: "/collections" }, { label: collection.name }]}
           />
           <div className="space-y-3">
             <h1 className="atlas-home-heading mb-0">{collection.name}</h1>

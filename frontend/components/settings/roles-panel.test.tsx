@@ -2,9 +2,9 @@ import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import {
+  createRoleAction,
   deleteRoleAction,
   updateRolePermissionAction,
-  createRoleAction,
 } from "@/app/settings/actions"
 import type { PermissionDto, RoleDto } from "@/lib/settings/types"
 import { RolesPanel } from "./roles-panel"

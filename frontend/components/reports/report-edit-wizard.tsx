@@ -98,9 +98,7 @@ export function ReportEditWizard({
           </li>
           {REPORT_EDIT_WIZARD_STEPS.map((wizardStep, index) => (
             <li key={wizardStep.id}>
-              {index > 0 ? (
-                <span className="mx-1.5 text-muted-foreground">/</span>
-              ) : null}
+              {index > 0 ? <span className="mx-1.5 text-muted-foreground">/</span> : null}
               <a
                 href={`#${wizardStep.id}`}
                 onClick={(event) => {

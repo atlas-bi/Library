@@ -4,9 +4,7 @@ import type { AnalyticsBarItemDto } from "@/lib/analytics/types"
 
 export function AnalyticsBarDataTable({ items }: { items: AnalyticsBarItemDto[] }) {
   if (items.length === 0) {
-    return (
-      <p className="py-2 text-sm text-[#7a7a7a]">No data for this range.</p>
-    )
+    return <p className="py-2 text-sm text-[#7a7a7a]">No data for this range.</p>
   }
 
   const columnTitle = items[0]?.titleOne ?? "Name"

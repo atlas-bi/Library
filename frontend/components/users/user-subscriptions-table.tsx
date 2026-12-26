@@ -16,9 +16,7 @@ function formatStatus(value?: string | null) {
 export function UserSubscriptionsTable({ rows }: { rows: UserSubscription[] }) {
   if (rows.length === 0) {
     return (
-      <div className="atlas-home-card p-6 text-sm text-foreground">
-        No subscriptions to show.
-      </div>
+      <div className="atlas-home-card p-6 text-sm text-foreground">No subscriptions to show.</div>
     )
   }
 

@@ -33,10 +33,7 @@ export function AnalyticsActiveUsersTable({
               {rows.map((row) => (
                 <tr key={`${row.userId}-${row.sessionId}`} className="border-b last:border-0">
                   <td className="p-2 whitespace-nowrap">
-                    <Link
-                      href={`/users?id=${row.userId}`}
-                      className="text-primary hover:underline"
-                    >
+                    <Link href={`/users?id=${row.userId}`} className="text-primary hover:underline">
                       {row.fullname}
                     </Link>
                   </td>

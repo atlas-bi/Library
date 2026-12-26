@@ -1,6 +1,6 @@
+import { HomeRecentTermsClient } from "@/components/home/home-recent-terms-client"
 import { HomeRecentUpdatesClient } from "@/components/home/home-recent-updates-client"
 import { HomeTabsClient } from "@/components/home/home-tabs-client"
-import { HomeRecentTermsClient } from "@/components/home/home-recent-terms-client"
 import { LibraryShell } from "@/components/layout/library-shell"
 import type { HomeTabsVisibility } from "@/lib/home/types"
 
@@ -38,10 +38,7 @@ export function HomeShell({
         </div>
       ) : (
         <section className="atlas-home-card px-6 py-7 text-sm text-foreground">
-          <a
-            href="/auth/login"
-            className="font-medium text-primary hover:underline"
-          >
+          <a href="/auth/login" className="font-medium text-primary hover:underline">
             Sign in
           </a>{" "}
           to view your stars, subscriptions, report runs, and groups.

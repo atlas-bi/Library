@@ -1,12 +1,11 @@
 "use client"
 
+import { markdown, markdownLanguage } from "@codemirror/lang-markdown"
+import { EditorView } from "@codemirror/view"
+import CodeMirror, { type ReactCodeMirrorRef } from "@uiw/react-codemirror"
 import { useRef } from "react"
 import { Label } from "@/components/ui/label"
 import { cn } from "@/lib/utils"
-
-import CodeMirror, { ReactCodeMirrorRef } from "@uiw/react-codemirror"
-import { markdown, markdownLanguage } from "@codemirror/lang-markdown"
-import { EditorView } from "@codemirror/view"
 
 export function MarkdownField({
   id,
@@ -36,7 +35,11 @@ export function MarkdownField({
               onChange(val)
             }}
             extensions={[markdown({ base: markdownLanguage }), EditorView.lineWrapping]}
-            className={cn("text-sm", "[&_.cm-editor.cm-focused]:outline-none", "[&_.cm-scroller]:p-3")}
+            className={cn(
+              "text-sm",
+              "[&_.cm-editor.cm-focused]:outline-none",
+              "[&_.cm-scroller]:p-3",
+            )}
             minHeight="80px"
             basicSetup={{
               lineNumbers: false,

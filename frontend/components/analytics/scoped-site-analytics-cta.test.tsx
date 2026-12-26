@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 import {
-  ScopedSiteAnalyticsCta,
   buildScopedAnalyticsHref,
+  ScopedSiteAnalyticsCta,
 } from "@/components/analytics/scoped-site-analytics-cta"
 
 describe("buildScopedAnalyticsHref", () => {

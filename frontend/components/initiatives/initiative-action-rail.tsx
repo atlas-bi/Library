@@ -4,7 +4,6 @@ import { Edit, Plus, Trash2 } from "lucide-react"
 import { useRouter } from "next/navigation"
 import type { ReactNode } from "react"
 import { useTransition } from "react"
-import { deleteInitiativeAction } from "@/lib/initiatives/actions"
 import {
   ActionRail,
   ActionRailGroup,
@@ -12,6 +11,7 @@ import {
   RailTooltipButton,
 } from "@/components/interactions/action-rail"
 import { EntityEngagementRailActions } from "@/components/interactions/entity-engagement-rail-actions"
+import { deleteInitiativeAction } from "@/lib/initiatives/actions"
 import type { InitiativeDetailDto } from "@/lib/initiatives/types"
 
 function RailDeleteButton({
@@ -60,8 +60,7 @@ export function InitiativeActionRail({
 }) {
   const router = useRouter()
   const shareUrl = `/initiatives?id=${data.id}`
-  const hasAdminActions =
-    canCreateInitiative || data.canEditInitiative || data.canDeleteInitiative
+  const hasAdminActions = canCreateInitiative || data.canEditInitiative || data.canDeleteInitiative
 
   return (
     <ActionRail label="Initiative actions">

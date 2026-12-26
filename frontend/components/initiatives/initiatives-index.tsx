@@ -3,12 +3,12 @@
 import { MessageSquare, Share, Star } from "lucide-react"
 import Link from "next/link"
 import { useState, useTransition } from "react"
+import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
+import { SnippetMediaCard } from "@/components/snippets/snippet-media-card"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { SnippetMediaCard } from "@/components/snippets/snippet-media-card"
 import { toggleStarAction } from "@/lib/initiatives/actions"
 import type { InitiativesListResponseDto } from "@/lib/initiatives/types"
-import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { ShareModal } from "./share-modal"
 
 interface InitiativesIndexProps {
@@ -43,7 +43,10 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
     const prevCount = countMap[id]
 
     setStarredMap((prev) => ({ ...prev, [id]: !prevStarred }))
-    setCountMap((prev) => ({ ...prev, [id]: prevStarred ? Math.max(0, prevCount - 1) : prevCount + 1 }))
+    setCountMap((prev) => ({
+      ...prev,
+      [id]: prevStarred ? Math.max(0, prevCount - 1) : prevCount + 1,
+    }))
 
     startTransition(() => {
       void (async () => {
@@ -117,38 +120,40 @@ export function InitiativesIndex({ data, canCreateInitiative }: InitiativesIndex
                   )
                 }
                 footer={
-                <div className="flex items-stretch">
-                  <button
-                    type="button"
-                    disabled={isPending}
-                    onClick={() => toggleStar(item.id)}
-                    className={`flex flex-1 items-center justify-center gap-2 border-r border-[#dbdbdb] px-4 py-3 text-[1rem] hover:bg-[#f5f5f5] ${isStarred ? "text-[#363636]" : "text-[#4a4a4a]"}`}
-                  >
-                    <Star className={`h-4 w-4 ${isStarred ? "fill-[#ffdd57] text-[#ffdd57]" : ""}`} />
-                    <span>{isStarred ? "Starred" : "Star"}</span>
-                    <span className="inline-flex h-[2em] items-center rounded-full bg-[#f5f5f5] px-3 text-[0.75rem] leading-none text-[#4a4a4a]">
-                      {starCountDisplay}
-                    </span>
-                  </button>
-                  {data.features?.sharingEnabled !== false && (
+                  <div className="flex items-stretch">
                     <button
                       type="button"
-                      onClick={() => openShareModal(item.id, item.name)}
-                      className={`flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5] ${data.features?.feedbackEnabled ? 'border-r border-[#dbdbdb]' : ''}`}
+                      disabled={isPending}
+                      onClick={() => toggleStar(item.id)}
+                      className={`flex flex-1 items-center justify-center gap-2 border-r border-[#dbdbdb] px-4 py-3 text-[1rem] hover:bg-[#f5f5f5] ${isStarred ? "text-[#363636]" : "text-[#4a4a4a]"}`}
                     >
-                      <Share className="h-4 w-4" />
+                      <Star
+                        className={`h-4 w-4 ${isStarred ? "fill-[#ffdd57] text-[#ffdd57]" : ""}`}
+                      />
+                      <span>{isStarred ? "Starred" : "Star"}</span>
+                      <span className="inline-flex h-[2em] items-center rounded-full bg-[#f5f5f5] px-3 text-[0.75rem] leading-none text-[#4a4a4a]">
+                        {starCountDisplay}
+                      </span>
                     </button>
-                  )}
-                  {data.features?.feedbackEnabled && (
-                    <button
-                      type="button"
-                      className="flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5]"
-                      title="Provide Feedback"
-                    >
-                      <MessageSquare className="h-4 w-4" />
-                    </button>
-                  )}
-                </div>
+                    {data.features?.sharingEnabled !== false && (
+                      <button
+                        type="button"
+                        onClick={() => openShareModal(item.id, item.name)}
+                        className={`flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5] ${data.features?.feedbackEnabled ? "border-r border-[#dbdbdb]" : ""}`}
+                      >
+                        <Share className="h-4 w-4" />
+                      </button>
+                    )}
+                    {data.features?.feedbackEnabled && (
+                      <button
+                        type="button"
+                        className="flex flex-1 items-center justify-center px-4 py-3 text-[#7a7a7a] hover:bg-[#f5f5f5]"
+                        title="Provide Feedback"
+                      >
+                        <MessageSquare className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 }
               />
             )

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>#1010 — Before</title>
+    <style>
+      body {
+        font-family: ui-monospace, Consolas, monospace;
+        background: #1e1e1e;
+        color: #d4d4d4;
+        padding: 24px;
+        line-height: 1.5;
+      }
+      h1 {
+        color: #f48771;
+        font-size: 18px;
+        margin: 0 0 16px;
+      }
+      .fail {
+        color: #f48771;
+      }
+      .cmd {
+        color: #9cdcfe;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Frontend checks (before #1010)</h1>
+    <p><span class="cmd">pnpm run frontend:typecheck</span></p>
+    <p class="fail">TS2882 — side-effect CSS imports (layout.tsx, analytics-dashboard.tsx)</p>
+    <p class="fail">jest-dom matchers missing on test files (hundreds of TS2339)</p>
+    <p class="fail">Stale .next/dev route types (auth/expired)</p>
+    <p><span class="cmd">pnpm run frontend:lint</span></p>
+    <p class="fail">Biome: Found 442 errors (Prettier single-quote vs Biome double-quote)</p>
+    <p><span class="cmd">GitHub Actions — test.yaml</span></p>
+    <p class="fail">lint job: stylelint only — no frontend:typecheck / lint / build</p>
+    <p class="fail">lint-staged: Prettier rewrites frontend/ on commit</p>
+  </body>
+</html>

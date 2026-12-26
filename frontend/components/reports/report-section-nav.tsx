@@ -11,9 +11,7 @@ export function ReportSectionNav({ links }: { links: ReportSectionLink[] }) {
       <ul className="flex flex-wrap items-center text-[0.95rem]">
         {links.map((link, index) => (
           <li key={link.href}>
-            {index > 0 ? (
-              <span className="mx-1.5 text-muted-foreground">/</span>
-            ) : null}
+            {index > 0 ? <span className="mx-1.5 text-muted-foreground">/</span> : null}
             <a
               href={link.href}
               className="text-[0.9rem] text-primary hover:text-brand-800 hover:underline"

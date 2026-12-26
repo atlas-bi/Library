@@ -110,12 +110,7 @@ export function TermForm({
         />
       </div>
 
-      <MarkdownField
-        id="term-summary"
-        label="Summary"
-        value={summary}
-        onChange={setSummary}
-      />
+      <MarkdownField id="term-summary" label="Summary" value={summary} onChange={setSummary} />
 
       <MarkdownField
         id="term-technical"

@@ -89,7 +89,9 @@ describe("ProfilePage", () => {
       render(ui)
 
       expect(screen.queryByText(/unable to load profile/i)).toBeNull()
-      expect(screen.getByTestId("profile-full-view")).toHaveTextContent(`Profile view (${profileType})`)
+      expect(screen.getByTestId("profile-full-view")).toHaveTextContent(
+        `Profile view (${profileType})`,
+      )
     },
   )
 

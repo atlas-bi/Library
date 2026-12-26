@@ -60,17 +60,29 @@ export function ReportRelationshipGroupsTable({ groups }: { groups: GroupRow[] }
             <thead>
               <tr className="border-b border-border">
                 <th className="px-3 py-2 text-left">
-                  <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("name")}>
+                  <button
+                    type="button"
+                    className="font-medium hover:underline"
+                    onClick={() => toggleSort("name")}
+                  >
                     {sortLabel("Group Name", "name")}
                   </button>
                 </th>
                 <th className="px-3 py-2 text-left">
-                  <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("type")}>
+                  <button
+                    type="button"
+                    className="font-medium hover:underline"
+                    onClick={() => toggleSort("type")}
+                  >
                     {sortLabel("Type", "type")}
                   </button>
                 </th>
                 <th className="px-3 py-2 text-left">
-                  <button type="button" className="font-medium hover:underline" onClick={() => toggleSort("source")}>
+                  <button
+                    type="button"
+                    className="font-medium hover:underline"
+                    onClick={() => toggleSort("source")}
+                  >
                     {sortLabel("Source", "source")}
                   </button>
                 </th>

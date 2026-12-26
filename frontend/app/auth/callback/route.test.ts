@@ -22,9 +22,7 @@ describe("auth callback GET", () => {
     )
 
     const response = await GET(
-      new Request(
-        "http://localhost:3001/auth/callback?code=one-time&returnTo=%2Fusers%23stars",
-      ),
+      new Request("http://localhost:3001/auth/callback?code=one-time&returnTo=%2Fusers%23stars"),
     )
 
     expect(response.status).toBe(307)
@@ -35,9 +33,7 @@ describe("auth callback GET", () => {
   })
 
   it("ignores a token left in the query string", async () => {
-    const response = await GET(
-      new Request("http://localhost:3001/auth/callback?token=visible-jwt"),
-    )
+    const response = await GET(new Request("http://localhost:3001/auth/callback?token=visible-jwt"))
 
     expect(response.headers.get("location")).toBe("http://localhost:3001/auth/login")
     expect(response.cookies.get("atlas_token")).toBeUndefined()

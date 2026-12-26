@@ -2,11 +2,7 @@ import type { HomeSubscriptionsPanel } from "@/lib/home/types"
 
 export function HomeSubscriptionsPanelView({ panel }: { panel: HomeSubscriptionsPanel }) {
   if (panel.rows.length === 0) {
-    return (
-      <div className="atlas-home-card p-6 text-sm text-foreground">
-        {panel.emptyMessage}
-      </div>
-    )
+    return <div className="atlas-home-card p-6 text-sm text-foreground">{panel.emptyMessage}</div>
   }
 
   return (

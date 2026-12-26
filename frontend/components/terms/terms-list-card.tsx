@@ -1,13 +1,13 @@
 import { BarChart2, Share } from "lucide-react"
 import Link from "next/link"
-import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
 import { EntityProfileSheet } from "@/components/interactions/entity-profile-sheet"
 import { ShareMailDialog } from "@/components/interactions/share-mail-dialog"
 import { StarToggleButton } from "@/components/interactions/star-toggle-button"
 import { ProfileAnalyticsPanel } from "@/components/profile/profile-analytics-panel"
+import { SnippetCardTitle, snippetCardClassName } from "@/components/snippets/snippet-media-card"
+import { isInteractionFeatureEnabled } from "@/lib/interactions/features"
 import type { TermFeaturesDto, TermListItemDto } from "@/lib/terms/types"
 import { truncateText } from "@/lib/text"
-import { isInteractionFeatureEnabled } from "@/lib/interactions/features"
 
 export function TermsListCard({
   term,
@@ -25,13 +25,11 @@ export function TermsListCard({
   return (
     <article className={snippetCardClassName}>
       <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2">
-        <SnippetCardTitle
-          title={term.name}
-          href={href}
-          showCertified={term.isApproved}
-        />
+        <SnippetCardTitle title={term.name} href={href} showCertified={term.isApproved} />
         <div className="flex shrink-0 flex-wrap items-center gap-2 text-sm">
-          <span className="atlas-home-type-pill rounded-full px-3 py-1 text-xs normal-case">term</span>
+          <span className="atlas-home-type-pill rounded-full px-3 py-1 text-xs normal-case">
+            term
+          </span>
           {term.isApproved ? (
             <span className="atlas-home-type-pill rounded-full border-[#48c78e] bg-[#48c78e] px-3 py-1 text-xs font-medium normal-case text-white">
               approved
@@ -56,15 +54,15 @@ export function TermsListCard({
           <div className="flex flex-col flex-1 min-w-0 min-h-[96px]">
             <Link
               href={href}
-          className="text-sm font-medium leading-6 text-foreground hover:text-foreground"
+              className="text-sm font-medium leading-6 text-foreground hover:text-foreground"
             >
               <p>
                 {excerpt ? (
                   <>
-                {excerpt} <span className="text-primary hover:underline">read more</span>
+                    {excerpt} <span className="text-primary hover:underline">read more</span>
                   </>
                 ) : (
-              <span className="text-primary hover:underline">Open to view details.</span>
+                  <span className="text-primary hover:underline">Open to view details.</span>
                 )}
               </p>
             </Link>
@@ -100,4 +98,3 @@ export function TermsListCard({
     </article>
   )
 }
-

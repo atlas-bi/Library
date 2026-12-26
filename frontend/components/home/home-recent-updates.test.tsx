@@ -30,7 +30,10 @@ describe("HomeRecentUpdatesView", () => {
       />,
     )
 
-    expect(screen.getByRole("link", { name: "Report 10" })).toHaveAttribute("href", "/reports?id=10")
+    expect(screen.getByRole("link", { name: "Report 10" })).toHaveAttribute(
+      "href",
+      "/reports?id=10",
+    )
     expect(screen.getByRole("link", { name: "Initiative 20" })).toHaveAttribute(
       "href",
       "/initiatives?id=20",

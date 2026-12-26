@@ -3,11 +3,7 @@ import type { HomeGroupsPanel } from "@/lib/home/types"
 
 export function HomeGroupsPanelView({ panel }: { panel: HomeGroupsPanel }) {
   if (panel.rows.length === 0) {
-    return (
-      <div className="atlas-home-card p-6 text-sm text-foreground">
-        {panel.emptyMessage}
-      </div>
-    )
+    return <div className="atlas-home-card p-6 text-sm text-foreground">{panel.emptyMessage}</div>
   }
 
   return (

@@ -43,7 +43,10 @@ export function ReportCubeDownloadButton({ report }: { report: ReportDetail }) {
         <span className="sr-only">Download cube connection file</span>
       </RailTooltipButton>
       {error ? (
-        <p className="max-w-[4.75rem] text-center text-[0.65rem] leading-tight text-destructive" role="alert">
+        <p
+          className="max-w-[4.75rem] text-center text-[0.65rem] leading-tight text-destructive"
+          role="alert"
+        >
           {error}
         </p>
       ) : null}

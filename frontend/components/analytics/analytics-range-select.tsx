@@ -2,10 +2,7 @@
 
 import { ChevronDown } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
-import {
-  ANALYTICS_RANGE_OPTIONS,
-  type AnalyticsRangeId,
-} from "@/lib/analytics/date-ranges"
+import { ANALYTICS_RANGE_OPTIONS, type AnalyticsRangeId } from "@/lib/analytics/date-ranges"
 
 export function AnalyticsRangeSelect({
   value,

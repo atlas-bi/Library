@@ -1,12 +1,21 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
-import { TasksPageTabs } from "./tasks-page-tabs"
 import type { TasksResponseDto } from "@/lib/tasks/types"
+import { TasksPageTabs } from "./tasks-page-tabs"
 
 const emptyTasks: TasksResponseDto = {
   canMakeReports: [],
-  recommendRetire: [{ reportId: 1, name: "Retire me", maintenanceDate: null, maintenanceDateString: "01/01/2024", comment: null, fullName: "Maintainer" }],
+  recommendRetire: [
+    {
+      reportId: 1,
+      name: "Retire me",
+      maintenanceDate: null,
+      maintenanceDateString: "01/01/2024",
+      comment: null,
+      fullName: "Maintainer",
+    },
+  ],
   unused: [],
   maintenanceRequired: [],
   audit: [],

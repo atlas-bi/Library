@@ -79,9 +79,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="mb-1 text-lg font-semibold text-primary">
-              Other Third-Party Sources
-            </h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Other Third-Party Sources</h3>
             <p>
               In addition to the data available from the Epic platform, Analytics utilizes external
               sources of information to expand and enhance our reporting capabilities. These sources
@@ -109,9 +107,7 @@ export default async function AboutAnalyticsPage() {
           </p>
 
           <div className="mb-4">
-            <h3 className="mb-1 text-lg font-semibold text-primary">
-              Reporting Workbench
-            </h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Reporting Workbench</h3>
             <p className="mb-1 font-medium italic">Real Time Epic-Native Reports</p>
             <p>
               Reporting workbench is Epic&rsquo;s internal reporting tool used for tracking
@@ -124,9 +120,7 @@ export default async function AboutAnalyticsPage() {
           </div>
 
           <div className="mb-4">
-            <h3 className="mb-1 text-lg font-semibold text-primary">
-              Radar Dashboards
-            </h3>
+            <h3 className="mb-1 text-lg font-semibold text-primary">Radar Dashboards</h3>
             <p className="mb-1 font-medium italic">Real-Time Monitoring and Long Term Trending</p>
             <p>
               Radar is Epic&rsquo;s native dashboarding tool; it allows users to view a collection

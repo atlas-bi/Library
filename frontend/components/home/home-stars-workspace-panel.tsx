@@ -10,11 +10,16 @@ type HomeStarsWorkspacePanelProps = {
   sharedWithMe?: HomeSharedWithMeItem[]
 }
 
-export function HomeStarsWorkspacePanel({ stars, sharedWithMe = [] }: HomeStarsWorkspacePanelProps) {
+export function HomeStarsWorkspacePanel({
+  stars,
+  sharedWithMe = [],
+}: HomeStarsWorkspacePanelProps) {
   const showSharedRail = sharedWithMe.length > 0
 
   return (
-    <section className={showSharedRail ? "grid gap-5 xl:grid-cols-[minmax(0,1fr)_220px]" : undefined}>
+    <section
+      className={showSharedRail ? "grid gap-5 xl:grid-cols-[minmax(0,1fr)_220px]" : undefined}
+    >
       <UserStarsWorkspace stars={stars} />
       {showSharedRail ? <HomeSharedWithMeRail items={sharedWithMe} /> : null}
     </section>
