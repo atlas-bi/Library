@@ -9,6 +9,7 @@ using Atlas_Web.Controllers.Api;
 using Atlas_Web.Models;
 using Atlas_Web.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -50,6 +51,29 @@ public class AnalyticsApiControllerTests
         {
             Assert.NotNull(controllerType.GetMethod(methodName, BindingFlags.Instance | BindingFlags.Public));
         }
+    }
+
+    [Fact]
+    public async Task AnalyticsReads_RequireViewSiteAnalyticsPermission()
+    {
+        var options = new DbContextOptionsBuilder<Atlas_WebContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+        await using var context = new Atlas_WebContext(options);
+        var service = new AnalyticsApiService(context, new ConfigurationBuilder().Build());
+        var denied = BuildController(service);
+
+        Assert.IsType<ForbidResult>((await denied.GetLiveUsers()).Result);
+        Assert.IsType<ForbidResult>(
+            (await denied.GetVisits(new AnalyticsQueryRequest())).Result
+        );
+        Assert.IsType<ForbidResult>(
+            (await denied.GetTraces(new AnalyticsLogQueryRequest())).Result
+        );
+        Assert.IsType<ForbidResult>(await denied.ResolveTrace(1));
+
+        var allowed = BuildController(service, "View Site Analytics");
+        Assert.IsType<OkObjectResult>((await allowed.GetLiveUsers()).Result);
     }
 
     [Fact]
@@ -184,5 +208,28 @@ public class AnalyticsApiControllerTests
         Assert.Equal(1, result.UnresolvedCount);
         Assert.Equal(1, result.CurrentPage);
         Assert.Equal(2, result.Items.Count);
+    }
+
+    private static AnalyticsApiController BuildController(
+        IAnalyticsApiService service,
+        params string[] permissions
+    )
+    {
+        var claims = permissions.Select(p => new Claim("Permission", p)).ToList();
+        if (claims.Count == 0)
+        {
+            claims.Add(new Claim(ClaimTypes.Name, "tester"));
+        }
+
+        return new AnalyticsApiController(service)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(new ClaimsIdentity(claims, "Test")),
+                },
+            },
+        };
     }
 }

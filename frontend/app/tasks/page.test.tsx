@@ -95,4 +95,12 @@ describe("TasksPage", () => {
 
     expect(screen.getByText(/temporarily unavailable/i)).toBeInTheDocument()
   })
+
+  it("shows a permission message when the tasks API returns forbidden", async () => {
+    getTasksMock.mockResolvedValueOnce({ data: null, error: "forbidden" })
+
+    render(await TasksPage())
+
+    expect(screen.getByText(/do not have permission/i)).toBeInTheDocument()
+  })
 })
