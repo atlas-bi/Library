@@ -1,147 +1,167 @@
-import { render, screen, waitFor } from "@testing-library/react"
-import userEvent from "@testing-library/user-event"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { HomeTabsClient } from "@/components/home/home-tabs-client"
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { HomeTabsClient } from '@/components/home/home-tabs-client';
 
-const fetchMock = vi.fn<(input: RequestInfo | URL) => Promise<Response>>()
+const fetchMock = vi.fn<(input: RequestInfo | URL) => Promise<Response>>();
 
-describe("HomeTabsClient", () => {
-  beforeEach(() => {
-    vi.stubGlobal("fetch", fetchMock)
-  })
+function json(data: unknown, status = 200) {
+    return new Response(JSON.stringify(data), {
+        status,
+        headers: { 'Content-Type': 'application/json' },
+    });
+}
 
-  afterEach(() => {
-    vi.unstubAllGlobals()
-    fetchMock.mockReset()
-  })
-
-  it("loads the default stars tab and caches loaded tabs", async () => {
-    fetchMock.mockImplementation((input) => {
-      const url = String(input)
-      if (url.endsWith("/api/home/stars")) {
-        return Promise.resolve(
-          new Response(
-            JSON.stringify({
-              summary: { totalCount: 2, unsortedCount: 0 },
-              filters: {
-                hasReports: true,
-                hasCollections: false,
-                hasInitiatives: false,
-                hasTerms: false,
-                hasUsers: false,
-                hasGroups: false,
-                hasSearches: false,
-              },
-              folders: [],
-              items: [
-                {
-                  starId: 1,
-                  itemId: 1,
-                  url: "/reports?id=1",
-                  name: "Executive Dashboard",
-                  typeLabel: "Report",
-                  description: "Used for leadership review.",
-                  starCount: 3,
-                },
-              ],
-              suggestedReports: [],
-            }),
+function starsPayload() {
+    return {
+        canEditWorkspace: false,
+        isCurrentUser: true,
+        summary: { totalCount: 2, unsortedCount: 0 },
+        filters: {
+            hasReports: true,
+            hasCollections: false,
+            hasInitiatives: false,
+            hasTerms: false,
+            hasUsers: false,
+            hasGroups: false,
+            hasSearches: false,
+        },
+        folders: [],
+        items: [
             {
-              status: 200,
-              headers: { "Content-Type": "application/json" },
+                starId: 1,
+                itemId: 1,
+                url: '/reports?id=1',
+                name: 'Executive Dashboard',
+                typeLabel: 'Report',
+                description: 'Used for leadership review.',
+                starCount: 3,
             },
-          ),
-        )
-      }
+        ],
+        suggestedReports: [],
+    };
+}
 
-      if (url.endsWith("/api/home/groups")) {
-        return Promise.resolve(
-          new Response(JSON.stringify([{ id: 12, name: "Finance", type: "AD", source: "LDAP" }]), {
-            status: 200,
-            headers: { "Content-Type": "application/json" },
-          }),
-        )
-      }
+describe('HomeTabsClient', () => {
+    beforeEach(() => {
+        vi.stubGlobal('fetch', fetchMock);
+    });
 
-      return Promise.resolve(
-        new Response(JSON.stringify({ error: "unknown" }), {
-          status: 500,
-          headers: { "Content-Type": "application/json" },
-        }),
-      )
-    })
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        fetchMock.mockReset();
+    });
 
-    render(<HomeTabsClient />)
+    it('loads the default stars tab and caches loaded tabs', async () => {
+        fetchMock.mockImplementation((input) => {
+            const url = String(input);
+            if (url === '/api/auth/me') {
+                return Promise.resolve(json({ userId: '7' }));
+            }
+            if (url === '/api/users/7/stars') {
+                return Promise.resolve(json(starsPayload()));
+            }
+            if (url === '/api/users/me/shared-objects') {
+                return Promise.resolve(
+                    json({ sharedToMe: [], sharedFromMe: [] }),
+                );
+            }
+            if (url === '/api/users/7/groups') {
+                return Promise.resolve(
+                    json([
+                        { id: 12, name: 'Finance', type: 'AD', source: 'LDAP' },
+                    ]),
+                );
+            }
 
-    expect(screen.getByRole("tab", { name: "Stars" })).toHaveAttribute("aria-selected", "true")
-    expect(screen.getByText("Loading Stars...")).toBeInTheDocument()
+            return Promise.resolve(json({ error: 'unknown' }, 500));
+        });
 
-    await screen.findByText("Executive Dashboard")
-    expect(fetchMock).toHaveBeenCalledTimes(1)
+        render(<HomeTabsClient />);
 
-    await userEvent.click(screen.getByRole("tab", { name: "Groups" }))
-    await screen.findByText("Finance")
-    expect(fetchMock).toHaveBeenCalledTimes(2)
+        expect(screen.getByRole('tab', { name: 'Stars' })).toHaveAttribute(
+            'aria-selected',
+            'true',
+        );
+        expect(screen.getByText('Loading Stars...')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("tab", { name: "Stars" }))
-    await waitFor(() => {
-      expect(screen.getByText("Executive Dashboard")).toBeInTheDocument()
-    })
-    expect(fetchMock).toHaveBeenCalledTimes(2)
-  })
+        await screen.findByText('Executive Dashboard');
+        expect(fetchMock.mock.calls.map(([input]) => String(input))).toEqual([
+            '/api/auth/me',
+            '/api/users/7/stars',
+            '/api/users/me/shared-objects',
+        ]);
 
-  it("renders rows when the home route already returns a panel", async () => {
-    fetchMock.mockImplementation((input) => {
-      const url = String(input)
-      const panels = {
-        "/api/home/subscriptions": {
-          kind: "subscriptions",
-          title: "Subscriptions",
-          emptyMessage: "No subscriptions to show.",
-          rows: [{ id: "1", name: "Daily Census" }],
-        },
-        "/api/home/report-runs": {
-          kind: "report-runs",
-          title: "Report Runs",
-          emptyMessage: "No run data to show.",
-          rows: [{ id: "1", name: "Census Run" }],
-        },
-        "/api/home/groups": {
-          kind: "groups",
-          title: "Groups",
-          emptyMessage: "No groups to show.",
-          rows: [{ id: "1", name: "Nursing", href: "/groups?id=1" }],
-        },
-      } as const
-      const data = Object.entries(panels).find(([path]) => url.endsWith(path))?.[1]
-      return Promise.resolve(
-        new Response(JSON.stringify({ ok: true, data }), {
-          status: 200,
-          headers: { "Content-Type": "application/json" },
-        }),
-      )
-    })
+        await userEvent.click(screen.getByRole('tab', { name: 'Groups' }));
+        await screen.findByText('Finance');
+        expect(fetchMock.mock.calls.map(([input]) => String(input))).toEqual([
+            '/api/auth/me',
+            '/api/users/7/stars',
+            '/api/users/me/shared-objects',
+            '/api/auth/me',
+            '/api/users/7/groups',
+        ]);
 
-    render(<HomeTabsClient />)
-    await userEvent.click(screen.getByRole("tab", { name: "Subscriptions" }))
-    await screen.findByText("Daily Census")
-    await userEvent.click(screen.getByRole("tab", { name: "Report Runs" }))
-    await screen.findByText("Census Run")
-    await userEvent.click(screen.getByRole("tab", { name: "Groups" }))
-    await screen.findByText("Nursing")
-  })
+        await userEvent.click(screen.getByRole('tab', { name: 'Stars' }));
+        await waitFor(() => {
+            expect(screen.getByText('Executive Dashboard')).toBeInTheDocument();
+        });
+        expect(fetchMock).toHaveBeenCalledTimes(5);
+    });
 
-  it("shows the sign-in prompt for unauthorized tab responses", async () => {
-    fetchMock.mockResolvedValue(
-      new Response(JSON.stringify({ ok: false, error: "auth_required" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      }),
-    )
+    it('renders rows from the C# homepage tab APIs', async () => {
+        fetchMock.mockImplementation((input) => {
+            const url = String(input);
+            if (url === '/api/auth/me') {
+                return Promise.resolve(json({ userId: '7' }));
+            }
+            if (url === '/api/users/7/stars') {
+                return Promise.resolve(json(starsPayload()));
+            }
+            if (url === '/api/users/me/shared-objects') {
+                return Promise.resolve(
+                    json({ sharedToMe: [], sharedFromMe: [] }),
+                );
+            }
+            if (url === '/api/users/7/subscriptions') {
+                return Promise.resolve(
+                    json([{ reportId: 1, name: 'Daily Census' }]),
+                );
+            }
+            if (url === '/api/users/7') {
+                return Promise.resolve(json({ defaultReportTypeIds: [3] }));
+            }
+            if (url.startsWith('/api/profile/run-list?')) {
+                return Promise.resolve(json([{ name: 'Census Run' }]));
+            }
+            if (url === '/api/users/7/groups') {
+                return Promise.resolve(json([{ id: 1, name: 'Nursing' }]));
+            }
+            return Promise.resolve(json({ error: 'unknown' }, 500));
+        });
 
-    render(<HomeTabsClient />)
+        render(<HomeTabsClient />);
+        await screen.findByText('Executive Dashboard');
+        await userEvent.click(
+            screen.getByRole('tab', { name: 'Subscriptions' }),
+        );
+        await screen.findByText('Daily Census');
+        await userEvent.click(screen.getByRole('tab', { name: 'Report Runs' }));
+        await screen.findByText('Census Run');
+        await userEvent.click(screen.getByRole('tab', { name: 'Groups' }));
+        await screen.findByText('Nursing');
+    });
 
-    await screen.findByRole("link", { name: "Sign in" })
-    expect(screen.getByText("to view your stars.", { exact: false })).toBeInTheDocument()
-  })
-})
+    it('shows the sign-in prompt for unauthorized tab responses', async () => {
+        fetchMock.mockResolvedValue(
+            json({ ok: false, error: 'auth_required' }, 401),
+        );
+
+        render(<HomeTabsClient />);
+
+        await screen.findByRole('link', { name: 'Sign in' });
+        expect(
+            screen.getByText('to view your stars.', { exact: false }),
+        ).toBeInTheDocument();
+    });
+});

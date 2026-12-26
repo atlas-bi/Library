@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, test } from 'vitest';
+import { getServerActionAllowedOrigins } from './lib/server-action-origins';
 import nextConfig from './next.config';
 
 const originalApiUrl = process.env.API_URL;
@@ -45,5 +46,19 @@ describe('next rewrites', () => {
                 (rule) => 'source' in rule && rule.source.startsWith('/api/'),
             ),
         ).toBe(true);
+    });
+});
+
+describe('server action origins', () => {
+    test('allows the public frontend host behind IIS', () => {
+        expect(
+            getServerActionAllowedOrigins({
+                AUTH_RETURN_URL_ORIGIN:
+                    'https://atlas-dev.riversidehealthcare.net',
+            }),
+        ).toContain('atlas-dev.riversidehealthcare.net');
+        expect(nextConfig.experimental?.serverActions?.allowedOrigins).toEqual(
+            getServerActionAllowedOrigins(),
+        );
     });
 });

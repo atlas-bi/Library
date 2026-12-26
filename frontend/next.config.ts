@@ -1,5 +1,6 @@
 import path from 'node:path';
 import type { NextConfig } from 'next';
+import { getServerActionAllowedOrigins } from './lib/server-action-origins';
 
 const legacyReportObjectRoutes = [
     '/ReportObjects/Details',
@@ -11,6 +12,11 @@ const legacyReportObjectRoutes = [
 const nextConfig: NextConfig = {
     output: 'standalone',
     outputFileTracingRoot: path.join(__dirname, '..'),
+    experimental: {
+        serverActions: {
+            allowedOrigins: getServerActionAllowedOrigins(),
+        },
+    },
     async redirects() {
         return legacyReportObjectRoutes.map((source) => ({
             source,

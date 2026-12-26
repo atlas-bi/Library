@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import {
     collectionDetailHref,
+    fetchRecentUpdates,
     fetchRecentUpdatesList,
     formatRecentUpdateName,
     initiativeDetailHref,
@@ -55,6 +56,46 @@ describe('fetchRecentUpdatesList', () => {
         const result = await fetchRecentUpdatesList('collections');
 
         expect(result).toEqual({ ok: false, error: 'http_error', status: 503 });
+    });
+});
+
+describe('fetchRecentUpdates', () => {
+    beforeEach(() => {
+        vi.stubGlobal('fetch', fetchMock);
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+        fetchMock.mockReset();
+    });
+
+    test('loads reports, initiatives, and collections in parallel', async () => {
+        fetchMock.mockImplementation((input) => {
+            const url = String(input);
+            if (url === '/api/reports/recent') {
+                return Promise.resolve(
+                    new Response(
+                        JSON.stringify([{ id: 1, name: 'Report_1' }]),
+                        {
+                            status: 200,
+                        },
+                    ),
+                );
+            }
+            return Promise.resolve(
+                new Response(JSON.stringify([]), { status: 200 }),
+            );
+        });
+
+        const result = await fetchRecentUpdates();
+
+        expect(result.ok).toBe(true);
+        if (result.ok) {
+            expect(result.data.reports.items).toEqual([
+                { id: 1, name: 'Report_1' },
+            ]);
+        }
+        expect(fetchMock).toHaveBeenCalledTimes(3);
     });
 });
 

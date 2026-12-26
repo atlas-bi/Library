@@ -5,39 +5,12 @@ import {
 import type {
     HomeGroupsPanel,
     HomeRunListPanel,
-    HomeStarsPanel,
+    HomeSharedWithMeItem,
     HomeStarsWorkspacePanel,
     HomeSubscriptionsPanel,
     HomeTabId,
 } from '@/lib/home/types';
-
-function isPanel<T extends { kind: string; rows: unknown[] }>(
-    payload: unknown,
-    kind: T['kind'],
-): payload is T {
-    if (!payload || typeof payload !== 'object') return false;
-    const panel = payload as { kind?: string; rows?: unknown };
-    return panel.kind === kind && Array.isArray(panel.rows);
-}
-
-function isHomeStarsPanel(payload: unknown): payload is HomeStarsPanel {
-    if (!payload || typeof payload !== 'object') return false;
-    const panel = payload as Partial<HomeStarsPanel>;
-    return (
-        panel.kind === 'stars' &&
-        Array.isArray(panel.folders) &&
-        Array.isArray(panel.filters) &&
-        Array.isArray(panel.cards)
-    );
-}
-
-function isHomeStarsWorkspacePanel(
-    payload: unknown,
-): payload is HomeStarsWorkspacePanel {
-    if (!payload || typeof payload !== 'object') return false;
-    const panel = payload as Partial<HomeStarsWorkspacePanel>;
-    return panel.kind === 'stars-workspace' && panel.stars != null;
-}
+import type { UserSharedObjects, UserStars } from '@/lib/users/types';
 
 function normalizeSubscriptionsPanel(
     payload: Array<{
@@ -110,65 +83,166 @@ function normalizeRunListPanel(
     };
 }
 
-export async function fetchHomeTabPanel(tabId: HomeTabId) {
-    const response = await fetch(`/api/home/${tabId}`, {
+type BrowserGetResult<T> =
+    { ok: true; data: T } | { ok: false; status: number };
+
+async function browserGet<T>(path: string): Promise<BrowserGetResult<T>> {
+    const response = await fetch(path, {
         credentials: 'include',
+        cache: 'no-store',
     });
+    if (!response.ok) return { ok: false, status: response.status };
+    return { ok: true, data: (await response.json()) as T };
+}
 
-    if (!response.ok) {
-        return { ok: false as const, error: `http_${response.status}` };
+async function getBrowserUserId(): Promise<
+    { ok: true; userId: number } | { ok: false; error: string }
+> {
+    const me = await browserGet<{ userId?: string | number }>('/api/auth/me');
+    if (!me.ok) return { ok: false, error: `http_${me.status}` };
+
+    const userId = Number(me.data.userId);
+    if (!Number.isFinite(userId) || userId <= 0) {
+        return { ok: false, error: 'http_401' };
     }
+    return { ok: true, userId };
+}
 
-    const payload = (await response.json()) as { ok?: boolean; data?: unknown };
-    const panelPayload = payload && 'data' in payload ? payload.data : payload;
+function mapSharedWithMe(
+    payload: UserSharedObjects | null | undefined,
+): HomeSharedWithMeItem[] {
+    return (
+        payload?.sharedToMe.map((item) => ({
+            id: item.id,
+            name: item.name?.trim() || `Shared item ${item.id}`,
+            href: item.url ?? undefined,
+            sharedFrom: item.sharedFrom ?? undefined,
+            shareDate: item.shareDate ?? undefined,
+        })) ?? []
+    );
+}
+
+function buildRunListPath(userId: number, reportTypeIds: number[]): string {
+    const params = new URLSearchParams();
+    params.set('id', String(userId));
+    params.set('type', 'user');
+    params.set('start_at', '-31536000');
+    params.set('end_at', '0');
+    for (const reportTypeId of reportTypeIds) {
+        params.append('reportType', String(reportTypeId));
+    }
+    return `/api/profile/run-list?${params.toString()}`;
+}
+
+/** Browser fetch for homepage tabs. IIS sends `/api/*` to the C# API. */
+export async function fetchHomeTabPanel(tabId: HomeTabId) {
+    const user = await getBrowserUserId();
+    if (!user.ok) return { ok: false as const, error: user.error };
 
     switch (tabId) {
-        case 'stars':
+        case 'stars': {
+            const [stars, shared] = await Promise.all([
+                browserGet<UserStars>(`/api/users/${user.userId}/stars`),
+                browserGet<UserSharedObjects>('/api/users/me/shared-objects'),
+            ]);
+            if (!stars.ok) {
+                return { ok: false as const, error: `http_${stars.status}` };
+            }
+
+            const sharedWithMe = shared.ok ? mapSharedWithMe(shared.data) : [];
+            if (stars.data.canEditWorkspace && stars.data.isCurrentUser) {
+                return {
+                    ok: true as const,
+                    data: {
+                        kind: 'stars-workspace',
+                        stars: stars.data,
+                        sharedWithMe,
+                    } satisfies HomeStarsWorkspacePanel,
+                };
+            }
+
             return {
                 ok: true as const,
-                data: isHomeStarsWorkspacePanel(panelPayload)
-                    ? panelPayload
-                    : isHomeStarsPanel(panelPayload)
-                      ? panelPayload
-                      : mapUserStarsPayloadToPanel(
-                            panelPayload as UserStarsPayload,
-                        ),
+                data: mapUserStarsPayloadToPanel(
+                    stars.data as unknown as UserStarsPayload,
+                    sharedWithMe,
+                ),
             };
-        case 'subscriptions':
+        }
+        case 'subscriptions': {
+            const result = await browserGet<
+                Array<{
+                    reportId?: number | null;
+                    name?: string | null;
+                    description?: string | null;
+                    lastStatus?: string | null;
+                    lastRun?: string | null;
+                    sentTo?: string | null;
+                }>
+            >(`/api/users/${user.userId}/subscriptions`);
+            if (!result.ok) {
+                return { ok: false as const, error: `http_${result.status}` };
+            }
             return {
                 ok: true as const,
-                data: isPanel<HomeSubscriptionsPanel>(
-                    panelPayload,
-                    'subscriptions',
-                )
-                    ? panelPayload
-                    : normalizeSubscriptionsPanel(
-                          panelPayload as Parameters<
-                              typeof normalizeSubscriptionsPanel
-                          >[0],
-                      ),
+                data: normalizeSubscriptionsPanel(
+                    result.data.map((item) => ({
+                        ...item,
+                        name: item.name ?? '',
+                    })),
+                ),
             };
-        case 'groups':
+        }
+        case 'groups': {
+            const result = await browserGet<
+                Array<{
+                    id: number;
+                    name?: string | null;
+                    type?: string | null;
+                    source?: string | null;
+                }>
+            >(`/api/users/${user.userId}/groups`);
+            if (!result.ok) {
+                return { ok: false as const, error: `http_${result.status}` };
+            }
             return {
                 ok: true as const,
-                data: isPanel<HomeGroupsPanel>(panelPayload, 'groups')
-                    ? panelPayload
-                    : normalizeGroupsPanel(
-                          panelPayload as Parameters<
-                              typeof normalizeGroupsPanel
-                          >[0],
-                      ),
+                data: normalizeGroupsPanel(
+                    result.data.map((item) => ({
+                        ...item,
+                        name: item.name ?? '',
+                    })),
+                ),
             };
-        case 'report-runs':
+        }
+        case 'report-runs': {
+            const page = await browserGet<{
+                defaultReportTypeIds?: number[];
+            }>(`/api/users/${user.userId}`);
+            if (!page.ok) {
+                return { ok: false as const, error: `http_${page.status}` };
+            }
+            const result = await browserGet<
+                Array<{
+                    name: string;
+                    type?: string | null;
+                    url?: string | null;
+                    runs?: number;
+                    lastRun?: string | null;
+                }>
+            >(
+                buildRunListPath(
+                    user.userId,
+                    page.data.defaultReportTypeIds ?? [],
+                ),
+            );
+            if (!result.ok) {
+                return { ok: false as const, error: `http_${result.status}` };
+            }
             return {
                 ok: true as const,
-                data: isPanel<HomeRunListPanel>(panelPayload, 'report-runs')
-                    ? panelPayload
-                    : normalizeRunListPanel(
-                          panelPayload as Parameters<
-                              typeof normalizeRunListPanel
-                          >[0],
-                      ),
+                data: normalizeRunListPanel(result.data),
             };
+        }
     }
 }
