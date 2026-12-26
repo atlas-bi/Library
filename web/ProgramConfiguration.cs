@@ -1,6 +1,6 @@
 using System.Text;
-using Atlas_Web.Configuration;
 using Atlas_Web.Authentication;
+using Atlas_Web.Configuration;
 using Atlas_Web.Services;
 using ITfoxtec.Identity.Saml2.Schemas;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -15,31 +15,35 @@ public static class ProgramConfiguration
     {
         builder.Services.AddCors(options =>
         {
-            options.AddPolicy("NextJs", policy =>
-            {
-                var origins = builder.Configuration
-                    .GetSection("Cors:AllowedOrigins")
-                    .Get<string[]>();
-                
-                if (origins == null || origins.Length == 0)
+            options.AddPolicy(
+                "NextJs",
+                policy =>
                 {
-                    if (builder.Environment.IsEnvironment("Test"))
+                    var origins = builder
+                        .Configuration.GetSection("Cors:AllowedOrigins")
+                        .Get<string[]>();
+
+                    if (origins == null || origins.Length == 0)
                     {
-                        origins = new[] { "http://localhost:3000" };
+                        if (builder.Environment.IsEnvironment("Test"))
+                        {
+                            origins = new[] { "http://localhost:3000" };
+                        }
+                        else
+                        {
+                            throw new InvalidOperationException(
+                                "CORS allowed origins are not configured. Please set Cors:AllowedOrigins in configuration."
+                            );
+                        }
                     }
-                    else
-                    {
-                        throw new InvalidOperationException(
-                            "CORS allowed origins are not configured. Please set Cors:AllowedOrigins in configuration."
-                        );
-                    }
+
+                    policy
+                        .WithOrigins(origins)
+                        .AllowAnyHeader()
+                        .AllowAnyMethod()
+                        .AllowCredentials();
                 }
-                
-                policy.WithOrigins(origins)
-                      .AllowAnyHeader()
-                      .AllowAnyMethod()
-                      .AllowCredentials();
-            });
+            );
         });
     }
 
@@ -49,7 +53,11 @@ public static class ProgramConfiguration
         var jwtIssuer = builder.Configuration["Jwt:Issuer"];
         var jwtAudience = builder.Configuration["Jwt:Audience"];
 
-        if (string.IsNullOrWhiteSpace(jwtKey) || string.IsNullOrWhiteSpace(jwtIssuer) || string.IsNullOrWhiteSpace(jwtAudience))
+        if (
+            string.IsNullOrWhiteSpace(jwtKey)
+            || string.IsNullOrWhiteSpace(jwtIssuer)
+            || string.IsNullOrWhiteSpace(jwtAudience)
+        )
         {
             if (builder.Environment.IsEnvironment("Test"))
             {
@@ -70,7 +78,11 @@ public static class ProgramConfiguration
 #pragma warning disable S6781 // JWT secret keys should not be disclosed - Key from config or test defaults, not hardcoded
         var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
 #pragma warning restore S6781
-        builder.Services.AddScoped<JwtTokenService>(_ => new JwtTokenService(signingKey, jwtIssuer, jwtAudience));
+        builder.Services.AddScoped<JwtTokenService>(_ => new JwtTokenService(
+            signingKey,
+            jwtIssuer,
+            jwtAudience
+        ));
 
         if (builder.Environment.IsEnvironment("Test"))
         {
@@ -101,16 +113,23 @@ public static class ProgramConfiguration
         WebApplicationBuilder builder,
         string jwtIssuer,
         string jwtAudience,
-        SymmetricSecurityKey signingKey)
+        SymmetricSecurityKey signingKey
+    )
     {
 #pragma warning disable S1116
         builder
             .Services.AddAuthentication(options => options.DefaultScheme = "Demo")
-            .AddScheme<DemoSchemeOptions, DemoAuthHandler>("Demo", options =>
-            {
-                options.Username = builder.Configuration["DEMO_ADMIN_USERNAME"] ?? "Default";
-            })
-            .AddJwtBearer("Bearer", options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey));
+            .AddScheme<DemoSchemeOptions, DemoAuthHandler>(
+                "Demo",
+                options =>
+                {
+                    options.Username = builder.Configuration["DEMO_ADMIN_USERNAME"] ?? "Default";
+                }
+            )
+            .AddJwtBearer(
+                "Bearer",
+                options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey)
+            );
         ;
 #pragma warning restore S1116
     }
@@ -119,45 +138,60 @@ public static class ProgramConfiguration
         WebApplicationBuilder builder,
         string jwtIssuer,
         string jwtAudience,
-        SymmetricSecurityKey signingKey)
+        SymmetricSecurityKey signingKey
+    )
     {
-        builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
+        builder
+            .Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
             .AddNegotiate()
-            .AddJwtBearer("Bearer", options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey));
+            .AddJwtBearer(
+                "Bearer",
+                options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey)
+            );
     }
 
     private static void ConfigureSamlAuthentication(
         WebApplicationBuilder builder,
         string jwtIssuer,
         string jwtAudience,
-        SymmetricSecurityKey signingKey)
+        SymmetricSecurityKey signingKey
+    )
     {
-        builder.Services.AddAuthentication(options =>
+        builder
+            .Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = Saml2Constants.AuthenticationScheme;
                 options.DefaultChallengeScheme = Saml2Constants.AuthenticationScheme;
                 options.DefaultSignInScheme = Saml2Constants.AuthenticationScheme;
-            }
-        )
-            .AddJwtBearer("Bearer", options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey));
+            })
+            .AddJwtBearer(
+                "Bearer",
+                options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey)
+            );
     }
 
     private static void ConfigureTestSsoAuthentication(
         WebApplicationBuilder builder,
         string jwtIssuer,
         string jwtAudience,
-        SymmetricSecurityKey signingKey)
+        SymmetricSecurityKey signingKey
+    )
     {
-        builder.Services.AddAuthentication(options => options.DefaultScheme = "TestSso")
+        builder
+            .Services.AddAuthentication(options => options.DefaultScheme = "TestSso")
             .AddScheme<TestSsoSchemeOptions, TestSsoAuthHandler>("TestSso", options => { })
-            .AddJwtBearer("Bearer", options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey));
+            .AddJwtBearer(
+                "Bearer",
+                options => ApplyBearer(options, jwtIssuer, jwtAudience, signingKey)
+            );
     }
 
     private static void ApplyBearer(
         JwtBearerOptions options,
         string jwtIssuer,
         string jwtAudience,
-        SymmetricSecurityKey signingKey)
+        SymmetricSecurityKey signingKey
+    )
     {
         options.TokenValidationParameters = new TokenValidationParameters
         {
@@ -175,7 +209,6 @@ public static class ProgramConfiguration
             {
                 if (
                     string.IsNullOrEmpty(context.Token)
-                    && ReportImageRequests.AcceptsSessionCookie(context.Request)
                     && context.Request.Cookies.TryGetValue(
                         ReportImageRequests.SessionCookieName,
                         out var token
