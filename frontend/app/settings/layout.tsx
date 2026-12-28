@@ -5,6 +5,7 @@ import { LibraryShell } from "@/components/layout/library-shell"
 import { PageBreadcrumb } from "@/components/layout/page-breadcrumb"
 import { SettingsTabController } from "@/components/settings/settings-tab-controller"
 import { getCurrentUser, getToken } from "@/lib/auth"
+import { getUserFriendlyErrorMessage } from "@/lib/errors"
 import {
   getDefaultSettingsTab,
   getSettingsAccess,
@@ -43,7 +44,9 @@ export default async function SettingsLayout({ children }: { children: ReactNode
 
         {!canViewSettings ? (
           <div className="bg-white rounded-[6px] shadow-[0_0.5em_1em_-0.125em_rgba(10,10,10,0.1),0_0_0_1px_rgba(10,10,10,0.02)] p-8">
-            <p className="text-[#4a4a4a]">You do not have permission to access settings.</p>
+            <p className="text-sm text-muted-foreground">
+              {getUserFriendlyErrorMessage("forbidden")}
+            </p>
           </div>
         ) : (
           <div className="flex flex-col md:flex-row gap-[1.5rem] items-start">
