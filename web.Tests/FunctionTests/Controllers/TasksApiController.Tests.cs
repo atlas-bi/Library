@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Security.Claims;
 using System.Linq;
 using System.Reflection;
@@ -166,6 +167,41 @@ public class TasksApiControllerTests
     }
 
     [Fact]
+    public async Task GetTasks_ReturnsMaintenanceBucketsForAuthenticatedUserWithoutElevatedPermissions()
+    {
+        await using var context = CreateContext("tasks-no-special-perms");
+        var controller = BuildController(context);
+
+        var result = await controller.GetTasks();
+
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        Assert.IsType<TasksResponseDto>(ok.Value);
+    }
+
+    [Fact]
+    public async Task GetTasks_CanMakeReports_OmitsGroupIdWithoutViewGroupsPermission()
+    {
+        await using var context = CreateContext("tasks-hide-group-id");
+        SeedCanMakeReportMembership(context);
+        await context.SaveChangesAsync();
+
+        var withoutGroups = await new TasksApiService(context).GetTasksAsync(
+            PrincipalWithPermissions(),
+            CancellationToken.None
+        );
+        var rowDenied = Assert.Single(withoutGroups.CanMakeReports);
+        Assert.Equal(1, rowDenied.UserId);
+        Assert.Null(rowDenied.RoleId);
+
+        var withGroups = await new TasksApiService(context).GetTasksAsync(
+            PrincipalWithPermissions("View Groups"),
+            CancellationToken.None
+        );
+        var rowAllowed = Assert.Single(withGroups.CanMakeReports);
+        Assert.Equal(10, rowAllowed.RoleId);
+    }
+
+    [Fact]
     public async Task GetTasks_SqlServer_FormatsUnusedLastModifiedWithoutTranslationFailure()
     {
         var connectionString = Environment.GetEnvironmentVariable("ATLAS_TEST_SQLSERVER");
@@ -208,6 +244,59 @@ public class TasksApiControllerTests
     }
 
     private static ClaimsPrincipal TestUser() => new(new ClaimsIdentity("Test"));
+
+    private static ClaimsPrincipal PrincipalWithPermissions(params string[] permissions)
+    {
+        var claims = new List<Claim> { new("UserId", "1") };
+        foreach (var permission in permissions)
+        {
+            claims.Add(new Claim("Permission", permission));
+        }
+
+        return new ClaimsPrincipal(new ClaimsIdentity(claims, "Test"));
+    }
+
+    private static TasksApiController BuildController(Atlas_WebContext context, params string[] permissions)
+    {
+        return new TasksApiController(new TasksApiService(context))
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = PrincipalWithPermissions(permissions),
+                },
+            },
+        };
+    }
+
+    private static void SeedCanMakeReportMembership(Atlas_WebContext context)
+    {
+        context.Users.Add(
+            new User
+            {
+                UserId = 1,
+                Username = "writer",
+                FullnameCalc = "Writer Name",
+            }
+        );
+        context.UserGroups.Add(
+            new UserGroup
+            {
+                GroupId = 10,
+                GroupName = "Report Authors",
+                EpicId = "100623",
+            }
+        );
+        context.UserGroupsMemberships.Add(
+            new UserGroupsMembership
+            {
+                MembershipId = 1,
+                UserId = 1,
+                GroupId = 10,
+            }
+        );
+    }
 
     private static Atlas_WebContext CreateContext(string name)
     {
