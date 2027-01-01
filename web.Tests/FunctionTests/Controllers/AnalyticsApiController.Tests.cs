@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Security.Claims;
@@ -9,6 +10,7 @@ using Atlas_Web.Controllers.Api;
 using Atlas_Web.Models;
 using Atlas_Web.Services;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -184,5 +186,87 @@ public class AnalyticsApiControllerTests
         Assert.Equal(1, result.UnresolvedCount);
         Assert.Equal(1, result.CurrentPage);
         Assert.Equal(2, result.Items.Count);
+    }
+
+    [Fact]
+    public async Task AnalyticsReads_RequireViewSiteAnalyticsPermission()
+    {
+        await using var context = CreateEmptyContext();
+        var denied = BuildController(context);
+        Assert.IsType<ForbidResult>((await denied.GetLiveUsers()).Result);
+        Assert.IsType<ForbidResult>((await denied.GetVisits(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetBrowsers(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetOs(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetResolution(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetUsers(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetLoadTimes(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetTraces(new AnalyticsLogQueryRequest())).Result);
+        Assert.IsType<ForbidResult>((await denied.GetErrors(new AnalyticsLogQueryRequest())).Result);
+
+        var allowed = BuildController(context, "View Site Analytics");
+        Assert.IsType<OkObjectResult>((await allowed.GetLiveUsers()).Result);
+        Assert.IsType<OkObjectResult>((await allowed.GetVisits(new AnalyticsQueryRequest())).Result);
+        Assert.IsType<OkObjectResult>((await allowed.GetTraces(new AnalyticsLogQueryRequest())).Result);
+        Assert.IsType<OkObjectResult>((await allowed.GetErrors(new AnalyticsLogQueryRequest())).Result);
+    }
+
+    [Fact]
+    public async Task AnalyticsResolveActions_RequireViewSiteAnalyticsPermission()
+    {
+        await using var context = CreateEmptyContext();
+        var denied = BuildController(context);
+        Assert.IsType<ForbidResult>(await denied.ResolveTrace(1));
+        Assert.IsType<ForbidResult>(await denied.ResolveError(1));
+
+        var allowed = BuildController(context, "View Site Analytics");
+        Assert.IsType<OkObjectResult>(await allowed.ResolveTrace(1));
+        Assert.IsType<OkObjectResult>(await allowed.ResolveError(1));
+    }
+
+    [Fact]
+    public async Task BeaconAndTraceIngest_DoNotRequireViewSiteAnalytics()
+    {
+        await using var context = CreateEmptyContext();
+        var controller = BuildController(context);
+
+        var beacon = await controller.RecordBeacon(new AnalyticsBeaconRequest { SessionId = "s", PageId = "p" });
+        Assert.IsType<OkObjectResult>(beacon);
+
+        var traces = await controller.RecordTraces(
+            new AnalyticsTraceIngestRequest { Logs = Array.Empty<AnalyticsTraceEntryRequest>() }
+        );
+        Assert.IsType<OkObjectResult>(traces);
+    }
+
+    private static Atlas_WebContext CreateEmptyContext()
+    {
+        var options = new DbContextOptionsBuilder<Atlas_WebContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+        return new Atlas_WebContext(options);
+    }
+
+    private static AnalyticsApiController BuildController(
+        Atlas_WebContext context,
+        params string[] permissions
+    )
+    {
+        var claims = new List<Claim> { new("UserId", "1") };
+        foreach (var permission in permissions)
+        {
+            claims.Add(new Claim("Permission", permission));
+        }
+
+        var service = new AnalyticsApiService(context, new ConfigurationBuilder().Build());
+        return new AnalyticsApiController(service)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(new ClaimsIdentity(claims, "Test")),
+                },
+            },
+        };
     }
 }
